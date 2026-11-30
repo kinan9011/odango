@@ -42,7 +42,10 @@ enum AppSettings<T> {
   showNoGoogle<bool>('com.swovo.odango.show_no_google', false),
   unifiedPushRegistered<bool>('com.swovo.odango.unifiedpush.registered', false),
   unifiedPushEndpoint<String>('com.swovo.odango.unifiedpush.endpoint', ''),
-  pushNotificationsGatewayUrl<String>('pushNotificationsGatewayUrl', ''),
+  pushNotificationsGatewayUrl<String>(
+    'pushNotificationsGatewayUrl',
+    'https://push.swovo.de/_matrix/push/v1/notify',
+  ),
   pushNotificationsPusherFormat<String>(
     'pushNotificationsPusherFormat',
     'event_id_only',
