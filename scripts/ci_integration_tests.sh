@@ -39,6 +39,13 @@ restart_emulator() {
     return 1
 }
 
+# ponytail: Impeller's Vulkan path takes the emulator's gfxstream/SwiftShader
+# down within minutes of opening a chat (the emulator log ends mid buffer
+# allocation); with Skia the same flows pass. This edits the CI checkout only,
+# the shipped app keeps Impeller. Drop it when the emulator survives Impeller.
+sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false"/></application>|' \
+    android/app/src/main/AndroidManifest.xml
+
 : > integration_test.log
 for attempt in $(seq "$attempts"); do
     adb logcat -c
@@ -47,7 +54,7 @@ for attempt in $(seq "$attempts"); do
     timeout 35m flutter test integration_test/mobile_test.dart 2>&1 | tee attempt.log
     kill "$logcat_pid" 2>/dev/null
     cat attempt.log >> integration_test.log
-    grep -qE "^🎉 $expected tests passed" attempt.log && exit 0
+    grep -qE "^(🎉 $expected tests passed|[0-9:]+ \+$expected: All tests passed!)" attempt.log && exit 0
 
     adb devices
     free -m
