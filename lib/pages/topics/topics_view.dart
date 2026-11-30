@@ -325,7 +325,7 @@ class _List extends StatelessWidget {
       hue: 268,
       lastPreview: main
           ? safeDisplayText(
-              last.calcLocalizedBodyFallback(
+              last.calcLocalizedBody(
                 MatrixLocals(L10n.of(context)),
                 hideReply: true,
                 hideEdit: true,

@@ -331,3 +331,7 @@ graphify-out/cache/ast/
 graphify-out/cache/stat-index.json
 graphify-out/.graphify_root
 graphify-out/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+test/vodozemac
+
+# Copied in by scripts/add-firebase-messaging.sh
+android/app/src/main/kotlin/de/swovo/odango/FcmPushService.kt

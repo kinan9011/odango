@@ -13,6 +13,7 @@ jobs:
       - name: Check licenses
         uses: fsfe/reuse-action@v6
       - run: ./scripts/generate-locale-config.sh
+      - run: ./scripts/sync-ios-localizations.sh
       - run: git diff --exit-code
       - uses: subosito/flutter-action@v2
         with:
@@ -50,6 +51,12 @@ jobs:
           if grep -R --include="*.dart" -nE '^[[:space:]]*//[^/<].*;[[:space:]]*$' lib/; then
             echo ""
             echo "❌ Found commented-out Dart code ending with semicolon."
+            exit 1
+          fi
+      - name: Check for checked in google services
+        run: |
+          if grep -niE 'firebase|fcm_shared_isolate' pubspec.lock; then
+            echo "❌ Found Firebase in pubspec.lock. Did you commit the result of add-firebase-messaging.sh?"
             exit 1
           fi
       - name: Add Firebase Messaging
@@ -109,8 +116,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: dtolnay/rust-toolchain@stable
-      - run: rustup component add rust-src --toolchain nightly-x86_64-unknown-linux-gnu
       - run: flutter pub get
       - name: Prepare web
         run: ./scripts/prepare-web.sh
@@ -152,7 +157,6 @@ jobs:
           cache: true
       - name: Use specific XCode version
         run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - uses: dtolnay/rust-toolchain@stable
       - run: ./scripts/add-firebase-messaging.sh
       - run: flutter pub get
       - run: flutter build ios --no-codesign
@@ -168,7 +172,6 @@ jobs:
           cache: true
       - name: Use specific XCode version
         run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - uses: dtolnay/rust-toolchain@stable
       - name: Use ad-hoc code signing
         run: |
           sed -i '' \

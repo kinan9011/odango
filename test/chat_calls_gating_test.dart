@@ -17,6 +17,7 @@ import 'package:odango/widgets/pulsating_widget.dart';
 
 import 'utils/chat_page_harness.dart';
 import 'utils/recording_api.dart';
+import 'utils/room_state.dart';
 
 void main() {
   final api = RecordingApi();
@@ -25,7 +26,7 @@ void main() {
   setUpAll(harness.setUpAll);
   setUp(harness.setUp);
   tearDown(() async {
-    harness.room.states.remove(MatrixRtcCallMember.eventType);
+    clearState(harness.room, MatrixRtcCallMember.eventType);
     await harness.tearDown();
   });
 

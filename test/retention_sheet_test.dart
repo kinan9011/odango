@@ -20,6 +20,7 @@ import 'package:odango/utils/server_capabilities/server_capabilities.dart';
 import 'utils/chat_page_harness.dart';
 import 'utils/golden.dart';
 import 'utils/recording_api.dart';
+import 'utils/room_state.dart';
 import 'utils/test_client.dart';
 
 void main() {
@@ -33,8 +34,20 @@ void main() {
     await AppSettings.sendTypingNotifications.setItem(false);
   });
   tearDown(() async {
-    harness.room.states.remove(RetentionPolicy.eventType);
-    harness.room.states.remove(EventTypes.RoomPowerLevels);
+    clearState(harness.room, RetentionPolicy.eventType);
+    harness.room.setState(
+      Event(
+        type: EventTypes.RoomPowerLevels,
+        stateKey: '',
+        content: {
+          'users': {harness.client.userID!: 100},
+        },
+        room: harness.room,
+        eventId: r'$admin:example.org',
+        senderId: '@alice:example.com',
+        originServerTs: DateTime.now(),
+      ),
+    );
     await harness.tearDown();
   });
 

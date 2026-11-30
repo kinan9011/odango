@@ -6,8 +6,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/pages/export/export_page.dart';
@@ -86,10 +86,12 @@ void main() {
   var saverAnswer = '/chosen/export.html';
   Completer<void>? gate;
   Object? failWith;
+  var exportRoomId = '';
 
   setUpAll(harness.setUpAll);
   setUp(() async {
     harness.setUp();
+    exportRoomId = harness.room.id;
     await AppSettings.store.clear();
     saved.clear();
     created.clear();
@@ -125,10 +127,11 @@ void main() {
   tearDown(() async {
     ExportController.saverOverride = null;
     ExportController.runnerOverride = null;
+    harness.resetRooms();
     await harness.tearDown();
   });
 
-  String path() => '/settings/data/export?room=${harness.room.id}';
+  String path() => '/settings/data/export?room=$exportRoomId';
 
   Future<void> openPage(
     WidgetTester tester, {
@@ -151,19 +154,18 @@ void main() {
   }
 
   void makeEncrypted(bool value) {
-    final states = harness.room.states;
     if (value) {
-      states[EventTypes.Encryption] = {
-        '': StrippedStateEvent(
-          type: EventTypes.Encryption,
-          content: {'algorithm': 'm.megolm.v1.aes-sha2'},
-          senderId: '@alice:example.org',
-          stateKey: '',
-        ),
-      };
-    } else {
-      states.remove(EventTypes.Encryption);
+      exportRoomId = harness.room.id;
+      return;
     }
+    exportRoomId = '!plain:example.org';
+    harness.client.rooms.add(
+      Room(
+        id: exportRoomId,
+        client: harness.client,
+        membership: Membership.join,
+      ),
+    );
   }
 
   testWidgets('the decrypted warning is always shown, media starts off', (
@@ -289,13 +291,13 @@ void main() {
     await openPage(tester);
     await tester.tap(find.byKey(const ValueKey('export_button')));
     await harness.settle(tester, rounds: 4);
-    harness.room.membership = Membership.leave;
-    addTearDown(() => harness.room.membership = Membership.join);
+    final exported = harness.client.getRoomById(exportRoomId)!;
+    exported.membership = Membership.leave;
     gate!.complete();
     await harness.settle(tester, rounds: 6);
     expect(created.single.token!.isCancelled, isTrue);
     expect(saved, isEmpty);
-    harness.room.membership = Membership.join;
+    exported.membership = Membership.join;
     await harness.finish(tester);
   });
 

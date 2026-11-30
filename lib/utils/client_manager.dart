@@ -17,7 +17,7 @@ import 'package:odango/utils/custom_http_client.dart';
 import 'package:odango/utils/custom_image_resizer.dart';
 import 'package:odango/utils/init_with_restore.dart';
 import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call_member.dart';
-import 'package:odango/utils/notification_background_handler.dart';
+import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/privacy/presence_policy.dart';
 import 'package:odango/utils/server_capabilities/server_capabilities_service.dart';

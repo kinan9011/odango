@@ -103,7 +103,7 @@ void main() {
 
   group('push', () {
     test('the FCM path needs a resolved gateway before it registers', () {
-      final source = _source('lib/utils/background_push.dart');
+      final source = _source('lib/utils/notifications/background_push.dart');
       final resolve = source.indexOf('resolvePushGateway(');
       final register = source.indexOf(
         'await setupPusher(client: client, gatewayUrl: gatewayUrl',
@@ -119,7 +119,7 @@ void main() {
     test(
       'setupPusher returns before any pusher is written without gateway',
       () {
-        final source = _source('lib/utils/background_push.dart');
+        final source = _source('lib/utils/notifications/background_push.dart');
         final start = source.indexOf('Future<void> setupPusher(');
         final guard = source.indexOf(
           'gatewayUrl == null || token == null',

@@ -134,8 +134,8 @@ void main() {
 
   test('both notification paths ask the helper with the highlight', () {
     for (final path in [
-      'lib/utils/push_helper.dart',
-      'lib/widgets/local_notifications_extension.dart',
+      'lib/utils/notifications/push_helper.dart',
+      'lib/utils/notifications/show_local_notification.dart',
     ]) {
       final text = code(File(path));
       expect(text, contains('notifySilently('), reason: path);

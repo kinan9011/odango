@@ -10,6 +10,7 @@ import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call_member.d
 import 'package:odango/widgets/matrix.dart';
 
 import 'utils/chat_page_harness.dart';
+import 'utils/room_state.dart';
 
 void main() {
   final harness = ChatPageHarness();
@@ -75,7 +76,7 @@ void main() {
       );
       addTearDown(() {
         if (old == null) {
-          room.states.remove(EventTypes.RoomPowerLevels);
+          clearState(room, EventTypes.RoomPowerLevels);
           return;
         }
         room.setState(old);

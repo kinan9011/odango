@@ -487,7 +487,7 @@ final c = visibleId(user.displayName!);
       'lib/utils/export/export_events.dart': 'written to a file',
       'lib/utils/file_description.dart': 'the caption, stripped',
       'lib/utils/polls/poll_content.dart': 'the parser, PollView strips',
-      'lib/utils/push_helper.dart': 'the notification plugin API',
+      'lib/utils/notifications/push_helper.dart': 'the notification plugin API',
       'lib/utils/rich_text/html_serializer.dart': 'what we send',
       'lib/utils/rich_text/send_rich_message.dart': 'what we send',
       'lib/utils/scheduling/scheduled_content.dart': 'what we send',

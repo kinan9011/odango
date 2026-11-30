@@ -1,4 +1,9 @@
-/*package de.swovo.odango
+// SPDX-FileCopyrightText: 2019-Present Christian Kußowski
+// SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+package de.swovo.odango
 
 import com.famedly.fcm_shared_isolate.FcmSharedIsolateService
 
@@ -25,4 +30,3 @@ class FcmPushService : FcmSharedIsolateService() {
         }
     }
 }
-*/

@@ -20,15 +20,14 @@ import 'package:matrix/matrix.dart' hide Result;
 import 'package:odango/config/app_config.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/l10n/l10n.dart';
-import 'package:odango/utils/call_kit_params.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/client_manager.dart';
 import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
-import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
-import 'package:odango/utils/notification_avatar_extension.dart';
-import 'package:odango/utils/notification_background_handler.dart';
+import 'package:odango/utils/notifications/call_kit_params.dart';
+import 'package:odango/utils/notifications/notification_avatar_extension.dart';
+import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/scheduling/silent_notification.dart';
 import 'package:odango/utils/server_capabilities/call_support.dart';
@@ -215,10 +214,9 @@ Future<void> _tryPushHelper(
   final body = event.type == EventTypes.Encrypted
       ? l10n.newMessageInOdango
       : stripBidiOverrides(
-          await event.calcLocalizedBody(
+          event.calcLocalizedBody(
             matrixLocals,
             plaintextBody: true,
-            withSenderNamePrefix: false,
             hideReply: true,
             hideEdit: true,
             removeMarkdown: true,
@@ -315,14 +313,9 @@ Future<void> _tryPushHelper(
           groupConversation: !event.room.isDirectChat,
           messages: [newMessage],
         ),
-    ticker: event.safeLocalizedBodyFallback(
-      matrixLocals,
-      plaintextBody: true,
-      withSenderNamePrefix: !event.room.isDirectChat,
-      hideReply: true,
-      hideEdit: true,
-      removeMarkdown: true,
-    ),
+    ticker: event.room.isDirectChat
+        ? body
+        : l10n.senderMessage(senderName, body),
     importance: Importance.high,
     priority: Priority.max,
     silent: silent,

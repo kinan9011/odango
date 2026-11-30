@@ -17,7 +17,7 @@ import 'package:odango/config/setting_keys.dart';
 import 'package:odango/utils/client_manager.dart';
 import 'package:odango/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/database_open_error.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_init_client.dart';
-import 'package:odango/utils/notification_background_handler.dart';
+import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -203,7 +203,9 @@ void main() {
 
   test('the notification tap runs through runBackgroundClientTask (F6)', () {
     expect(
-      File('lib/utils/notification_background_handler.dart').readAsStringSync(),
+      File(
+        'lib/utils/notifications/notification_background_handler.dart',
+      ).readAsStringSync(),
       contains('await runBackgroundClientTask('),
     );
   });

@@ -59,11 +59,7 @@ class _EditHistorySheetState extends State<EditHistorySheet> {
   Event get _event => widget.event;
 
   String _originalText(BuildContext context) => stripBidiOverrides(
-    _event.calcLocalizedBodyFallback(
-      MatrixLocals(L10n.of(context)),
-      withSenderNamePrefix: false,
-      hideReply: true,
-    ),
+    _event.calcLocalizedBody(MatrixLocals(L10n.of(context)), hideReply: true),
   );
 
   List<Event> get _local {

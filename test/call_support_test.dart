@@ -364,9 +364,12 @@ void main() {
 
   test('both ring paths decide through planCallNotification (extra guard)', () {
     for (final (path, gate) in [
-      ('lib/utils/push_helper.dart', 'await clientSupportsCalls(client)'),
       (
-        'lib/widgets/local_notifications_extension.dart',
+        'lib/utils/notifications/push_helper.dart',
+        'await clientSupportsCalls(client)',
+      ),
+      (
+        'lib/utils/notifications/show_local_notification.dart',
         'callsAvailableFor(event.room.client)',
       ),
     ]) {

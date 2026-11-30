@@ -5,8 +5,15 @@
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 
+const _textOnlyMessageTypes = {
+  MessageTypes.Text,
+  MessageTypes.Notice,
+  MessageTypes.Emote,
+  MessageTypes.None,
+};
+
 extension SafeLocalizedBody on Event {
-  /// [calcLocalizedBodyFallback] with the sender prefix composed here from a
+  /// [calcLocalizedBody] with the sender prefix composed here from a
   /// clean name: the SDK puts the raw name in front, and an isolate the name
   /// leaves open would reorder the body.
   String safeLocalizedBodyFallback(
@@ -18,7 +25,7 @@ extension SafeLocalizedBody on Event {
     bool removeMarkdown = false,
   }) {
     final body = stripBidiOverrides(
-      calcLocalizedBodyFallback(
+      calcLocalizedBody(
         i18n,
         hideReply: hideReply,
         hideEdit: hideEdit,
@@ -29,7 +36,7 @@ extension SafeLocalizedBody on Event {
     if (!withSenderNamePrefix ||
         redactedBecause != null ||
         type != EventTypes.Message ||
-        !Event.textOnlyMessageTypes.contains(messageType)) {
+        !_textOnlyMessageTypes.contains(messageType)) {
       return body;
     }
     final name = senderId == room.client.userID
