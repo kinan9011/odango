@@ -9,12 +9,10 @@ import 'package:odango/config/setting_keys.dart';
 import 'package:odango/utils/push_gateway_policy.dart';
 
 void main() {
-  test('this build ships without a push gateway', () {
-    expect(AppSettings.pushNotificationsGatewayUrl.defaultValue, '');
-    expect(
-      resolvePushGateway(AppSettings.pushNotificationsGatewayUrl.defaultValue),
-      isNull,
-    );
+  test('the default is the Odango gateway', () {
+    const gateway = 'https://push.swovo.de/_matrix/push/v1/notify';
+    expect(AppSettings.pushNotificationsGatewayUrl.defaultValue, gateway);
+    expect(resolvePushGateway(gateway), gateway);
   });
 
   test('a configured https gateway is used as is', () {

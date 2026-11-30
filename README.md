@@ -82,7 +82,9 @@ On Android and iOS the MDM configuration is not restricted except for runtime st
 
 ### Push notifications
 
-A push gateway knows the apps it serves, and the gateway of another app will not work for `de.swovo.odango`. This build therefore ships **without** a push gateway: push through Firebase or APNs needs your own Matrix push gateway (for example [Sygnal](https://github.com/matrix-org/sygnal)) and your own Firebase or Apple push setup, configured with the MDM key `pushNotificationsGatewayUrl`. UnifiedPush uses the public UnifiedPush Matrix gateway and needs no setup of your own.
+Odango uses its own Matrix push gateway at `https://push.swovo.de/_matrix/push/v1/notify` ([Sygnal](https://github.com/matrix-org/sygnal), operator guide in [docs/PUSH.md](docs/PUSH.md)) to wake the app through Firebase Cloud Messaging on Android and iOS. The gateway receives the push token of the device, the room id and the event id of a new event, never the message text (`event_id_only` format). The app then fetches the event from your homeserver.
+
+A push gateway knows the apps it serves, so the gateway of another app will not work for `de.swovo.odango`. To use your own gateway (and your own Firebase project) set the MDM key `pushNotificationsGatewayUrl`; a value that is not an `https` URL with a path turns push off. Builds from source without a `google-services.json` have no Firebase, and push stays off there. UnifiedPush uses the public UnifiedPush Matrix gateway and needs no setup of your own.
 
 ### Crash reports and update checks
 

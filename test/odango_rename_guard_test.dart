@@ -424,10 +424,14 @@ void main() {
         text('windows/installer.iss'),
         isNot(contains('4914EA58-B990-4CA5-BFAA-8EAC9A24F6A5')),
       );
+      final plist = File('ios/Runner/GoogleService-Info.plist');
       expect(
-        File('ios/Runner/GoogleService-Info.plist').existsSync(),
-        isFalse,
-        reason: "that file configures upstream's Firebase project",
+        !plist.existsSync() ||
+            plist.readAsStringSync().contains(
+              '<string>de.swovo.odango</string>',
+            ),
+        isTrue,
+        reason: "a plist for another app id configures upstream's Firebase",
       );
       expect(File('.github/FUNDING.yml').existsSync(), isFalse);
       expect(File('.github/CODEOWNERS').existsSync(), isFalse);
