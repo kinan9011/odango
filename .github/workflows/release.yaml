@@ -106,9 +106,22 @@ jobs:
           asset_path: odango-linux-${{ matrix.arch }}.tar.gz
           asset_name: odango-linux-${{ matrix.arch }}.tar.gz
           asset_content_type: application/gzip
+      - name: Install packaging tools
+        run: |
+          sudo apt-get install -y rpm ruby ruby-dev flatpak flatpak-builder
+          sudo gem install --no-document fpm -v 1.18.0
+          # flatpak-builder needs unprivileged user namespaces (restricted by AppArmor on newer Ubuntu)
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Build deb, rpm, AppImage and flatpak
+        run: ./scripts/package-linux.sh ${{ matrix.arch }}
+      - name: Upload packages to release
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" odango-linux-${{ matrix.arch }}.{deb,rpm,AppImage,flatpak} --clobber
 
   deploy_snapstore:
     strategy:
+      fail-fast: false
       matrix:
         arch: [ x64, arm64 ]
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-latest'}}
