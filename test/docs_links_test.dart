@@ -43,7 +43,7 @@ void main() {
 
   test('no help button of the app opens a page of another project', () {
     for (final path in [
-      'lib/utils/background_push.dart',
+      'lib/utils/notifications/background_push.dart',
       'lib/pages/chat/sticker_picker_dialog.dart',
       'lib/pages/chat_encryption_settings/chat_encryption_settings_view.dart',
     ]) {

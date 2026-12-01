@@ -48,7 +48,7 @@ class StateMessage extends StatelessWidget {
         event,
       ),
       _ when event.type != EventTypes.Encrypted || event.redacted =>
-        stripBidiOverrides(event.calcLocalizedBodyFallback(MatrixLocals(l10n))),
+        stripBidiOverrides(event.calcLocalizedBody(MatrixLocals(l10n))),
       _ => l10n.messageNotDecryptable,
     };
     final more = onExpand == null ? null : l10n.moreEvents;

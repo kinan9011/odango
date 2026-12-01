@@ -93,9 +93,9 @@ void main() {
       stateKey: '@kim:example.org',
       originServerTs: DateTime.now(),
     );
-    room.states[kim.type] = {kim.stateKey!: kim};
-    room.states[EventTypes.RoomMember] = {
-      '@kim:example.org': Event(
+    room.setState(kim);
+    room.setState(
+      Event(
         type: EventTypes.RoomMember,
         content: {'membership': 'join', 'displayname': 'Kim Sato'},
         room: room,
@@ -104,7 +104,7 @@ void main() {
         stateKey: '@kim:example.org',
         originServerTs: DateTime.now(),
       ),
-    };
+    );
     if (sharing) {
       await share.start(
         room.id,

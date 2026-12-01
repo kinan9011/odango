@@ -11,6 +11,7 @@ import 'package:odango/utils/location/beacon_names.dart';
 import 'package:odango/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/room_beacons.dart';
 
+import 'utils/room_state.dart';
 import 'utils/test_client.dart';
 
 final now = DateTime.utc(2026, 11, 24, 12);
@@ -59,8 +60,7 @@ Event beacon({
   originServerTs: now.add(Duration(seconds: seconds)),
 );
 
-void setState(Event e) =>
-    room.states[e.type] = {...?room.states[e.type], e.stateKey!: e};
+void setState(Event e) => room.setState(e);
 
 void main() {
   setUpAll(() async {
@@ -68,7 +68,7 @@ void main() {
     room = Room(id: '!room:example.org', client: client);
   });
 
-  setUp(() => room.states.remove(BeaconNames.infoUnstable));
+  setUp(() => clearState(room, BeaconNames.infoUnstable));
 
   test('a sharer with a fix is found', () {
     setState(info());

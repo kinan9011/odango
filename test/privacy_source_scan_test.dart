@@ -97,8 +97,8 @@ void main() {
       'start offline', () {
     final counts = {
       'lib/main.dart': 1,
-      'lib/utils/push_helper.dart': 2,
-      'lib/utils/notification_background_handler.dart': 2,
+      'lib/utils/notifications/push_helper.dart': 2,
+      'lib/utils/notifications/notification_background_handler.dart': 2,
     };
     for (final entry in counts.entries) {
       final text = File(entry.key).readAsStringSync();

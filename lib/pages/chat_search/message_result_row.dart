@@ -46,7 +46,7 @@ class MessageResultRow extends StatelessWidget {
     final text = stripBidiOverrides(
       cappedText(
         event
-            .calcLocalizedBodyFallback(
+            .calcLocalizedBody(
               plaintextBody: true,
               removeMarkdown: true,
               MatrixLocals(l10n),

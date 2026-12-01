@@ -49,7 +49,7 @@ void main() {
 
   testWidgets('a running share shows when it ends', (tester) async {
     final e = info();
-    room.states[e.type] = {e.stateKey!: e};
+    room.setState(e);
     await pump(tester, e, now.add(const Duration(minutes: 1)));
     expect(find.text('Live location'), findsOneWidget);
     expect(find.textContaining('Live until'), findsOneWidget);
@@ -57,7 +57,7 @@ void main() {
 
   testWidgets('a share past its timeout says it ended', (tester) async {
     final e = info();
-    room.states[e.type] = {e.stateKey!: e};
+    room.setState(e);
     await pump(tester, e, now.add(const Duration(minutes: 20)));
     expect(find.text('Live location ended'), findsOneWidget);
   });
@@ -65,14 +65,14 @@ void main() {
   testWidgets('an older share that was replaced says it ended', (tester) async {
     final old = info();
     final newer = info(id: r'$newer', live: false);
-    room.states[newer.type] = {newer.stateKey!: newer};
+    room.setState(newer);
     await pump(tester, old, now.add(const Duration(minutes: 1)));
     expect(find.text('Live location ended'), findsOneWidget);
   });
 
   testWidgets('T-5 the bubble never loads a map by itself', (tester) async {
     final e = info();
-    room.states[e.type] = {e.stateKey!: e};
+    room.setState(e);
     await pump(tester, e, now);
     expect(find.byType(FlutterMap), findsNothing);
   });

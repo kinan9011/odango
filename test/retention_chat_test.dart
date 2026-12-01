@@ -16,6 +16,7 @@ import 'package:odango/utils/retention/retention_policy.dart';
 import 'utils/chat_page_harness.dart';
 import 'utils/golden.dart';
 import 'utils/recording_api.dart';
+import 'utils/room_state.dart';
 
 void main() {
   final api = RecordingApi();
@@ -28,7 +29,7 @@ void main() {
     await AppSettings.sendTypingNotifications.setItem(false);
   });
   tearDown(() async {
-    harness.room.states.remove(RetentionPolicy.eventType);
+    clearState(harness.room, RetentionPolicy.eventType);
     await harness.tearDown();
   });
 

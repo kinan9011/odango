@@ -417,6 +417,7 @@ void main() {
           waitForFirstSync: false,
         );
         addTearDown(() => fresh.dispose(closeDatabase: true));
+        await fresh.abortSync();
         expect(fresh.prevBatch, isNull);
         final room = searchRoom(fresh, '!late:example.org');
         fresh.rooms.add(room);

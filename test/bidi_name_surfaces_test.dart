@@ -24,6 +24,7 @@ import 'package:odango/widgets/member_actions_popup_menu_button.dart';
 
 import 'utils/chat_page_harness.dart';
 import 'utils/details_fixtures.dart';
+import 'utils/room_state.dart';
 
 final rlo = String.fromCharCode(0x202E);
 final lre = String.fromCharCode(0x202A);
@@ -71,8 +72,8 @@ void main() {
       members: 1,
     );
     if (name == null) {
-      room.states.remove(EventTypes.RoomName);
-      room.states.remove(EventTypes.RoomCanonicalAlias);
+      clearState(room, EventTypes.RoomName);
+      clearState(room, EventTypes.RoomCanonicalAlias);
     }
     putState(
       room,

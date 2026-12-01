@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' hide Client;
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
+import 'package:mime/mime.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/archive_guard.dart';
 import 'package:odango/utils/file_selector.dart';
@@ -416,7 +417,11 @@ class EmotesSettingsController extends State<EmotesSettings> {
         final archive = Archive();
         for (final entry in pack.images.entries) {
           final emote = entry.value;
-          final name = entry.key;
+          final mimeType = emote.info?.tryGet<String>('mimetype');
+          final fileType = mimeType == null
+              ? null
+              : extensionFromMime(mimeType);
+          final name = '${entry.key}.${fileType ?? 'png'}';
           final url = await emote.url.getDownloadUri(client);
           final response = await get(
             url,

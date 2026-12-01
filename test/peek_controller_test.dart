@@ -7,7 +7,6 @@
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:matrix/src/models/timeline_chunk.dart';
@@ -244,10 +243,7 @@ void main() {
     await controller.open();
     controller.close();
     expect(room.last!.cancelled, 1);
-    expect(
-      () => controller.events.addListener(() {}),
-      throwsA(isA<FlutterError>()),
-    );
+    expect(() => controller.events.addListener(() {}), throwsStateError);
     expect(room.signals, isEmpty);
   });
 

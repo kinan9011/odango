@@ -30,10 +30,12 @@ import 'package:odango/utils/location/live_share_controller.dart';
 import 'package:odango/utils/logout_cleanup.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_file_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_live_share_ports.dart';
-import 'package:odango/utils/notification_background_handler.dart';
+import 'package:odango/utils/notifications/background_push.dart';
+import 'package:odango/utils/notifications/notification_background_handler.dart';
+import 'package:odango/utils/notifications/push_helper.dart';
+import 'package:odango/utils/notifications/show_local_notification.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/privacy/presence_policy.dart';
-import 'package:odango/utils/push_helper.dart';
 import 'package:odango/utils/spaces/legacy_cache_purge.dart';
 import 'package:odango/utils/status/status_clear_store.dart';
 import 'package:odango/utils/uia_request_manager.dart';
@@ -46,14 +48,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/setting_keys.dart';
 import '../pages/key_verification/key_verification_dialog.dart';
 import '../utils/account_bundles.dart';
-import '../utils/background_push.dart';
 import '../utils/scheduling/scheduled_queue.dart';
 import '../utils/scheduling/scheduled_store.dart';
 import '../utils/search/index_feeder.dart';
 import '../utils/search/message_index.dart';
 import '../utils/server_capabilities/call_support.dart';
 import '../utils/server_capabilities/server_capabilities_service.dart';
-import 'local_notifications_extension.dart';
 
 class Matrix extends StatefulWidget {
   final Widget? child;
@@ -536,9 +536,16 @@ class MatrixState extends State<Matrix> {
         if (kIsWeb) {
           WebFlutterLocalNotificationsPlugin().requestNotificationsPermission();
         }
-        onNotification[name] ??= c.onNotification.stream.listen(
-          showLocalNotification,
-        );
+        onNotification[name] ??= c.onNotification.stream.listen((event) {
+          if (!mounted) return;
+          showLocalNotification(
+            event,
+            context: context,
+            activeRoomId: activeRoomId,
+            callsAvailableFor: callsAvailableFor,
+            joinCall: joinCall,
+          );
+        });
       });
     }
     onReceipts[name] ??= c.onSync.stream.listen(

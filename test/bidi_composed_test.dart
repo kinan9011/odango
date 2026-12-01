@@ -240,7 +240,7 @@ void main() {
         originServerTs: DateTime.now(),
       );
       expect(
-        ban.calcLocalizedBodyFallback(locals),
+        ban.calcLocalizedBody(locals),
         l10n.bannedUser('Mallory$rli$pdi', 'Bob'),
       );
     });
@@ -266,7 +266,7 @@ void main() {
         },
       );
       expect(
-        redacted.calcLocalizedBodyFallback(locals),
+        redacted.calcLocalizedBody(locals),
         l10n.redactedBy('Mallory$rli$pdi'),
       );
     });
@@ -331,7 +331,7 @@ void main() {
       );
       expect(
         image.safeLocalizedBodyFallback(locals, withSenderNamePrefix: true),
-        image.calcLocalizedBodyFallback(locals),
+        image.calcLocalizedBody(locals),
       );
       final redacted = Event(
         type: EventTypes.Message,
@@ -386,9 +386,21 @@ void main() {
         redacted,
       ];
       for (final event in events) {
+        final body = event.calcLocalizedBody(locals);
+        final prefixed =
+            event.type == EventTypes.Message &&
+                event.redactedBecause == null &&
+                {
+                  MessageTypes.Text,
+                  MessageTypes.Notice,
+                  MessageTypes.Emote,
+                  MessageTypes.None,
+                }.contains(event.messageType)
+            ? '${event.senderId == event.room.client.userID ? locals.you : event.senderFromMemoryOrFallback.calcDisplayname(i18n: locals)}: $body'
+            : body;
         expect(
           event.safeLocalizedBodyFallback(locals, withSenderNamePrefix: true),
-          event.calcLocalizedBodyFallback(locals, withSenderNamePrefix: true),
+          prefixed,
           reason: '${event.type} ${event.messageType}',
         );
       }

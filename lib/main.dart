@@ -24,7 +24,8 @@ import 'package:odango/utils/font_licenses.dart';
 import 'package:odango/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
 import 'package:odango/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/cipher.dart';
 import 'package:odango/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/database_open_error.dart';
-import 'package:odango/utils/notification_background_handler.dart';
+import 'package:odango/utils/notifications/background_push.dart';
+import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/privacy/presence_policy.dart';
 import 'package:odango/utils/secure_storage.dart';
@@ -33,7 +34,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:universal_html/universal_html.dart' as web;
 
 import 'config/setting_keys.dart';
-import 'utils/background_push.dart';
 import 'widgets/fluffy_chat_app.dart';
 
 ReceivePort? mainIsolateReceivePort;

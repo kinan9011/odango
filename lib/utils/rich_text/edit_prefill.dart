@@ -18,11 +18,7 @@ class EditPrefill {
   final FormatState? format;
 
   static EditPrefill of(Event event, MatrixLocals locals) {
-    final fallback = event.calcLocalizedBodyFallback(
-      locals,
-      withSenderNamePrefix: false,
-      hideReply: true,
-    );
+    final fallback = event.calcLocalizedBody(locals, hideReply: true);
     final html = event.content['formatted_body'];
     if (event.messageType != MessageTypes.Text ||
         event.content['format'] != 'org.matrix.custom.html' ||

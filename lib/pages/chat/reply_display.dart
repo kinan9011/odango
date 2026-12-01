@@ -91,11 +91,7 @@ class _EditContent extends StatelessWidget {
     final l10n = L10n.of(context);
     final text = stripBidiOverrides(
       event
-          .calcLocalizedBodyFallback(
-            MatrixLocals(l10n),
-            withSenderNamePrefix: false,
-            hideReply: true,
-          )
+          .calcLocalizedBody(MatrixLocals(l10n), hideReply: true)
           .trim()
           .replaceAll('\n', ' '),
     );

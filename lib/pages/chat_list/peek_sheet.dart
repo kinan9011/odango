@@ -303,7 +303,7 @@ class _Bubble extends StatelessWidget {
     final l10n = L10n.of(context);
     final outgoing = event.senderId == room.client.userID;
     final text = stripBidiOverrides(
-      event.calcLocalizedBodyFallback(
+      event.calcLocalizedBody(
         MatrixLocals(l10n),
         hideReply: true,
         hideEdit: true,
