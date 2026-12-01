@@ -19,7 +19,8 @@ import 'package:odango/pages/database_key_error/database_key_error_page.dart';
 import 'package:odango/utils/app_lock_settings.dart';
 import 'package:odango/utils/app_temp_directory.dart';
 import 'package:odango/utils/client_manager.dart';
-import 'package:odango/utils/desktop_tray.dart';
+import 'package:odango/utils/desktop_tray_stub.dart'
+    if (dart.library.io) 'package:odango/utils/desktop_tray.dart';
 import 'package:odango/utils/error_reporter.dart';
 import 'package:odango/utils/font_licenses.dart';
 import 'package:odango/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/builder.dart';
