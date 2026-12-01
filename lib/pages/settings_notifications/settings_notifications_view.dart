@@ -11,7 +11,8 @@ import 'package:odango/config/design_constants.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/settings_notifications/push_rule_extensions.dart';
-import 'package:odango/utils/desktop_tray.dart';
+import 'package:odango/utils/desktop_tray_stub.dart'
+    if (dart.library.io) 'package:odango/utils/desktop_tray.dart';
 import 'package:odango/utils/notifications/background_push.dart';
 import 'package:odango/utils/notifications/push_helper.dart';
 import 'package:odango/utils/platform_infos.dart';
