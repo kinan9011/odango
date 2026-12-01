@@ -53,7 +53,13 @@ Future<void> initDesktopTray(List<String> args) async {
   menu.addItem(show);
   menu.addItem(quit);
   trayIcon.setContextMenu(menu);
-  trayIcon.setContextMenuTrigger(ContextMenuTrigger.rightClicked);
+  // nativeapi on Linux ignores the StatusNotifierItem Activate call and only
+  // exports the menu to the shell for the clicked trigger.
+  trayIcon.setContextMenuTrigger(
+    PlatformInfos.isLinux
+        ? ContextMenuTrigger.clicked
+        : ContextMenuTrigger.rightClicked,
+  );
   trayIcon.addListener((event) {
     if (event is TrayIconClickedEvent) _showWindow();
   });
