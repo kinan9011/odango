@@ -315,6 +315,7 @@ const runtimeStateSettings = <AppSettings<Object?>>{
 const webDeniedSettings = <AppSettings<Object?>>{
   ...runtimeStateSettings,
   AppSettings.pushNotificationsGatewayUrl,
+  AppSettings.startAtLogin,
   AppSettings.pushNotificationsPusherFormat,
   AppSettings.fallbackLiveKitInstance,
   AppSettings.spaceNavigation,
