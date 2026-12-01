@@ -80,7 +80,7 @@ flutter build apk --release
 git checkout -- pubspec.yaml pubspec.lock lib android
 ```
 
-Desktop (Linux, Windows, macOS web) has no remote push; notifications only show while the app is running.
+Desktop (Linux, Windows, macOS, web) has no remote push; notifications only show while the app is running. On Linux and Windows, closing the window hides Odango to the system tray instead of quitting, so notifications keep arriving until you choose Quit in the tray menu. On Linux, Settings > Notifications > Start at login starts it hidden in the tray after you sign in. GNOME shows the tray icon only with the AppIndicator extension (Ubuntu enables it).
 
 ## 5. Check it works
 

@@ -147,6 +147,7 @@ enum AppSettings<T> {
     'com.swovo.odango.send_timeline_event_timeout',
     15,
   ),
+  startAtLogin<bool>('com.swovo.odango.start_at_login', false),
   webNotificationSound<bool>('com.swovo.odango.web_notification_sound', true),
   chatFilter<String>('com.swovo.odango.chat_filter', 'allChats'),
   hideRoomsInSpaces<bool>('com.swovo.odango.hideRoomsInSpaces', false),

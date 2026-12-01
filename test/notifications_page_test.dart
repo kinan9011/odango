@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/pages/settings_notifications/settings_notifications.dart';
+import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
 import 'package:odango/widgets/settings/settings_notice.dart';
 import 'package:odango/widgets/settings/settings_toggle_row.dart';
@@ -44,7 +45,8 @@ void main() {
 
   testWidgets('one card per rule kind, rows as toggle rows', (tester) async {
     await open(tester);
-    expect(find.byType(SettingsToggleRow), findsNWidgets(9));
+    final startAtLoginRow = PlatformInfos.isLinux ? 1 : 0;
+    expect(find.byType(SettingsToggleRow), findsNWidgets(9 + startAtLoginRow));
     expect(find.text('GENERAL NOTIFICATION SETTINGS'), findsOneWidget);
     expect(find.text('CONTENT NOTIFICATION SETTINGS'), findsOneWidget);
     expect(find.text('OTHER NOTIFICATION SETTINGS'), findsOneWidget);
