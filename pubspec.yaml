@@ -105,6 +105,7 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   license_checker: ^1.6.2
+  sqflite_common: ^2.5.6
   vodozemac: ^0.10.0
 
 flutter:

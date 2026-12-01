@@ -69,7 +69,20 @@ apps:
 
 Run it with the official image (`matrixdotorg/sygnal`) or `pip install matrix-sygnal` and `python -m sygnal.sygnal` under systemd, and put a TLS reverse proxy for `push.swovo.de` in front of port 5000 (`proxy_pass http://127.0.0.1:5000;`, forward `X-Forwarded-For`). Keep the service-account file readable by the Sygnal user only (`chmod 600`). Check the Sygnal documentation for the options of your version.
 
-## 4. Check it works
+## 4. Local release build
+
+Push only works in a build that has Firebase wired in. `google-services.json` alone is not enough: `add-firebase-messaging.sh` enables the FCM code, which is commented out in the repository. The script edits tracked files, so undo it after the build:
+
+```sh
+cp google-services.json android/app/google-services.json
+./scripts/add-firebase-messaging.sh
+flutter build apk --release
+git checkout -- pubspec.yaml pubspec.lock lib android
+```
+
+Desktop (Linux, Windows, macOS web) has no remote push; notifications only show while the app is running.
+
+## 5. Check it works
 
 - `curl -i -X POST https://push.swovo.de/_matrix/push/v1/notify -H 'Content-Type: application/json' -d '{}'` answers `400`, so the gateway is up.
 - Sign in on a device. `GET /_matrix/client/v3/pushers` shows a pusher with `app_id` `de.swovo.odango.<deviceId>` and the gateway URL.
