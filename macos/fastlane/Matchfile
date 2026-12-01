@@ -1,5 +1,5 @@
 git_url(ENV["MATCH_GIT_URL"])
-git_branch("macos")
+git_branch("main")
 
 storage_mode("git")
 

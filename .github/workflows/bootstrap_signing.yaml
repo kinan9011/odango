@@ -16,6 +16,8 @@ jobs:
   match:
     runs-on: macos-15
     strategy:
+      max-parallel: 1
+      fail-fast: false
       matrix:
         platform: [ios, macos]
     steps:
