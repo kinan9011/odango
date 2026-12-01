@@ -21,6 +21,8 @@ import 'package:odango/utils/account_hooks.dart';
 import 'package:odango/utils/app_start_hooks.dart';
 import 'package:odango/utils/chat_list/archive_policy.dart';
 import 'package:odango/utils/client_manager.dart';
+import 'package:odango/utils/desktop_tray_stub.dart'
+    if (dart.library.io) 'package:odango/utils/desktop_tray.dart';
 import 'package:odango/utils/draft_migration.dart';
 import 'package:odango/utils/draft_store.dart';
 import 'package:odango/utils/hidden_topics_store.dart';
@@ -532,10 +534,11 @@ class MatrixState extends State<Matrix> {
     );
     final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
     if (PlatformInfos.isWeb || PlatformInfos.isDesktop) {
-      c.onSync.stream.first.then((s) {
+      c.onSync.stream.first.then((s) async {
         if (kIsWeb) {
           WebFlutterLocalNotificationsPlugin().requestNotificationsPermission();
         }
+        await _loadMissingPushRules(c);
         onNotification[name] ??= c.onNotification.stream.listen((event) {
           if (!mounted) return;
           showLocalNotification(
@@ -558,6 +561,28 @@ class MatrixState extends State<Matrix> {
         flutterLocalNotificationsPlugin,
       ),
     );
+  }
+
+  /// The SDK only learns the push rules from a sync that carries them, and
+  /// incremental syncs skip unchanged ones. Without them nothing notifies.
+  Future<void> _loadMissingPushRules(Client client) async {
+    if (client.accountData.containsKey(EventTypes.PushRules)) return;
+    try {
+      final rules = await client.getPushRules();
+      await client.handleSync(
+        SyncUpdate(
+          nextBatch: '',
+          accountData: [
+            BasicEvent(
+              type: EventTypes.PushRules,
+              content: {'global': rules.toJson()},
+            ),
+          ],
+        ),
+      );
+    } catch (e, s) {
+      Logs().w('Unable to load the push rules', e, s);
+    }
   }
 
   /// Ends a live share of [client] while its token still works, then signs
@@ -608,12 +633,18 @@ class MatrixState extends State<Matrix> {
           iOS: const DarwinInitializationSettings(),
           android: const AndroidInitializationSettings('notifications_icon'),
         ),
-        onDidReceiveNotificationResponse: (response) => notificationTap(
-          response,
-          clients: widget.clients,
-          router: FluffyChatApp.router,
-          l10n: null,
-        ),
+        onDidReceiveNotificationResponse: (response) async {
+          if (response.notificationResponseType !=
+              NotificationResponseType.notificationDismissed) {
+            unawaited(showDesktopWindow());
+          }
+          await notificationTap(
+            response,
+            clients: widget.clients,
+            router: FluffyChatApp.router,
+            l10n: null,
+          );
+        },
       );
     }
 
