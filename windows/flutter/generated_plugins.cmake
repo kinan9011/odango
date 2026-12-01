@@ -18,13 +18,14 @@ list(APPEND FLUTTER_PLUGIN_LIST
   pasteboard
   record_windows
   screen_retriever_windows
-  url_launcher_windows
   share_plus
+  url_launcher_windows
   window_manager
   window_to_front
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
+  cnativeapi
   flutter_local_notifications_windows
   flutter_vodozemac
   jni

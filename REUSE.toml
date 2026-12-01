@@ -69,6 +69,7 @@ path = [
     "web/favicon.png",
     "snap/gui/*.png",
     "windows/runner/resources/app_icon.ico",
+    "assets/logo/mini/app_icon.ico",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "2026-Present Odango contributors"
