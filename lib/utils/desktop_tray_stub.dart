@@ -6,3 +6,5 @@
 Future<void> initDesktopTray(List<String> args) => Future.value();
 
 Future<void> setStartAtLogin(bool enabled) => Future.value();
+
+Future<void> showDesktopWindow() => Future.value();

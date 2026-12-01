@@ -38,7 +38,7 @@ Future<void> initDesktopTray(List<String> args) async {
     MenuItemType.normal,
   )!;
   show.addListener((event) {
-    if (event is MenuItemClickedEvent) _showWindow();
+    if (event is MenuItemClickedEvent) showDesktopWindow();
   });
   final quit = MenuItem.createWithLabelAndType(
     l10n.trayQuit,
@@ -61,7 +61,7 @@ Future<void> initDesktopTray(List<String> args) async {
         : ContextMenuTrigger.rightClicked,
   );
   trayIcon.addListener((event) {
-    if (event is TrayIconClickedEvent) _showWindow();
+    if (event is TrayIconClickedEvent) showDesktopWindow();
   });
   trayIcon.setVisible(true);
   _keepAlive.addAll([trayIcon, menu, show, quit]);
@@ -69,9 +69,16 @@ Future<void> initDesktopTray(List<String> args) async {
   if (args.contains(_hiddenArg)) await windowManager.hide();
 }
 
-Future<void> _showWindow() async {
+Future<void> showDesktopWindow() async {
+  if (!PlatformInfos.isLinux && !PlatformInfos.isWindows) return;
   await windowManager.show();
   await windowManager.focus();
+  if (!PlatformInfos.isLinux) return;
+  // Workaround: after a GTK hide and show Flutter paints nothing until the
+  // window size changes.
+  final size = await windowManager.getSize();
+  await windowManager.setSize(Size(size.width + 1, size.height));
+  await windowManager.setSize(size);
 }
 
 class _CloseToTray with WindowListener {
