@@ -75,9 +75,8 @@ void main(List<String> args) => runZonedGuarded(() async {
   // widget bindings are initialized already.
   WidgetsFlutterBinding.ensureInitialized();
   registerFontLicenses();
-  if (!isIntegrationTest) await initDesktopTray(args);
-
   final store = await AppSettings.init();
+  if (!isIntegrationTest) await initDesktopTray(args);
   Logs().i('Welcome to ${AppSettings.applicationName.value} <3');
   await sweepAppTempDirectory();
 
