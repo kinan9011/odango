@@ -55,7 +55,11 @@ platform :mac do
       workspace: "Runner.xcworkspace",
       scheme: "Runner",
       export_method: "app-store",
-      export_options: { manageAppVersionAndBuildNumber: false }
+      export_options: {
+        manageAppVersionAndBuildNumber: false,
+        signingCertificate: "Apple Distribution",
+        installerSigningCertificate: "3rd Party Mac Developer Installer"
+      }
     )
     upload_to_testflight(
       app_platform: "osx",
@@ -79,7 +83,11 @@ platform :mac do
       workspace: "Runner.xcworkspace",
       scheme: "Runner",
       export_method: "app-store",
-      export_options: { manageAppVersionAndBuildNumber: false }
+      export_options: {
+        manageAppVersionAndBuildNumber: false,
+        signingCertificate: "Apple Distribution",
+        installerSigningCertificate: "3rd Party Mac Developer Installer"
+      }
     )
     upload_to_app_store(
       submit_for_review: true,

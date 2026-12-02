@@ -11,6 +11,10 @@ on:
         description: App Store Connect API Issuer ID
         type: string
         required: true
+      force_profiles:
+        description: Regenerate iOS profiles (after changing App ID capabilities)
+        type: boolean
+        default: false
 
 jobs:
   match:
@@ -47,7 +51,7 @@ jobs:
           if [ "${{ matrix.platform }}" = "macos" ]; then
             fastlane match appstore --platform macos --additional_cert_types mac_installer_distribution --api_key_path "$RUNNER_TEMP/api_key.json"
           else
-            fastlane match appstore --api_key_path "$RUNNER_TEMP/api_key.json"
+            fastlane match appstore --api_key_path "$RUNNER_TEMP/api_key.json" ${{ inputs.force_profiles && '--force' || '' }}
           fi
       - name: Remove API key file
         if: always()
