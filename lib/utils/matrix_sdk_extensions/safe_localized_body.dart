@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:matrix/matrix.dart';
+import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/chat/text_direction.dart';
+import 'package:odango/utils/matrix_sdk_extensions/filament_gallery.dart';
 
 const _textOnlyMessageTypes = {
   MessageTypes.Text,
@@ -24,19 +26,31 @@ extension SafeLocalizedBody on Event {
     bool plaintextBody = false,
     bool removeMarkdown = false,
   }) {
-    final body = stripBidiOverrides(
-      calcLocalizedBody(
-        i18n,
-        hideReply: hideReply,
-        hideEdit: hideEdit,
-        plaintextBody: plaintextBody,
-        removeMarkdown: removeMarkdown,
-      ),
-    );
+    final attachments = filamentGalleryAttachments;
+    final caption = content.tryGet<String>('body');
+    final body = attachments.isNotEmpty
+        ? [
+            if (caption != null && caption.isNotEmpty) safeDisplayText(caption),
+            for (final attachment in attachments)
+              safeDisplayText(
+                attachment.content.tryGet<String>('filename') ??
+                    attachment.body,
+                maxGraphemes: 255,
+              ),
+          ].join(', ')
+        : stripBidiOverrides(
+            calcLocalizedBody(
+              i18n,
+              hideReply: hideReply,
+              hideEdit: hideEdit,
+              plaintextBody: plaintextBody,
+              removeMarkdown: removeMarkdown,
+            ),
+          );
     if (!withSenderNamePrefix ||
         redactedBecause != null ||
         type != EventTypes.Message ||
-        !_textOnlyMessageTypes.contains(messageType)) {
+        (attachments.isEmpty && !_textOnlyMessageTypes.contains(messageType))) {
       return body;
     }
     final name = senderId == room.client.userID

@@ -14,6 +14,7 @@ import 'package:odango/pages/topics/topics_page.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/hidden_topics_store.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/topics/topic.dart';
 import 'package:odango/utils/topics/topics_model.dart';
@@ -325,7 +326,7 @@ class _List extends StatelessWidget {
       hue: 268,
       lastPreview: main
           ? safeDisplayText(
-              last.calcLocalizedBody(
+              last.safeLocalizedBodyFallback(
                 MatrixLocals(L10n.of(context)),
                 hideReply: true,
                 hideEdit: true,

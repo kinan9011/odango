@@ -14,6 +14,7 @@ import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/client_download_content_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:odango/utils/notifications/push_helper.dart';
@@ -71,7 +72,7 @@ Future<void> showLocalNotification(
 
   final title = event.room.safeLocalizedDisplayname(MatrixLocals(l10n));
   var body = stripBidiOverrides(
-    event.calcLocalizedBody(
+    event.safeLocalizedBodyFallback(
       MatrixLocals(l10n),
       plaintextBody: true,
       hideReply: true,

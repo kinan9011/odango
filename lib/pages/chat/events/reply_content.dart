@@ -9,6 +9,7 @@ import 'package:odango/config/app_tokens.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/widgets/auto_direction.dart';
 
 import 'message_bubble.dart';
@@ -40,7 +41,7 @@ class ReplyContent extends StatelessWidget {
               displayEvent.senderFromMemoryOrFallback.calcDisplayname(),
         ),
         text: displayEvent
-            .calcLocalizedBody(
+            .safeLocalizedBodyFallback(
               MatrixLocals(L10n.of(context)),
               hideReply: true,
               plaintextBody: true,

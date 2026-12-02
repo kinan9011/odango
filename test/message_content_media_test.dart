@@ -14,16 +14,19 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/pages/chat/chat.dart';
+import 'package:odango/pages/chat/events/file_bubble_view.dart';
 import 'package:odango/pages/chat/events/image_bubble.dart';
 import 'package:odango/pages/chat/events/live_location_bubble.dart';
 import 'package:odango/pages/chat/events/map_bubble.dart';
 import 'package:odango/pages/chat/events/message_content.dart';
+import 'package:odango/pages/chat/events/message_download_content.dart';
 import 'package:odango/pages/chat/events/round_video_bubble.dart';
 import 'package:odango/pages/chat/events/video_player.dart';
 import 'package:odango/pages/chat/events/view_once.dart';
 import 'package:odango/utils/location/beacon_names.dart';
 
 import 'utils/chat_page_harness.dart';
+import 'utils/filament_gallery_fixtures.dart';
 
 void main() {
   final harness = ChatPageHarness();
@@ -81,6 +84,49 @@ void main() {
     'url': 'mxc://example.org/clip',
     'info': {'duration': 5000, 'w': 480, 'h': 480},
     ...extra,
+  });
+
+  testWidgets('a Filament gallery shows both encrypted PDFs as download rows', (
+    tester,
+  ) async {
+    final content = filamentGalleryContent()..['body'] = 'Travel documents';
+    await harness.open(tester, width: 360);
+    final controller = tester.state<ChatController>(
+      find.byType(ChatPageWithRoom),
+    );
+    controller.timeline!.events.insert(0, event(EventTypes.Message, content));
+    controller.updateView();
+    await harness.settle(tester, rounds: 3);
+    expect(find.byType(MessageDownloadContent), findsNWidgets(2));
+    expect(find.text('visa-letter.pdf'), findsOneWidget);
+    expect(find.text('itinerary.pdf'), findsOneWidget);
+    expect(find.text('Travel documents'), findsOneWidget);
+    expect(find.textContaining('Unknown message format'), findsNothing);
+    final rows = tester.widgetList<FileBubbleView>(find.byType(FileBubbleView));
+    expect(rows.every((row) => row.onTap != null), isTrue);
+    final downloads = tester.widgetList<MessageDownloadContent>(
+      find.byType(MessageDownloadContent),
+    );
+    expect(downloads.every((row) => row.event.isAttachmentEncrypted), isTrue);
+    await harness.finish(tester);
+  });
+
+  testWidgets('an invalid gallery falls back to its text', (tester) async {
+    await show(
+      tester,
+      event(EventTypes.Message, {
+        'msgtype': 'dm.filament.gallery',
+        'body': 'Unavailable files',
+        'itemtypes': [
+          null,
+          42,
+          {'itemtype': 'm.file'},
+        ],
+      }),
+    );
+    expect(find.byType(MessageDownloadContent), findsNothing);
+    expect(find.textContaining('Unavailable files'), findsOneWidget);
+    await harness.finish(tester);
   });
 
   testWidgets('a video with the round flag is a 132 px circle', (tester) async {

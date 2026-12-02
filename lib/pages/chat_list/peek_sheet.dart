@@ -18,6 +18,7 @@ import 'package:odango/utils/chat_list/peek_menu.dart';
 import 'package:odango/utils/glass_policy.dart';
 import 'package:odango/utils/matrix_sdk_extensions/chat_list_room_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/string_color.dart';
 import 'package:odango/widgets/avatar.dart';
@@ -303,7 +304,7 @@ class _Bubble extends StatelessWidget {
     final l10n = L10n.of(context);
     final outgoing = event.senderId == room.client.userID;
     final text = stripBidiOverrides(
-      event.calcLocalizedBody(
+      event.safeLocalizedBodyFallback(
         MatrixLocals(l10n),
         hideReply: true,
         hideEdit: true,

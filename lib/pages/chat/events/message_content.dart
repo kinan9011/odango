@@ -18,6 +18,7 @@ import 'package:odango/pages/image_viewer/image_viewer.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/location/beacon_names.dart';
 import 'package:odango/utils/location/geo_uri.dart';
+import 'package:odango/utils/matrix_sdk_extensions/filament_gallery.dart';
 import 'package:odango/utils/media/album_grouper.dart';
 import 'package:odango/utils/visible_id.dart';
 
@@ -77,6 +78,33 @@ class MessageContent extends StatelessWidget {
           );
         }
         switch (event.messageType) {
+          case filamentGalleryMessageType:
+            final attachments = event.filamentGalleryAttachments;
+            if (attachments.isEmpty) continue textmessage;
+            final caption = event.content.tryGet<String>('body');
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final attachment in attachments)
+                  MessageDownloadContent(
+                    attachment,
+                    textColor: textColor,
+                    linkColor: linkColor,
+                  ),
+                if (caption != null && caption.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 13,
+                      vertical: 8,
+                    ),
+                    child: Text(
+                      stripBidiOverrides(caption),
+                      style: TextStyle(color: textColor, fontSize: fontSize),
+                    ),
+                  ),
+              ],
+            );
           case MessageTypes.Image:
           case MessageTypes.Sticker:
             if (event.redacted) continue textmessage;

@@ -477,6 +477,10 @@ final c = visibleId(user.displayName!);
           'screen reader label, safeDisplayText',
       'lib/pages/chat/events/message_download_content.dart':
           'file name through safeDisplayText',
+      'lib/utils/matrix_sdk_extensions/filament_gallery.dart':
+          'validates the item name, never drawn here',
+      'lib/utils/matrix_sdk_extensions/safe_localized_body.dart':
+          'caption and file names through safeDisplayText',
       'lib/pages/chat_list/chat_list_item.dart': 'RowPreview strips',
       'lib/pages/chat/sticker_picker_dialog.dart': 'tooltip stripped',
       'lib/pages/image_viewer/video_player.dart': 'a temp file name',
