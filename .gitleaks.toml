@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Secret scanning for CI. Extends the default rules; allow only documented
+# placeholders and fixtures below, anything else fails the build.
+[extend]
+useDefault = true
