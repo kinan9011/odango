@@ -113,3 +113,15 @@ SPDX-FileCopyrightText = [
     "2026 Contributors to FluffyChat"
 ]
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+    "assets/wallpapers/telegram/**",
+    "third_party/telegram_wallpapers/**"
+]
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "Telegram contributors",
+    "2026 Odango Contributors"
+]
+SPDX-License-Identifier = "GPL-2.0-or-later"

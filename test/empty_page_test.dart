@@ -21,7 +21,8 @@ void main() {
     );
     expect(find.byType(ChatWallpaper), findsOneWidget);
     expect(find.text('Select a chat to start messaging'), findsOneWidget);
-    expect(find.byType(Image), findsNothing);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byKey(ChatWallpaper.bundledImageKey), findsOneWidget);
     expect(
       find.bySemanticsLabel('Select a chat to start messaging'),
       findsOneWidget,

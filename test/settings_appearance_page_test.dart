@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/setting_keys.dart';
+import 'package:odango/pages/chat/chat_wallpaper.dart';
 import 'package:odango/pages/settings_appearance/settings_appearance.dart';
 import 'package:odango/utils/appearance/chat_appearance.dart';
 import 'package:odango/utils/appearance/wallpaper_store.dart';
@@ -87,15 +88,69 @@ void main() {
     await harness.open(tester, path: roomPath());
     await tester.tap(find.byKey(const ValueKey('wallpaper_night')));
     await harness.settle(tester);
-    await tester.tap(
-      find.byKey(SettingsSegmented.segmentKey(BubbleCorners.round)),
+    final round = find.byKey(SettingsSegmented.segmentKey(BubbleCorners.round));
+    await tester.scrollUntilVisible(
+      round,
+      200,
+      scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(round);
+    await tester.pump();
+    await tester.tap(round);
     await harness.settle(tester);
     expect(accountDataWrites().last.json, {
       'v': 1,
       'preset': 'night',
       'corners': 'round',
     });
+    await harness.finish(tester);
+  });
+
+  testWidgets('a Telegram wallpaper in chat scope writes only its preset ID', (
+    tester,
+  ) async {
+    await harness.open(tester, path: roomPath());
+    final tile = find.byKey(const ValueKey('wallpaper_telegram_1'));
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await harness.settle(tester);
+    expect(accountDataWrites().single.json, {'v': 1, 'preset': 'telegram_1'});
+    expect(AppSettings.chatWallpaperPreset.value, 'default');
+    expect(find.byKey(ChatWallpaper.bundledImageKey), findsOneWidget);
+    await harness.finish(tester);
+  });
+
+  testWidgets('a global Telegram choice persists when reopening the chat', (
+    tester,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('telegram_wallpaper_test');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    SettingsAppearanceController.storeOverride = LocalWallpaperStore(
+      baseDir: () async => dir,
+    );
+    await harness.open(
+      tester,
+      path: '/settings/appearance',
+      width: 320,
+      height: 480,
+    );
+    final tile = find.byKey(const ValueKey('wallpaper_telegram_9'));
+    await tester.scrollUntilVisible(
+      tile,
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(tile);
+    await tester.pump();
+    await tester.tap(tile);
+    await harness.settle(tester);
+    expect(AppSettings.chatWallpaperPreset.value, 'telegram_9');
+    expect(accountDataWrites(), isEmpty);
+    expect(api.requests('upload'), isEmpty);
+    expect(tester.takeException(), isNull);
+    await harness.finish(tester);
+    await harness.open(tester);
+    expect(find.byKey(ChatWallpaper.bundledImageKey), findsOneWidget);
     await harness.finish(tester);
   });
 
@@ -141,6 +196,11 @@ void main() {
 
   testWidgets('text size 24 stores a factor of 1.5', (tester) async {
     await harness.open(tester, path: '/settings/appearance');
+    await tester.scrollUntilVisible(
+      find.byType(Slider),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     final slider = tester.widget<Slider>(find.byType(Slider).last);
     slider.onChanged!(24);
     await harness.settle(tester);

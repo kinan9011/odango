@@ -18,6 +18,7 @@ import 'package:odango/pages/app_lock_unavailable/app_lock_unavailable_page.dart
 import 'package:odango/pages/database_key_error/database_key_error_page.dart';
 import 'package:odango/utils/app_lock_settings.dart';
 import 'package:odango/utils/app_temp_directory.dart';
+import 'package:odango/utils/appearance/wallpaper_licenses.dart';
 import 'package:odango/utils/client_manager.dart';
 import 'package:odango/utils/desktop_tray_stub.dart'
     if (dart.library.io) 'package:odango/utils/desktop_tray.dart';
@@ -75,6 +76,7 @@ void main(List<String> args) => runZonedGuarded(() async {
   // widget bindings are initialized already.
   WidgetsFlutterBinding.ensureInitialized();
   registerFontLicenses();
+  registerWallpaperLicenses();
   final store = await AppSettings.init();
   if (!isIntegrationTest) await initDesktopTray(args);
   Logs().i('Welcome to ${AppSettings.applicationName.value} <3');

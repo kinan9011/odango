@@ -3,12 +3,56 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:odango/utils/appearance/chat_appearance.dart';
+import 'package:odango/utils/appearance/wallpaper_licenses.dart';
 import 'package:odango/utils/chat/bubble_shape.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'Telegram attribution and GPL ship in the app license registry',
+    () async {
+      registerWallpaperLicenses();
+      final licenses = await LicenseRegistry.licenses
+          .where((entry) => entry.packages.contains('Telegram wallpapers'))
+          .toList();
+      expect(licenses, hasLength(1));
+      final text = licenses.single.paragraphs.map((p) => p.text).join('\n');
+      expect(text, contains('Telegram contributors'));
+      expect(text, contains('26dbf897e92ed64b5b6033df6484e05e427fa4d7'));
+      expect(text, contains('GNU GENERAL PUBLIC LICENSE'));
+    },
+  );
+
+  test(
+    'all Telegram presets round-trip and bundle both theme variants',
+    () async {
+      final telegram = wallpaperPresets.where((p) => p.telegramNumber != null);
+      expect(telegram, hasLength(9));
+      expect(wallpaperPresets.map((p) => p.id).toSet(), hasLength(14));
+      for (final preset in telegram) {
+        final content = RoomAppearance(preset: preset.id).toContent();
+        expect(RoomAppearance.tryParse(content)?.preset, preset.id);
+        for (final dark in [false, true]) {
+          final bytes = await rootBundle.load(
+            preset.assetForBrightness(dark: dark)!,
+          );
+          final image = img.decodeWebP(bytes.buffer.asUint8List());
+          expect(image, isNotNull);
+          expect((image!.width, image.height), (720, 1480));
+        }
+      }
+      expect(isWallpaperPresetId('telegram_10'), isFalse);
+      expect(isWallpaperPresetId('telegram_1/../../photo'), isFalse);
+    },
+  );
+
   group('RoomAppearance.tryParse', () {
     test('accepts a full valid document', () {
       final parsed = RoomAppearance.tryParse({
