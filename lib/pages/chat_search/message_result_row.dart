@@ -15,6 +15,7 @@ import 'package:odango/utils/chat/message_search_feed.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/date_time_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/widgets/avatar.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
 
@@ -46,7 +47,7 @@ class MessageResultRow extends StatelessWidget {
     final text = stripBidiOverrides(
       cappedText(
         event
-            .calcLocalizedBody(
+            .safeLocalizedBodyFallback(
               plaintextBody: true,
               removeMarkdown: true,
               MatrixLocals(l10n),

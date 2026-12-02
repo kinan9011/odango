@@ -24,6 +24,7 @@ import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/client_manager.dart';
 import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/notifications/call_kit_params.dart';
 import 'package:odango/utils/notifications/notification_avatar_extension.dart';
@@ -214,7 +215,7 @@ Future<void> _tryPushHelper(
   final body = event.type == EventTypes.Encrypted
       ? l10n.newMessageInOdango
       : stripBidiOverrides(
-          event.calcLocalizedBody(
+          event.safeLocalizedBodyFallback(
             matrixLocals,
             plaintextBody: true,
             hideReply: true,
