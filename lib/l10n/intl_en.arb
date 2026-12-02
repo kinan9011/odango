@@ -4375,6 +4375,12 @@
         "type": "String",
         "placeholders": {}
     },
+    "wallpaperPresetDoodle": "Doodle {number}",
+    "@wallpaperPresetDoodle": {
+        "description": "Accessible name of a bundled doodle wallpaper",
+        "type": "String",
+        "placeholders": {"number": {"type": "int"}}
+    },
     "wallpaperPresetDefault": "Default",
     "@wallpaperPresetDefault": {
         "type": "String",

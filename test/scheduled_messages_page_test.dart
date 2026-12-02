@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/config/setting_keys.dart';
+import 'package:odango/pages/chat/chat_wallpaper.dart';
 import 'package:odango/pages/chat/scheduling/scheduled_messages_page.dart';
 import 'package:odango/utils/scheduling/delayed_events_api.dart';
 import 'package:odango/utils/scheduling/scheduled_store.dart';
@@ -433,7 +434,10 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byType(Image), findsNothing);
+      expect(
+        find.byType(Image).evaluate().length,
+        find.byKey(ChatWallpaper.bundledImageKey).evaluate().length,
+      );
       expect(find.text('Scheduled on another device'), findsOneWidget);
     });
 

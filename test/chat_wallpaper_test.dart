@@ -54,13 +54,28 @@ void main() {
     });
   });
 
-  testWidgets('default wallpaper paints the dot grid', (tester) async {
-    await pumpGoldenWidget(
+  for (final brightness in Brightness.values) {
+    testWidgets('default wallpaper uses the supplied image in $brightness', (
       tester,
-      const ChatWallpaper(config: ApplicationAccountConfig()),
-    );
-    expect(find.byKey(ChatWallpaper.dotsKey), findsOneWidget);
-  });
+    ) async {
+      await pumpGoldenWidget(
+        tester,
+        const ChatWallpaper(config: ApplicationAccountConfig()),
+        brightness: brightness,
+      );
+      final image = tester.widget<Image>(
+        find.byKey(ChatWallpaper.bundledImageKey),
+      );
+      expect(
+        (image.image as AssetImage).assetName,
+        brightness == Brightness.dark
+            ? 'assets/wallpapers/telegram/1_dark.webp'
+            : 'assets/wallpapers/telegram/1_light.webp',
+      );
+      expect(find.byKey(ChatWallpaper.dotsKey), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('a custom wallpaper replaces the dots', (tester) async {
     await pumpGoldenWidget(
@@ -124,6 +139,72 @@ void main() {
     expect(find.byType(ImageFiltered), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 1));
+  });
+
+  testWidgets('Telegram wallpaper replaces dots and honors room precedence', (
+    tester,
+  ) async {
+    await pumpGoldenWidget(
+      tester,
+      ChatWallpaper(
+        config: ApplicationAccountConfig(
+          wallpaperUrl: Uri.parse('mxc://example.org/abc'),
+        ),
+        appearance: const ResolvedAppearance(
+          preset: 'telegram_1',
+          accentHue: 220,
+          corners: BubbleCorners.standard,
+          hasRoomOverride: true,
+          hasRoomPreset: true,
+        ),
+      ),
+    );
+    expect(find.byKey(ChatWallpaper.bundledImageKey), findsOneWidget);
+    expect(find.byKey(ChatWallpaper.dotsKey), findsNothing);
+    expect(find.byType(ImageFiltered), findsNothing);
+  });
+
+  testWidgets('a global photo still beats a global Telegram preset', (
+    tester,
+  ) async {
+    await pumpGoldenWidget(
+      tester,
+      ChatWallpaper(
+        client: client,
+        config: ApplicationAccountConfig(
+          wallpaperUrl: Uri.parse('mxc://example.org/abc'),
+        ),
+        appearance: const ResolvedAppearance(
+          preset: 'telegram_1',
+          accentHue: 220,
+          corners: BubbleCorners.standard,
+          hasRoomOverride: false,
+          hasRoomPreset: false,
+        ),
+      ),
+    );
+    expect(find.byKey(ChatWallpaper.bundledImageKey), findsNothing);
+    expect(find.byType(ImageFiltered), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(minutes: 1));
+  });
+
+  testWidgets('Telegram wallpaper light, dark and RTL goldens', (tester) async {
+    await expectGoldenVariants(
+      tester,
+      'telegram_wallpaper',
+      const ChatWallpaper(
+        config: ApplicationAccountConfig(),
+        appearance: ResolvedAppearance(
+          preset: 'telegram_1',
+          accentHue: 220,
+          corners: BubbleCorners.standard,
+          hasRoomOverride: false,
+          hasRoomPreset: false,
+        ),
+      ),
+      size: const Size(360, 720),
+    );
   });
 
   testWidgets('goldens in light and dark', (tester) async {

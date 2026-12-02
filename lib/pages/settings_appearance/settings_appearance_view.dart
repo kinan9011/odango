@@ -37,7 +37,10 @@ class SettingsAppearanceView extends StatelessWidget {
     'sunset' => l10n.wallpaperPresetSunset,
     'night' => l10n.wallpaperPresetNight,
     'paper' => l10n.wallpaperPresetPaper,
-    _ => l10n.wallpaperPresetDefault,
+    _ => switch (wallpaperPresetById(id).telegramNumber) {
+      final int number => l10n.wallpaperPresetDoodle(number),
+      _ => l10n.wallpaperPresetDefault,
+    },
   };
 
   static String cornersName(L10n l10n, BubbleCorners corners) =>
@@ -389,6 +392,7 @@ class _WallpaperRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final tokens = AppTokens.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final imageActive =
         controller.scope == AppearanceScope.all && controller.hasImageWallpaper;
     final canAdd =
@@ -414,6 +418,13 @@ class _WallpaperRow extends StatelessWidget {
                   checked: !imageActive && preset.id == selected,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14),
+                    image: switch (preset.assetForBrightness(dark: dark)) {
+                      final String asset => DecorationImage(
+                        image: ResizeImage(AssetImage(asset), width: 104),
+                        fit: BoxFit.cover,
+                      ),
+                      _ => null,
+                    },
                     gradient: LinearGradient(
                       begin: const Alignment(-0.34, -0.94),
                       end: const Alignment(0.34, 0.94),

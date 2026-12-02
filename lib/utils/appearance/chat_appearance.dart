@@ -29,12 +29,19 @@ enum BubbleCorners {
   }
 }
 
-/// A wallpaper the user can pick. [colors] is null for the theme default.
+/// A wallpaper the user can pick, with optional bundled light/dark artwork.
 class WallpaperPreset {
-  const WallpaperPreset(this.id, this.colors);
+  const WallpaperPreset(this.id, this.colors, {this.telegramNumber});
 
   final String id;
   final List<Color>? colors;
+  final int? telegramNumber;
+
+  String? assetForBrightness({required bool dark}) {
+    final number = id == 'default' ? 1 : telegramNumber;
+    if (number == null) return null;
+    return 'assets/wallpapers/telegram/${number}_${dark ? 'dark' : 'light'}.webp';
+  }
 
   static final defaultPreset = WallpaperPreset('default', null);
 }
@@ -57,6 +64,8 @@ final wallpaperPresets = <WallpaperPreset>[
     oklchColor(0.94, 0.005, 270),
     oklchColor(0.94, 0.005, 270),
   ]),
+  for (var number = 1; number <= 9; number++)
+    WallpaperPreset('telegram_$number', null, telegramNumber: number),
 ];
 
 WallpaperPreset wallpaperPresetById(Object? id) {

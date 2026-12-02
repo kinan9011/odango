@@ -18,14 +18,16 @@ import 'package:odango/utils/appearance/chat_appearance_scope.dart';
 import 'package:odango/utils/appearance/wallpaper_store.dart';
 import 'package:odango/widgets/mxc_image.dart';
 
-/// Gradient plus dot grid (DESIGN.md 6.1 `--wallG`, `--dot2`). A picture the
-/// user picked (local file, or the legacy account data one) is drawn over the
-/// gradient without the dots. A preset replaces the theme gradient.
+/// Bundled artwork by default, with gradient and dot-grid presets. A picture
+/// the user picked (local file, or the legacy account data one) is drawn over
+/// the gradient without the dots.
 class ChatWallpaper extends StatefulWidget {
   @visibleForTesting
   static const dotsKey = ValueKey('chat_wallpaper_dots');
   @visibleForTesting
   static const localImageKey = ValueKey('chat_wallpaper_local_image');
+  @visibleForTesting
+  static const bundledImageKey = ValueKey('chat_wallpaper_bundled_image');
 
   final ApplicationAccountConfig config;
   final Client? client;
@@ -91,6 +93,9 @@ class _ChatWallpaperState extends State<ChatWallpaper> {
     final local = presetWins ? null : _local;
     final preset = wallpaperPresetById(appearance?.preset);
     final colors = preset.colors;
+    final asset = preset.assetForBrightness(
+      dark: Theme.of(context).brightness == Brightness.dark,
+    );
     final blur = config.wallpaperBlur ?? 0.0;
     return Stack(
       fit: StackFit.expand,
@@ -120,6 +125,14 @@ class _ChatWallpaperState extends State<ChatWallpaper> {
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
             ),
+          )
+        else if (url == null && asset != null)
+          Image.asset(
+            asset,
+            key: ChatWallpaper.bundledImageKey,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            excludeFromSemantics: true,
           )
         else if (url == null)
           RepaintBoundary(

@@ -1,0 +1,14 @@
+Telegram chat wallpaper artwork and gradient calculation
+Copyright Telegram contributors, GNU GPL version 2 or later.
+
+Source: https://github.com/forkgram/TelegramAndroid
+Commit: 26dbf897e92ed64b5b6033df6484e05e427fa4d7
+
+Static exports for Odango by Odango Contributors (2026).
+Original artwork: TMessagesProj/src/main/res/raw/default_pattern.svg
+Palettes: WallpapersListActivity.java, defaultColorsLight/defaultColorsDark
+Gradient: TMessagesProj/jni/image.cpp, generateGradient
+
+Source artwork, provenance and regeneration instructions are included in the
+Odango source tree under third_party/telegram_wallpapers/ and
+scripts/export_telegram_wallpapers.py.
