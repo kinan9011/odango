@@ -57,6 +57,11 @@ cd odango
 ```
 3. Run it on your platform with `flutter run`.
 
+For release builds on every supported platform, install [Task](https://taskfile.dev)
+and run `task` to list build commands, such as `task build:apk`, `task build:linux`
+or `task build:web`. See [Building with Task](docs/BUILDING.md) for prerequisites,
+signing, output paths and additional Flutter flags.
+
 ### Web
 
 Execute once before you run or build:

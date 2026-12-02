@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+# SPDX-FileCopyrightText: 2026 Odango Contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+version: '3'
+
+tasks:
+  default:
+    desc: List available tasks
+    silent: true
+    cmds:
+      - task --list
+
+  get:
+    desc: Install Flutter dependencies
+    run: once
+    cmds:
+      - flutter pub get
+
+  clean:
+    desc: Remove Flutter build output
+    cmds:
+      - flutter clean
+
+  build:apk:
+    desc: "Build a release APK (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: test -f android/key.properties
+        msg: Configure android/key.properties and its release keystore first (see docs/BUILDING.md).
+    cmds:
+      - flutter build apk --release {{.CLI_ARGS}}
+
+  build:appbundle:
+    desc: "Build a release Android App Bundle (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: test -f android/key.properties
+        msg: Configure android/key.properties and its release keystore first (see docs/BUILDING.md).
+    cmds:
+      - flutter build appbundle --release {{.CLI_ARGS}}
+
+  build:ios:
+    desc: "Build an unsigned iOS release on macOS (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: test "{{OS}}" = darwin
+        msg: iOS builds require macOS with Xcode and CocoaPods.
+    cmds:
+      - flutter build ios --release --no-codesign {{.CLI_ARGS}}
+
+  build:macos:
+    desc: "Build a macOS release on macOS (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: test "{{OS}}" = darwin
+        msg: macOS builds require macOS with Xcode and CocoaPods.
+    cmds:
+      - flutter build macos --release {{.CLI_ARGS}}
+
+  build:windows:
+    desc: "Build a Windows release on Windows (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: test "{{OS}}" = windows
+        msg: Windows builds require Windows with Visual Studio's Desktop development with C++ workload.
+    cmds:
+      - flutter build windows --release {{.CLI_ARGS}}
+
+  build:linux:
+    desc: "Build a Linux release on Linux (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: test "{{OS}}" = linux
+        msg: Linux builds require Linux and the native dependencies listed in docs/BUILDING.md.
+    cmds:
+      - flutter build linux --release {{.CLI_ARGS}}
+
+  build:web:
+    desc: "Prepare encryption assets and build a web release (extra flags: -- <flags>)"
+    deps: [get]
+    preconditions:
+      - sh: for tool in sh git curl unzip yq dart; do command -v "$tool" >/dev/null || exit 1; done
+        msg: Web preparation requires sh, git, curl, unzip, yq and Dart on PATH (see docs/BUILDING.md).
+      - sh: test "{{OS}}" != darwin || command -v gsed >/dev/null
+        msg: Install GNU sed on macOS (brew install gnu-sed) before preparing web assets.
+    cmds:
+      - sh -e scripts/prepare-web.sh
+      - flutter build web --release {{.CLI_ARGS}}
