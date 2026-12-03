@@ -3,10 +3,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:chewie/chewie.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/localized_exception_extension.dart';
@@ -96,13 +98,19 @@ class EventVideoPlayerState extends State<EventVideoPlayer> {
           aspectRatio: _videoPlayerController?.value.aspectRatio,
         );
       });
-    } on IOException catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(e.toLocalizedString(context))));
     } catch (e, s) {
       if (!mounted) return;
+      // Network, server, codec or broken attachment. Not an app bug.
+      if (e is IOException ||
+          e is TimeoutException ||
+          e is MatrixException ||
+          e is PlatformException ||
+          e is String) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toLocalizedString(context))));
+        return;
+      }
       ErrorReporter(context, 'Unable to play video').onErrorCallback(e, s);
     }
   }
