@@ -915,6 +915,11 @@ class ChatController extends State<ChatPageWithRoom>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) return;
     if (!mounted) return;
+    if (PlatformInfos.isAndroid && inputFocus.hasFocus) {
+      // Workaround for a stale keyboard inset after resume:
+      // https://github.com/flutter/flutter/issues/112281
+      SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+    }
     setReadMarker();
     if (retention != null) {
       _scheduleRetention();
