@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -26,14 +27,6 @@ class ErrorReporter {
 
   const ErrorReporter(this.context, [this.message]);
 
-  static const Set<String> ingoredTypes = {
-    'IOException',
-    'ClientException',
-    'SocketException',
-    'TlsException',
-    'HandshakeException',
-  };
-
   static void onFlutterError(Object error, [StackTrace? stackTrace]) {
     if (AppSettings.autoSendErrorReports.value != true) {
       debugPrint('Exception caught but auto send crash reports is disabled.');
@@ -51,7 +44,16 @@ class ErrorReporter {
   }
 
   Future<void> onErrorCallback(Object error, [StackTrace? stackTrace]) async {
-    if (ingoredTypes.contains(error.runtimeType.toString())) return;
+    if (error is SocketException ||
+        error is TlsException ||
+        error is http.ClientException ||
+        (error is MatrixException &&
+            {
+              MatrixError.M_UNKNOWN_TOKEN,
+              MatrixError.M_LIMIT_EXCEEDED,
+            }.contains(error.error))) {
+      return;
+    }
     Logs().e(message ?? 'Error caught', error, stackTrace);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _onErrorCallback(error, stackTrace),
