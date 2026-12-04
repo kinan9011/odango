@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    env:
+      TZ: Europe/Berlin
     outputs:
       version: ${{ steps.version.outputs.latest }}
       url: ${{ steps.cpr.outputs.pull-request-url }}
@@ -30,9 +32,11 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
       - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y libmpv-dev
       - name: Run pub get, format, fix and update goldens
         run: |
           flutter pub get
+          ./scripts/prepare_vodozemac.sh
           dart format .
           dart fix --apply
           dart run golden_screenshot:download_apple_fonts
