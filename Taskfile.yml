@@ -87,3 +87,23 @@ tasks:
     cmds:
       - sh -e scripts/prepare-web.sh
       - flutter build web --release {{.CLI_ARGS}}
+
+  release:
+    desc: "Create tag + GitHub release on main, triggers Release Workflow (usage: task release -- rc1.0.0-6)"
+    preconditions:
+      - sh: test -n "{{.CLI_ARGS}}"
+        msg: "Give the tag: task release -- rc1.0.0-6"
+      - sh: command -v gh >/dev/null
+        msg: Install and log in to the GitHub CLI (gh).
+      - sh: "! git rev-parse -q --verify 'refs/tags/{{.CLI_ARGS}}' >/dev/null"
+        msg: Tag {{.CLI_ARGS}} already exists locally.
+    cmds:
+      - git fetch origin main --tags
+      - >-
+        gh release create '{{.CLI_ARGS}}'
+        --repo kinan9011/odango
+        --target main
+        --title '{{.CLI_ARGS}}'
+        --generate-notes
+        {{if hasPrefix "rc" .CLI_ARGS}}--prerelease{{end}}
+      - git fetch origin --tags
