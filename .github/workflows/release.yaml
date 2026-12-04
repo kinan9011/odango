@@ -80,6 +80,7 @@ jobs:
 
   build_linux:
     strategy:
+      fail-fast: false
       matrix:
         arch: [ x64, arm64 ]
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-latest'}}
@@ -97,15 +98,6 @@ jobs:
       - run: ./flutter/bin/flutter build linux --target-platform linux-${{ matrix.arch }}
       - name: Create archive
         run: tar -czf odango-linux-${{ matrix.arch }}.tar.gz -C build/linux/${{ matrix.arch }}/release/bundle/ .
-      - name: Upload to release
-        uses: actions/upload-release-asset@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: odango-linux-${{ matrix.arch }}.tar.gz
-          asset_name: odango-linux-${{ matrix.arch }}.tar.gz
-          asset_content_type: application/gzip
       - name: Install packaging tools
         run: |
           sudo apt-get install -y rpm ruby ruby-dev flatpak flatpak-builder
@@ -117,7 +109,7 @@ jobs:
       - name: Upload packages to release
         env:
           GH_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
-        run: gh release upload "$GITHUB_REF_NAME" odango-linux-${{ matrix.arch }}.{deb,rpm,AppImage,flatpak} --clobber
+        run: gh release upload "$GITHUB_REF_NAME" odango-linux-${{ matrix.arch }}.{tar.gz,deb,rpm,AppImage,flatpak} --clobber
 
   deploy_snapstore:
     if: false
