@@ -157,6 +157,15 @@ enum AppSettings<T> {
     true,
   ),
   showTabUnreadCounts<bool>('com.swovo.odango.show_tab_unread_counts', true),
+  chatListSwipe<String>('com.swovo.odango.chat_list_swipe', 'topTabs'),
+  chatSwipeRightAction<String>(
+    'com.swovo.odango.chat_swipe_right_action',
+    'toggleRead',
+  ),
+  chatSwipeLeftAction<String>(
+    'com.swovo.odango.chat_swipe_left_action',
+    'archive',
+  ),
   unarchiveOnMention<bool>('com.swovo.odango.unarchive_on_mention', false),
   showThumbnailsInTimeline<bool>(
     'com.swovo.odango.showThumbnailsInTimeline',
@@ -321,6 +330,9 @@ const webDeniedSettings = <AppSettings<Object?>>{
   AppSettings.spaceNavigation,
   AppSettings.showFoldersAfterSpaces,
   AppSettings.showTabUnreadCounts,
+  AppSettings.chatListSwipe,
+  AppSettings.chatSwipeRightAction,
+  AppSettings.chatSwipeLeftAction,
   AppSettings.unarchiveOnMention,
   AppSettings.presenceAway,
   AppSettings.defaultDisappearSeconds,

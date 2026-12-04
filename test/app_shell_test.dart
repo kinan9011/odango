@@ -82,6 +82,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await AppSettings.init(loadWebConfigFile: false);
+    await AppSettings.chatListSwipe.setItem('topTabs');
     accountChanges = StreamController<Object?>.broadcast();
     clientChanges = StreamController<Object?>.broadcast();
     shownCalls = 0;
@@ -122,6 +123,78 @@ void main() {
   Finder rail() => find.byType(AppNavRail);
   Finder strip() => find.byType(AppTabStrip);
   Finder left() => find.textContaining('LEFT');
+
+  group('swiping between the bottom tabs', () {
+    Future<void> fling(WidgetTester tester, double dx) async {
+      await tester.fling(
+        find.text('PAGE ${router.state.uri.path}'),
+        Offset(dx, 0),
+        1500,
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('bottom tabs mode walks Chats, Calls, Settings, Profile', (
+      tester,
+    ) async {
+      await AppSettings.chatListSwipe.setItem('bottomTabs');
+      await pumpShell(tester, 400);
+      await fling(tester, -300);
+      expect(router.state.uri.path, '/calls');
+      await fling(tester, -300);
+      expect(router.state.uri.path, '/settings');
+      await fling(tester, -300);
+      expect(router.state.uri.path, '/profile');
+      await fling(tester, -300);
+      expect(router.state.uri.path, '/profile');
+      await fling(tester, 300);
+      expect(router.state.uri.path, '/settings');
+    });
+
+    testWidgets('top tabs mode leaves the bottom tabs alone', (tester) async {
+      await pumpShell(tester, 400);
+      await fling(tester, -300);
+      expect(router.state.uri.path, '/rooms');
+    });
+
+    testWidgets('a pushed page does not swipe away', (tester) async {
+      await AppSettings.chatListSwipe.setItem('bottomTabs');
+      await pumpShell(tester, 400);
+      router.go('/rooms/abc');
+      await tester.pumpAndSettle();
+      await fling(tester, -300);
+      expect(router.state.uri.path, '/rooms/abc');
+    });
+
+    testWidgets('a swipe slides the page in, a bar tap does not', (
+      tester,
+    ) async {
+      await AppSettings.chatListSwipe.setItem('bottomTabs');
+      await pumpShell(tester, 400);
+      await tester.fling(find.text('PAGE /rooms'), const Offset(-300, 0), 1500);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.byType(Opacity), findsWidgets);
+      expect(tester.hasRunningAnimations, isTrue);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Settings'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(
+        tester
+            .widget<Opacity>(
+              find
+                  .ancestor(
+                    of: find.text('PAGE /settings'),
+                    matching: find.byType(Opacity),
+                  )
+                  .first,
+            )
+            .opacity,
+        1,
+      );
+    });
+  });
 
   group('responsive layout (DESIGN 12)', () {
     for (final width in [320.0, 599.0]) {

@@ -10,6 +10,7 @@ import 'package:odango/config/design_constants.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/chat_list/folder_ref.dart';
+import 'package:odango/utils/chat_list/swipe_actions.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
 import 'package:odango/widgets/settings/settings_row.dart';
@@ -36,7 +37,52 @@ class SettingsChatView extends StatelessWidget {
             header: l10n.chatSettingsSectionChatList,
             footer: l10n.chatSettingsFooterChatList,
             rows: [
-              const _SpaceNavigationRow(),
+              _SegmentedRow<SpaceNavigationMode>(
+                icon: Icons.dashboard_customize_outlined,
+                title: l10n.spaceNavigation,
+                setting: AppSettings.spaceNavigation,
+                items: [
+                  (SpaceNavigationMode.tabs, l10n.spaceNavigationTabs),
+                  (SpaceNavigationMode.switcher, l10n.spaceNavigationSwitcher),
+                ],
+                parse: SpaceNavigationMode.fromSetting,
+              ),
+              _SegmentedRow<ChatListSwipe>(
+                icon: Icons.swipe_rounded,
+                title: l10n.chatListSwipe,
+                setting: AppSettings.chatListSwipe,
+                items: [
+                  (ChatListSwipe.topTabs, l10n.chatListSwipeTopTabs),
+                  (ChatListSwipe.bottomTabs, l10n.chatListSwipeBottomTabs),
+                  (ChatListSwipe.actions, l10n.chatListSwipeActions),
+                ],
+                parse: ChatListSwipe.fromSetting,
+              ),
+              ValueListenableBuilder(
+                valueListenable: AppSettings.chatListSwipe.listenable,
+                builder: (context, _, _) =>
+                    ChatListSwipe.fromSetting(
+                          AppSettings.chatListSwipe.value,
+                        ) !=
+                        ChatListSwipe.actions
+                    ? const SizedBox.shrink()
+                    : Column(
+                        children: [
+                          _SwipeActionRow(
+                            controller,
+                            icon: Icons.swipe_right_rounded,
+                            title: l10n.swipeRight,
+                            setting: AppSettings.chatSwipeRightAction,
+                          ),
+                          _SwipeActionRow(
+                            controller,
+                            icon: Icons.swipe_left_rounded,
+                            title: l10n.swipeLeft,
+                            setting: AppSettings.chatSwipeLeftAction,
+                          ),
+                        ],
+                      ),
+              ),
               SettingsRow(
                 key: const ValueKey('settings_folders'),
                 icon: Icons.folder_outlined,
@@ -188,12 +234,23 @@ class SettingsChatView extends StatelessWidget {
   }
 }
 
-class _SpaceNavigationRow extends StatelessWidget {
-  const _SpaceNavigationRow();
+class _SegmentedRow<T extends Enum> extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final AppSettings<String> setting;
+  final List<(T, String)> items;
+  final T Function(String) parse;
+
+  const _SegmentedRow({
+    required this.icon,
+    required this.title,
+    required this.setting,
+    required this.items,
+    required this.parse,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final l10n = L10n.of(context);
     final tokens = AppTokens.of(context);
     return Padding(
       padding: const EdgeInsetsDirectional.only(start: 16, top: 12, end: 16),
@@ -203,10 +260,10 @@ class _SpaceNavigationRow extends StatelessWidget {
           Row(
             spacing: AppSpacing.l,
             children: [
-              const SettingsIconTile(Icons.dashboard_customize_outlined),
+              SettingsIconTile(icon),
               Expanded(
                 child: Text(
-                  l10n.spaceNavigation,
+                  title,
                   style: TextStyle(
                     color: tokens.fg,
                     fontSize: 15,
@@ -218,21 +275,44 @@ class _SpaceNavigationRow extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           ValueListenableBuilder(
-            valueListenable: AppSettings.spaceNavigation.listenable,
-            builder: (context, _, _) => SettingsSegmented<SpaceNavigationMode>(
-              items: [
-                (SpaceNavigationMode.tabs, l10n.spaceNavigationTabs),
-                (SpaceNavigationMode.switcher, l10n.spaceNavigationSwitcher),
-              ],
-              value: SpaceNavigationMode.fromSetting(
-                AppSettings.spaceNavigation.value,
-              ),
-              onChanged: (mode) =>
-                  AppSettings.spaceNavigation.setItem(mode.name),
+            valueListenable: setting.listenable,
+            builder: (context, _, _) => SettingsSegmented<T>(
+              items: items,
+              value: parse(setting.value),
+              onChanged: (value) => setting.setItem(value.name),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+class _SwipeActionRow extends StatelessWidget {
+  final SettingsChatController controller;
+  final IconData icon;
+  final String title;
+  final AppSettings<String> setting;
+
+  const _SwipeActionRow(
+    this.controller, {
+    required this.icon,
+    required this.title,
+    required this.setting,
+  });
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: setting.listenable,
+    builder: (context, _, _) => SettingsRow(
+      key: ValueKey('settings_${setting.name}'),
+      icon: icon,
+      title: title,
+      value: swipeActionLabel(
+        L10n.of(context),
+        swipeActionFromSetting(setting.value),
+      ),
+      onTap: () => controller.pickSwipeAction(setting),
+    ),
+  );
 }

@@ -14,6 +14,7 @@ import 'package:odango/config/setting_keys.dart';
 import 'package:odango/utils/chat_list/swipe_actions.dart';
 import 'package:odango/widgets/fluffy_chat_app.dart';
 import 'package:odango/widgets/matrix.dart';
+import 'package:odango/widgets/sliver_slide_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'utils/chat_row_fixtures.dart';
@@ -69,6 +70,11 @@ void main() {
         path.contains('/account_data/'),
   );
 
+  Future<void> disableTabSwipe() async {
+    await AppSettings.chatListSwipe.setItem('actions');
+    addTearDown(() => AppSettings.chatListSwipe.setItem('topTabs'));
+  }
+
   Future<void> settle(WidgetTester tester) async {
     for (var i = 0; i < 10; i++) {
       await tester.runAsync(
@@ -98,6 +104,19 @@ void main() {
     client.rooms.add(room);
     return room;
   }
+
+  test('the swipe mode falls back to top tabs', () {
+    expect(ChatListSwipe.fromSetting('bottomTabs'), ChatListSwipe.bottomTabs);
+    expect(ChatListSwipe.fromSetting('actions'), ChatListSwipe.actions);
+    expect(ChatListSwipe.fromSetting('bogus'), ChatListSwipe.topTabs);
+  });
+
+  test('a stored action name resolves, none and unknown do not', () {
+    expect(swipeActionFromSetting('archive'), SwipeAction.archive);
+    expect(swipeActionFromSetting('toggleRead'), SwipeAction.toggleRead);
+    expect(swipeActionFromSetting('none'), isNull);
+    expect(swipeActionFromSetting('bogus'), isNull);
+  });
 
   group('runSwipeAction resolves the room when it runs', () {
     test('a left room causes no request at all', () async {
@@ -304,86 +323,85 @@ void main() {
     });
   });
 
-  testWidgets('an open tray still acts on its own room after a reorder', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(400, 800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
-    final now = DateTime.now();
-    chat('!swa:x', time: now);
-    final beta = chat('!swb:x', time: now.subtract(const Duration(hours: 1)));
-    final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(
-      FluffyChatApp(
-        clients: [client],
-        store: prefs,
-        appLockSettings: (pincode: null, useBiometrics: false),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 100));
-    tester.state<MatrixState>(find.byType(Matrix)).setActiveClient(client);
-    FluffyChatApp.router.go('/rooms');
-    await tester.pump(const Duration(milliseconds: 500));
-    await settle(tester);
-
-    final rowA = find.byKey(const ValueKey('chat_list_item_!swa:x'));
-    final rowB = find.byKey(const ValueKey('chat_list_item_!swb:x'));
-    expect(
-      tester.getTopLeft(rowA).dy,
-      lessThan(tester.getTopLeft(rowB).dy),
-      reason: 'A starts above B',
-    );
-    await tester.drag(rowA, const Offset(-250, 0));
-    await settle(tester);
-    expect(find.text('Archive'), findsOneWidget);
-
-    beta.lastEvent = Event(
-      type: EventTypes.Message,
-      content: {'msgtype': MessageTypes.Text, 'body': 'newer'},
-      room: beta,
-      eventId: '\$newer',
-      senderId: '@anna:example.org',
-      originServerTs: now.add(const Duration(hours: 1)),
-    );
-    await tester.runAsync(
-      () => client.handleSync(
-        SyncUpdate(
-          nextBatch: 'reorder',
-          accountData: [BasicEvent(type: 'x.reorder', content: {})],
+  testWidgets(
+    'a swipe in progress still acts on its own room after a reorder',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await disableTabSwipe();
+      final now = DateTime.now();
+      chat('!swa:x', time: now);
+      final beta = chat('!swb:x', time: now.subtract(const Duration(hours: 1)));
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(
+        FluffyChatApp(
+          clients: [client],
+          store: prefs,
+          appLockSettings: (pincode: null, useBiometrics: false),
         ),
-      ),
-    );
-    await tester.pump(const Duration(seconds: 2));
-    await settle(tester);
-    expect(
-      tester.getTopLeft(rowB).dy,
-      lessThan(tester.getTopLeft(rowA).dy),
-      reason: 'B is above A after the sync',
-    );
-
-    await tester.tap(
-      find.descendant(
-        of: find.byKey(const ValueKey('swipe_!swa:x')),
-        matching: find.byKey(const ValueKey('swipe_archive')),
-      ),
-    );
-    await settle(tester);
-    final tags = FakeMatrixApi.calledEndpoints.keys.where(
-      (path) => path.contains('/tags/'),
-    );
-    expect(tags, [
-      '/client/v3/user/$_user/rooms/!swa%3Ax/tags/com.swovo.odango.archived',
-    ]);
-
-    await tester.pumpWidget(const SizedBox());
-    for (var i = 0; i < 3; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );
-      await tester.pump(const Duration(seconds: 35));
-    }
-  });
+      await tester.pump(const Duration(milliseconds: 100));
+      tester.state<MatrixState>(find.byType(Matrix)).setActiveClient(client);
+      FluffyChatApp.router.go('/rooms');
+      await tester.pump(const Duration(milliseconds: 500));
+      await settle(tester);
+
+      final rowA = find.byKey(const ValueKey('chat_list_item_!swa:x'));
+      final rowB = find.byKey(const ValueKey('chat_list_item_!swb:x'));
+      expect(
+        tester.getTopLeft(rowA).dy,
+        lessThan(tester.getTopLeft(rowB).dy),
+        reason: 'A starts above B',
+      );
+      final drag = await tester.startGesture(tester.getCenter(rowA));
+      await drag.moveBy(const Offset(-30, 0));
+      await drag.moveBy(const Offset(-80, 0));
+      await tester.pump();
+      expect(find.text('Archive'), findsOneWidget);
+
+      beta.lastEvent = Event(
+        type: EventTypes.Message,
+        content: {'msgtype': MessageTypes.Text, 'body': 'newer'},
+        room: beta,
+        eventId: '\$newer',
+        senderId: '@anna:example.org',
+        originServerTs: now.add(const Duration(hours: 1)),
+      );
+      await tester.runAsync(
+        () => client.handleSync(
+          SyncUpdate(
+            nextBatch: 'reorder',
+            accountData: [BasicEvent(type: 'x.reorder', content: {})],
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      await settle(tester);
+      expect(
+        tester.getTopLeft(rowB).dy,
+        lessThan(tester.getTopLeft(rowA).dy),
+        reason: 'B is above A after the sync',
+      );
+
+      await drag.up();
+      await settle(tester);
+      final tags = FakeMatrixApi.calledEndpoints.keys.where(
+        (path) => path.contains('/tags/'),
+      );
+      expect(tags, [
+        '/client/v3/user/$_user/rooms/!swa%3Ax/tags/com.swovo.odango.archived',
+      ]);
+
+      await tester.pumpWidget(const SizedBox());
+      for (var i = 0; i < 3; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump(const Duration(seconds: 35));
+      }
+    },
+  );
 
   testWidgets('the leading swipe honours the public receipts setting', (
     tester,
@@ -391,6 +409,7 @@ void main() {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
+    await disableTabSwipe();
     final prefs = await SharedPreferences.getInstance();
     await AppSettings.sendPublicReadReceipts.setItem(false);
     addTearDown(() => AppSettings.sendPublicReadReceipts.setItem(true));
@@ -432,33 +451,22 @@ void main() {
     }
   });
 
-  testWidgets('an open tray closes when the active account changes', (
-    tester,
-  ) async {
+  testWidgets('a swipe on the list switches to the next tab', (tester) async {
     tester.view.physicalSize = const Size(400, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    final shared = chat('!swa:x');
-    second.rooms.add(
-      testChat(
-        second,
-        shared.id,
-        name: 'swa',
-        lastBody: 'hello',
-        lastTime: DateTime.now(),
-      ),
-    );
+    await AppSettings.chatFilter.setItem('allChats');
+    chat('!swa:x', unread: 1);
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
       FluffyChatApp(
-        clients: [client, second],
+        clients: [client],
         store: prefs,
         appLockSettings: (pincode: null, useBiometrics: false),
       ),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    final matrix = tester.state<MatrixState>(find.byType(Matrix));
-    matrix.setActiveClient(client);
+    tester.state<MatrixState>(find.byType(Matrix)).setActiveClient(client);
     FluffyChatApp.router.go('/rooms');
     await tester.pump(const Duration(milliseconds: 500));
     await settle(tester);
@@ -467,12 +475,12 @@ void main() {
       const Offset(-250, 0),
     );
     await settle(tester);
-    expect(find.text('Archive'), findsOneWidget);
-    matrix.setActiveClient(second);
-    await settle(tester);
-    await tester.pump(const Duration(seconds: 2));
-    expect(find.byKey(const ValueKey('chat_list_item_!swa:x')), findsOneWidget);
-    expect(find.text('Archive'), findsNothing);
+    expect(AppSettings.chatFilter.value, isNot('allChats'));
+    expect(
+      tester.widget<SliverSlideIn>(find.byType(SliverSlideIn)).animate,
+      isTrue,
+    );
+    expect(writes(), isEmpty);
 
     await tester.pumpWidget(const SizedBox());
     for (var i = 0; i < 3; i++) {

@@ -22,22 +22,18 @@ class ChatRowActions {
   final Future<void> Function(String roomId, SwipeAction action) run;
   final void Function(String roomId, BuildContext context) more;
   final void Function(String roomId, BuildContext context) peek;
-  final ValueNotifier<String?> openRow;
 
   const ChatRowActions({
     required this.run,
     required this.more,
     required this.peek,
-    required this.openRow,
   });
 
   factory ChatRowActions.forChatList(
     BuildContext context,
-    ValueNotifier<String?> openRow,
     void Function(Room room, BuildContext rowContext) more,
     void Function(Room room) leave,
   ) => ChatRowActions(
-    openRow: openRow,
     run: (roomId, action) =>
         _runRowAction(context, Matrix.of(context).client, roomId, action),
     more: (roomId, rowContext) {
@@ -99,7 +95,6 @@ Future<void> _runRowAction(
 
 class SwipeActionRow extends StatefulWidget {
   static const buttonWidth = 72.0;
-  static const trayWidth = buttonWidth * 3;
   static const _supportedDevices = {
     PointerDeviceKind.touch,
     PointerDeviceKind.stylus,
@@ -109,6 +104,8 @@ class SwipeActionRow extends StatefulWidget {
 
   final String roomId;
   final ChatRowActions actions;
+  final SwipeAction? right;
+  final SwipeAction? left;
   final bool unread;
   final bool muted;
   final bool pinned;
@@ -118,6 +115,8 @@ class SwipeActionRow extends StatefulWidget {
   const SwipeActionRow({
     required this.roomId,
     required this.actions,
+    required this.right,
+    required this.left,
     required this.unread,
     required this.muted,
     required this.pinned,
@@ -132,8 +131,7 @@ class SwipeActionRow extends StatefulWidget {
 
 class _SwipeActionRowState extends State<SwipeActionRow>
     with SingleTickerProviderStateMixin {
-  static const _openThreshold = SwipeActionRow.trayWidth / 2;
-  static const _readThreshold = SwipeActionRow.buttonWidth * 0.78;
+  static const _threshold = SwipeActionRow.buttonWidth * 0.78;
 
   late final AnimationController _controller = AnimationController.unbounded(
     vsync: this,
@@ -145,73 +143,48 @@ class _SwipeActionRowState extends State<SwipeActionRow>
   bool get _rtl => Directionality.of(context) == TextDirection.rtl;
 
   @override
-  void initState() {
-    super.initState();
-    widget.actions.openRow.addListener(_onOpenRowChanged);
-  }
-
-  @override
   void didUpdateWidget(SwipeActionRow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.actions.openRow != widget.actions.openRow) {
-      oldWidget.actions.openRow.removeListener(_onOpenRowChanged);
-      widget.actions.openRow.addListener(_onOpenRowChanged);
-    }
     if (oldWidget.roomId != widget.roomId) _controller.value = 0;
   }
 
   @override
   void dispose() {
-    widget.actions.openRow.removeListener(_onOpenRowChanged);
     _controller.dispose();
     super.dispose();
   }
 
-  void _onOpenRowChanged() {
-    final open = widget.actions.openRow.value;
-    if (open != widget.roomId && _offset != 0) _animateTo(0);
-  }
-
-  void _animateTo(double target) {
+  void _animateToClosed() {
     if (MediaQuery.disableAnimationsOf(context)) {
-      _controller.value = target;
+      _controller.value = 0;
       return;
     }
     _controller.animateTo(
-      target,
+      0,
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
     );
   }
 
-  void _close() => _animateTo(0);
-
   void _update(DragUpdateDetails details) {
     _dragged = true;
     final logical = details.delta.dx * (_rtl ? -1 : 1);
     _controller.value = (_offset + logical).clamp(
-      -SwipeActionRow.trayWidth,
-      SwipeActionRow.buttonWidth,
+      widget.left == null ? 0.0 : -SwipeActionRow.buttonWidth,
+      widget.right == null ? 0.0 : SwipeActionRow.buttonWidth,
     );
   }
 
   void _end(DragEndDetails details) {
     if (!_dragged) return;
     _dragged = false;
-    if (_offset <= -_openThreshold) {
-      widget.actions.openRow.value = widget.roomId;
-      _animateTo(-SwipeActionRow.trayWidth);
-      return;
-    }
-    if (_offset >= _readThreshold) {
-      widget.actions.run(widget.roomId, SwipeAction.toggleRead);
-    }
-    _animateTo(0);
-  }
-
-  void _run(SwipeAction action) {
-    widget.actions.run(widget.roomId, action);
-    _close();
+    final action = _offset >= _threshold
+        ? widget.right
+        : _offset <= -_threshold
+        ? widget.left
+        : null;
+    if (action != null) widget.actions.run(widget.roomId, action);
+    _animateToClosed();
   }
 
   @override
@@ -219,6 +192,38 @@ class _SwipeActionRowState extends State<SwipeActionRow>
     final tokens = AppTokens.of(context);
     final l10n = L10n.of(context);
     final sign = _rtl ? -1.0 : 1.0;
+    final (action, side) = _offset > 0
+        ? (widget.right, true)
+        : (widget.left, false);
+    final tile = switch (action) {
+      null => null,
+      SwipeAction.toggleRead => (
+        tokens.acc,
+        tokens.onacc,
+        widget.unread
+            ? Icons.mark_chat_read_rounded
+            : Icons.mark_chat_unread_rounded,
+        widget.unread ? l10n.markAsRead : l10n.markAsUnread,
+      ),
+      SwipeAction.mute => (
+        tokens.mbad,
+        Colors.white,
+        Icons.notifications_off_rounded,
+        widget.muted ? l10n.unmute : l10n.mute,
+      ),
+      SwipeAction.pin => (
+        tokens.okS,
+        tokens.onOkS,
+        Icons.push_pin_rounded,
+        widget.pinned ? l10n.unpin : l10n.pin,
+      ),
+      SwipeAction.archive => (
+        tokens.acc,
+        tokens.onacc,
+        Icons.inventory_2_rounded,
+        widget.archived ? l10n.unarchive : l10n.archive,
+      ),
+    };
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       supportedDevices: SwipeActionRow._supportedDevices,
@@ -230,75 +235,26 @@ class _SwipeActionRowState extends State<SwipeActionRow>
           animation: _controller,
           builder: (context, child) => Stack(
             children: [
-              if (_offset > 0)
+              if (_offset != 0 && tile != null)
                 PositionedDirectional(
-                  start: 0,
+                  start: side ? 0 : null,
+                  end: side ? null : 0,
                   top: 0,
                   bottom: 0,
                   width: SwipeActionRow.buttonWidth,
                   child: ExcludeSemantics(
-                    child: _TrayButton(
-                      key: const ValueKey('swipe_toggle_read'),
-                      color: tokens.acc,
-                      foreground: tokens.onacc,
-                      icon: widget.unread
-                          ? Icons.mark_chat_read_rounded
-                          : Icons.mark_chat_unread_rounded,
-                      label: widget.unread
-                          ? l10n.markAsRead
-                          : l10n.markAsUnread,
-                      onTap: () => _run(SwipeAction.toggleRead),
-                    ),
-                  ),
-                ),
-              if (_offset < 0)
-                PositionedDirectional(
-                  end: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: SwipeActionRow.trayWidth,
-                  child: ExcludeSemantics(
-                    child: Row(
-                      children: [
-                        _TrayButton(
-                          key: const ValueKey('swipe_mute'),
-                          color: tokens.mbad,
-                          foreground: Colors.white,
-                          icon: Icons.notifications_off_rounded,
-                          label: widget.muted ? l10n.unmute : l10n.mute,
-                          onTap: () => _run(SwipeAction.mute),
-                        ),
-                        _TrayButton(
-                          key: const ValueKey('swipe_pin'),
-                          color: tokens.okS,
-                          foreground: tokens.onOkS,
-                          icon: Icons.push_pin_rounded,
-                          label: widget.pinned ? l10n.unpin : l10n.pin,
-                          onTap: () => _run(SwipeAction.pin),
-                        ),
-                        _TrayButton(
-                          key: const ValueKey('swipe_archive'),
-                          color: tokens.acc,
-                          foreground: tokens.onacc,
-                          icon: Icons.inventory_2_rounded,
-                          label: widget.archived
-                              ? l10n.unarchive
-                              : l10n.archive,
-                          onTap: () => _run(SwipeAction.archive),
-                        ),
-                      ],
+                    child: _ActionTile(
+                      key: ValueKey('swipe_${action!.name}'),
+                      color: tile.$1,
+                      foreground: tile.$2,
+                      icon: tile.$3,
+                      label: tile.$4,
                     ),
                   ),
                 ),
               Transform.translate(
                 offset: Offset(_offset * sign, 0),
-                child: _offset == 0
-                    ? child
-                    : GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: _close,
-                        child: AbsorbPointer(child: child),
-                      ),
+                child: child,
               ),
             ],
           ),
@@ -309,47 +265,39 @@ class _SwipeActionRowState extends State<SwipeActionRow>
   }
 }
 
-class _TrayButton extends StatelessWidget {
+class _ActionTile extends StatelessWidget {
   final Color color;
   final Color foreground;
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
 
-  const _TrayButton({
+  const _ActionTile({
     required this.color,
     required this.foreground,
     required this.icon,
     required this.label,
-    required this.onTap,
     super.key,
   });
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: SwipeActionRow.buttonWidth,
-    child: Material(
-      color: color,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 3,
-          children: [
-            Icon(icon, size: 22, color: foreground),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: foreground,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) => ColoredBox(
+    color: color,
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: 3,
+      children: [
+        Icon(icon, size: 22, color: foreground),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: foreground,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-      ),
+      ],
     ),
   );
 }

@@ -19,17 +19,12 @@ import 'utils/test_client.dart';
 void main() {
   late Client client;
   late List<(String, SwipeAction)> runs;
-  late ValueNotifier<String?> openRow;
 
   setUpAll(() async => client = await prepareTestClient());
 
-  setUp(() {
-    runs = [];
-    openRow = ValueNotifier(null);
-  });
+  setUp(() => runs = []);
 
   ChatRowActions actions() => ChatRowActions(
-    openRow: openRow,
     run: (id, action) async => runs.add((id, action)),
     more: (_, _) {},
     peek: (_, _) {},
@@ -37,6 +32,8 @@ void main() {
 
   Widget swipeRow(
     String id, {
+    SwipeAction? right = SwipeAction.toggleRead,
+    SwipeAction? left = SwipeAction.archive,
     bool unread = true,
     bool muted = false,
     bool pinned = false,
@@ -45,6 +42,8 @@ void main() {
     key: ValueKey('swipe_$id'),
     roomId: id,
     actions: actions(),
+    right: right,
+    left: left,
     unread: unread,
     muted: muted,
     pinned: pinned,
@@ -73,61 +72,65 @@ void main() {
 
   Finder rowFinder(String id) => find.byKey(ValueKey('swipe_$id'));
 
-  Finder tray(String id, String key) =>
-      find.descendant(of: rowFinder(id), matching: find.byKey(ValueKey(key)));
-
-  testWidgets('a long swipe opens the tray with three labelled buttons', (
+  testWidgets('swiping right past the threshold runs the right action', (
     tester,
   ) async {
-    await pumpRows(tester, [swipeRow('!a:x')]);
-    await tester.drag(rowFinder('!a:x'), const Offset(-250, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Mute'), findsOneWidget);
-    expect(find.text('Pin'), findsOneWidget);
-    expect(find.text('Archive'), findsOneWidget);
-    expect(openRow.value, '!a:x');
-  });
-
-  testWidgets('tapping Archive runs it for this room and closes the tray', (
-    tester,
-  ) async {
-    await pumpRows(tester, [swipeRow('!a:x')]);
-    await tester.drag(rowFinder('!a:x'), const Offset(-250, 0));
-    await tester.pumpAndSettle();
-    await tester.tap(tray('!a:x', 'swipe_archive'));
-    await tester.pumpAndSettle();
-    expect(runs, [('!a:x', SwipeAction.archive)]);
-    expect(find.text('Archive'), findsNothing);
-  });
-
-  testWidgets('labels follow the state of the chat', (tester) async {
-    await pumpRows(tester, [
-      swipeRow('!a:x', muted: true, pinned: true, archived: true),
-    ]);
-    await tester.drag(rowFinder('!a:x'), const Offset(-250, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Unmute'), findsOneWidget);
-    expect(find.text('Unpin'), findsOneWidget);
-    expect(find.text('Unarchive'), findsOneWidget);
-  });
-
-  testWidgets('a short swipe closes again and runs nothing', (tester) async {
-    await pumpRows(tester, [swipeRow('!a:x')]);
-    await tester.drag(rowFinder('!a:x'), const Offset(-50, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('Archive'), findsNothing);
-    expect(runs, isEmpty);
-    expect(openRow.value, isNull);
-  });
-
-  testWidgets('swiping right past the threshold toggles read', (tester) async {
     await pumpRows(tester, [swipeRow('!a:x')]);
     await tester.drag(rowFinder('!a:x'), const Offset(80, 0));
     await tester.pumpAndSettle();
     expect(runs, [('!a:x', SwipeAction.toggleRead)]);
-    await tester.drag(rowFinder('!a:x'), const Offset(30, 0));
+  });
+
+  testWidgets('swiping left past the threshold runs the left action', (
+    tester,
+  ) async {
+    await pumpRows(tester, [swipeRow('!a:x', left: SwipeAction.pin)]);
+    await tester.drag(rowFinder('!a:x'), const Offset(-80, 0));
     await tester.pumpAndSettle();
-    expect(runs, hasLength(1));
+    expect(runs, [('!a:x', SwipeAction.pin)]);
+  });
+
+  testWidgets('the revealed tile is labelled and the row closes again', (
+    tester,
+  ) async {
+    await pumpRows(tester, [swipeRow('!a:x', archived: true)]);
+    final gesture = await tester.startGesture(
+      tester.getCenter(rowFinder('!a:x')),
+    );
+    await gesture.moveBy(const Offset(-60, 0));
+    await tester.pump();
+    expect(find.text('Unarchive'), findsOneWidget);
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(find.text('Unarchive'), findsNothing);
+  });
+
+  testWidgets('labels follow the state of the chat', (tester) async {
+    await pumpRows(tester, [
+      swipeRow('!a:x', left: SwipeAction.mute, muted: true),
+    ]);
+    final gesture = await tester.startGesture(
+      tester.getCenter(rowFinder('!a:x')),
+    );
+    await gesture.moveBy(const Offset(-60, 0));
+    await tester.pump();
+    expect(find.text('Unmute'), findsOneWidget);
+    await gesture.up();
+  });
+
+  testWidgets('a short swipe runs nothing', (tester) async {
+    await pumpRows(tester, [swipeRow('!a:x')]);
+    await tester.drag(rowFinder('!a:x'), const Offset(-30, 0));
+    await tester.pumpAndSettle();
+    expect(runs, isEmpty);
+  });
+
+  testWidgets('a side without an action does not move or run', (tester) async {
+    await pumpRows(tester, [swipeRow('!a:x', left: null)]);
+    await tester.drag(rowFinder('!a:x'), const Offset(-200, 0));
+    await tester.pumpAndSettle();
+    expect(runs, isEmpty);
+    expect(tester.getTopLeft(find.text('row !a:x')).dx, greaterThan(100));
   });
 
   testWidgets('RTL flips the directions', (tester) async {
@@ -135,10 +138,9 @@ void main() {
     await tester.drag(rowFinder('!a:x'), const Offset(-80, 0));
     await tester.pumpAndSettle();
     expect(runs, [('!a:x', SwipeAction.toggleRead)]);
-    await tester.drag(rowFinder('!a:x'), const Offset(250, 0));
+    await tester.drag(rowFinder('!a:x'), const Offset(80, 0));
     await tester.pumpAndSettle();
-    expect(find.text('Archive'), findsOneWidget);
-    expect(tester.getTopLeft(tray('!a:x', 'swipe_mute')).dx, lessThan(200));
+    expect(runs.last, ('!a:x', SwipeAction.archive));
   });
 
   testWidgets('a mouse drag does nothing', (tester) async {
@@ -150,91 +152,42 @@ void main() {
     await gesture.moveBy(const Offset(-250, 0));
     await gesture.up();
     await tester.pumpAndSettle();
-    expect(find.text('Archive'), findsNothing);
     expect(runs, isEmpty);
   });
 
   testWidgets('with disabled animations nothing keeps running', (tester) async {
     await pumpRows(tester, [swipeRow('!a:x')], disableAnimations: true);
-    await tester.drag(rowFinder('!a:x'), const Offset(-250, 0));
+    await tester.drag(rowFinder('!a:x'), const Offset(80, 0));
     await tester.pump();
-    expect(find.text('Archive'), findsOneWidget);
+    expect(runs, [('!a:x', SwipeAction.toggleRead)]);
     expect(tester.hasRunningAnimations, isFalse);
-    await tester.tap(tray('!a:x', 'swipe_archive'));
-    await tester.pump();
-    expect(find.text('Archive'), findsNothing);
-    expect(tester.hasRunningAnimations, isFalse);
-  });
-
-  testWidgets('opening a row closes the one that was open', (tester) async {
-    await pumpRows(tester, [swipeRow('!a:x'), swipeRow('!b:x')]);
-    await tester.drag(rowFinder('!a:x'), const Offset(-250, 0));
-    await tester.pumpAndSettle();
-    expect(tray('!a:x', 'swipe_archive'), findsOneWidget);
-    await tester.drag(rowFinder('!b:x'), const Offset(-250, 0));
-    await tester.pumpAndSettle();
-    expect(tray('!b:x', 'swipe_archive'), findsOneWidget);
-    expect(tray('!a:x', 'swipe_archive'), findsNothing);
   });
 
   testWidgets('a row reused for another chat starts closed', (tester) async {
-    Widget row(String id) => SwipeActionRow(
-      roomId: id,
-      actions: actions(),
-      unread: false,
-      muted: false,
-      pinned: false,
-      archived: false,
-      child: const SizedBox(height: 76, child: Text('row')),
-    );
-    await pumpRows(tester, [row('!a:x')]);
-    await tester.drag(find.byType(SwipeActionRow), const Offset(-250, 0));
-    await tester.pumpAndSettle();
+    final gesture = await (() async {
+      await pumpRows(tester, [swipeRow('!a:x')]);
+      final g = await tester.startGesture(tester.getCenter(rowFinder('!a:x')));
+      await g.moveBy(const Offset(-60, 0));
+      await tester.pump();
+      return g;
+    })();
     expect(find.text('Archive'), findsOneWidget);
-    await pumpRows(tester, [row('!b:x')]);
-    expect(find.text('Archive'), findsNothing);
-  });
-
-  testWidgets('clearing the open row (a scroll) closes the tray', (
-    tester,
-  ) async {
-    await pumpRows(tester, [swipeRow('!a:x')]);
-    await tester.drag(rowFinder('!a:x'), const Offset(-250, 0));
+    await gesture.up();
     await tester.pumpAndSettle();
-    openRow.value = null;
-    await tester.pumpAndSettle();
-    expect(find.text('Archive'), findsNothing);
-  });
-
-  testWidgets('an open tray absorbs a tap on the row and closes', (
-    tester,
-  ) async {
-    var taps = 0;
-    await pumpGoldenWidget(
-      tester,
+    await pumpRows(tester, [
       SwipeActionRow(
-        roomId: '!a:x',
+        roomId: '!b:x',
         actions: actions(),
+        right: SwipeAction.toggleRead,
+        left: SwipeAction.archive,
         unread: false,
         muted: false,
         pinned: false,
         archived: false,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => taps++,
-          child: const SizedBox(height: 76, width: 400),
-        ),
+        child: const SizedBox(height: 76, child: Text('row')),
       ),
-    );
-    await tester.drag(find.byType(SwipeActionRow), const Offset(-250, 0));
-    await tester.pumpAndSettle();
-    await tester.tapAt(const Offset(20, 30));
-    await tester.pumpAndSettle();
-    expect(taps, 0);
+    ]);
     expect(find.text('Archive'), findsNothing);
-    await tester.tapAt(const Offset(20, 30));
-    await tester.pump(const Duration(seconds: 1));
-    expect(taps, 1);
   });
 
   group('semantics custom actions', () {

@@ -24,12 +24,15 @@ import 'package:odango/utils/chat_list/folder_filter.dart';
 import 'package:odango/utils/chat_list/folder_ref.dart';
 import 'package:odango/utils/chat_list/folder_store.dart';
 import 'package:odango/utils/chat_list/space_tabs_model.dart';
+import 'package:odango/utils/chat_list/swipe_actions.dart';
 import 'package:odango/utils/draft_store.dart';
 import 'package:odango/utils/matrix_sdk_extensions/chat_list_room_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/stream_extension.dart';
 import 'package:odango/widgets/own_avatar.dart';
+import 'package:odango/widgets/sliver_slide_in.dart';
+import 'package:odango/widgets/tab_swipe_area.dart';
 
 import '../../widgets/matrix.dart';
 
@@ -62,6 +65,9 @@ class ChatListViewBody extends StatelessWidget {
         AppSettings.showFoldersAfterSpaces.listenable,
         AppSettings.showTabUnreadCounts.listenable,
         AppSettings.hideRoomsInSpaces.listenable,
+        AppSettings.chatListSwipe.listenable,
+        AppSettings.chatSwipeRightAction.listenable,
+        AppSettings.chatSwipeLeftAction.listenable,
         Matrix.of(context).callsAvailability,
       ]),
       builder: (context, _) => StreamBuilder(
@@ -131,7 +137,11 @@ class ChatListViewBody extends StatelessWidget {
                 FolderFilter.unreadCount(unreadRooms, tabScope, folderContext),
           );
 
-          return CustomScrollView(
+          final swipeMode = ChatListSwipe.fromSetting(
+            AppSettings.chatListSwipe.value,
+          );
+          final tabIndex = tabs.indexWhere((tab) => tab.scope == scope);
+          final list = CustomScrollView(
             controller: controller.scrollController,
             slivers: [
               switch (scope.archived) {
@@ -157,7 +167,10 @@ class ChatListViewBody extends StatelessWidget {
                             client: client,
                             tabs: tabs,
                             selected: scope,
-                            onSelect: controller.selectTab,
+                            onSelect: (target) => controller.selectTabAt(
+                              tabs,
+                              tabs.indexWhere((tab) => tab.scope == target),
+                            ),
                             onLongPress: (tab) {
                               final spaceId = tab.space?.spaceId;
                               if (spaceId != null) {
@@ -181,113 +194,155 @@ class ChatListViewBody extends StatelessWidget {
                   ),
                 ),
               },
-              SliverList(
-                delegate: SliverChildListDelegate([
-                  if (client.prevBatch != null && rooms.isEmpty) ...[
-                    Column(
-                      mainAxisAlignment: .center,
-                      children: [
-                        Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            const Column(
-                              mainAxisSize: .min,
-                              children: [
-                                DummyChatListItem(opacity: 0.5, animate: false),
-                                DummyChatListItem(opacity: 0.3, animate: false),
-                              ],
-                            ),
-                            Icon(
-                              CupertinoIcons.chat_bubble_text_fill,
-                              size: 128,
-                              color: theme.colorScheme.secondary,
-                            ),
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Text(
-                            client.rooms.isEmpty
-                                ? L10n.of(context).noChatsFoundHere
-                                : L10n.of(context).noMoreChatsFound,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 18,
-                              color: theme.colorScheme.secondary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ]),
-              ),
-              if (client.prevBatch == null)
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, i) => DummyChatListItem(
-                      opacity: (dummyChatCount - i) / dummyChatCount,
-                      animate: true,
-                    ),
-                    childCount: dummyChatCount,
-                  ),
-                ),
-              if (client.prevBatch != null)
-                SliverSafeArea(
-                  top: false,
-                  sliver: SliverList.builder(
-                    itemCount: rooms.length + (showArchivedRow ? 1 : 0),
-                    findChildIndexCallback: (key) {
-                      if (key is! ValueKey<String>) return null;
-                      final index = rooms.indexWhere(
-                        (room) => key.value == 'chat_list_item_${room.id}',
-                      );
-                      return index < 0
-                          ? null
-                          : index + (showArchivedRow ? 1 : 0);
-                    },
-                    itemBuilder: (BuildContext context, int i) {
-                      if (showArchivedRow && i == 0) {
-                        return ArchivedChatsRow(
-                          key: const ValueKey('archived_chats_row'),
-                          count: archivedRooms.length,
-                          names: archivedRooms
-                              .take(ArchivedChatsRow.maxNames)
-                              .map(
-                                (room) => room.safeLocalizedDisplayname(
-                                  MatrixLocals(l10n),
+              SliverSlideIn(
+                key: ValueKey(scope),
+                animate: controller.tabChanged,
+                direction: controller.tabDirection,
+                duration: controller.tabDuration,
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverList(
+                      delegate: SliverChildListDelegate([
+                        if (client.prevBatch != null && rooms.isEmpty) ...[
+                          Column(
+                            mainAxisAlignment: .center,
+                            children: [
+                              Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  const Column(
+                                    mainAxisSize: .min,
+                                    children: [
+                                      DummyChatListItem(
+                                        opacity: 0.5,
+                                        animate: false,
+                                      ),
+                                      DummyChatListItem(
+                                        opacity: 0.3,
+                                        animate: false,
+                                      ),
+                                    ],
+                                  ),
+                                  Icon(
+                                    CupertinoIcons.chat_bubble_text_fill,
+                                    size: 128,
+                                    color: theme.colorScheme.secondary,
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Text(
+                                  client.rooms.isEmpty
+                                      ? L10n.of(context).noChatsFoundHere
+                                      : L10n.of(context).noMoreChatsFound,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    color: theme.colorScheme.secondary,
+                                  ),
                                 ),
-                              )
-                              .toList(),
-                          onTap: () => controller.selectTab(
-                            scope.copyWith(archived: true),
+                              ),
+                            ],
                           ),
-                        );
-                      }
-                      final room = rooms[i - (showArchivedRow ? 1 : 0)];
-                      final space = spaceDelegateCandidates[room.id];
-                      return ChatListItem(
-                        room,
-                        space: space,
-                        key: ValueKey('chat_list_item_${room.id}'),
-                        actions: controller.rowActions,
-                        drafts: drafts,
-                        onTap: () => controller.onChatTap(room),
-                        onLongPress: (context) =>
-                            controller.chatContextAction(room, context, space),
-                        onPeek: room.canSwipe
-                            ? (context) =>
-                                  controller.rowActions.peek(room.id, context)
-                            : null,
-                        activeChat: controller.activeChat == room.id,
-                        showCallIndicator: Matrix.of(
-                          context,
-                        ).callsAvailableFor(client),
-                      );
-                    },
-                  ),
+                        ],
+                      ]),
+                    ),
+                    if (client.prevBatch == null)
+                      SliverList(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, i) => DummyChatListItem(
+                            opacity: (dummyChatCount - i) / dummyChatCount,
+                            animate: true,
+                          ),
+                          childCount: dummyChatCount,
+                        ),
+                      ),
+                    if (client.prevBatch != null)
+                      SliverSafeArea(
+                        top: false,
+                        sliver: SliverList.builder(
+                          itemCount: rooms.length + (showArchivedRow ? 1 : 0),
+                          findChildIndexCallback: (key) {
+                            if (key is! ValueKey<String>) return null;
+                            final index = rooms.indexWhere(
+                              (room) =>
+                                  key.value == 'chat_list_item_${room.id}',
+                            );
+                            return index < 0
+                                ? null
+                                : index + (showArchivedRow ? 1 : 0);
+                          },
+                          itemBuilder: (BuildContext context, int i) {
+                            if (showArchivedRow && i == 0) {
+                              return ArchivedChatsRow(
+                                key: const ValueKey('archived_chats_row'),
+                                count: archivedRooms.length,
+                                names: archivedRooms
+                                    .take(ArchivedChatsRow.maxNames)
+                                    .map(
+                                      (room) => room.safeLocalizedDisplayname(
+                                        MatrixLocals(l10n),
+                                      ),
+                                    )
+                                    .toList(),
+                                onTap: () => controller.selectTab(
+                                  scope.copyWith(archived: true),
+                                ),
+                              );
+                            }
+                            final room = rooms[i - (showArchivedRow ? 1 : 0)];
+                            final space = spaceDelegateCandidates[room.id];
+                            return ChatListItem(
+                              room,
+                              space: space,
+                              key: ValueKey('chat_list_item_${room.id}'),
+                              actions: controller.rowActions,
+                              swipeRight: swipeMode != ChatListSwipe.actions
+                                  ? null
+                                  : swipeActionFromSetting(
+                                      AppSettings.chatSwipeRightAction.value,
+                                    ),
+                              swipeLeft: swipeMode != ChatListSwipe.actions
+                                  ? null
+                                  : swipeActionFromSetting(
+                                      AppSettings.chatSwipeLeftAction.value,
+                                    ),
+                              drafts: drafts,
+                              onTap: () => controller.onChatTap(room),
+                              onLongPress: (context) => controller
+                                  .chatContextAction(room, context, space),
+                              onPeek: room.canSwipe
+                                  ? (context) => controller.rowActions.peek(
+                                      room.id,
+                                      context,
+                                    )
+                                  : null,
+                              activeChat: controller.activeChat == room.id,
+                              showCallIndicator: Matrix.of(
+                                context,
+                              ).callsAvailableFor(client),
+                            );
+                          },
+                        ),
+                      ),
+                  ],
                 ),
+              ),
             ],
+          );
+          if (swipeMode != ChatListSwipe.topTabs ||
+              scope.archived ||
+              tabIndex < 0 ||
+              tabs.length < 2) {
+            return list;
+          }
+          return TabSwipeArea(
+            index: tabIndex,
+            count: tabs.length,
+            onSelect: (target, duration) =>
+                controller.selectTabAt(tabs, target, duration: duration),
+            child: list,
           );
         },
       ),
