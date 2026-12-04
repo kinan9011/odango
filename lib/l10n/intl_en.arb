@@ -2837,6 +2837,8 @@
     "setLowPriority": "Set low priority",
     "unsetLowPriority": "Unset low priority",
     "playSoundOnNotification": "Play sound on notification",
+    "notificationSound": "Notification sound",
+    "notificationSoundDescription": "Change the sound in system settings",
     "addTag": "Add tag",
     "removeTag": "Remove tag",
     "tagName": "Tag name",

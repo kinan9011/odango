@@ -80,6 +80,13 @@ class SettingsNotificationsView extends StatelessWidget {
                   subtitle: l10n.startAtLoginDescription,
                   onChanged: setStartAtLogin,
                 ),
+              if (PlatformInfos.isAndroid)
+                SettingsRow(
+                  icon: Icons.music_note_outlined,
+                  title: l10n.notificationSound,
+                  subtitle: l10n.notificationSoundDescription,
+                  onTap: controller.openNotificationSoundSettings,
+                ),
               if (kIsWeb)
                 AppSettingToggleRow(
                   setting: AppSettings.webNotificationSound,
