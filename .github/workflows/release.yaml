@@ -120,6 +120,7 @@ jobs:
         run: gh release upload "$GITHUB_REF_NAME" odango-linux-${{ matrix.arch }}.{deb,rpm,AppImage,flatpak} --clobber
 
   deploy_snapstore:
+    if: false
     strategy:
       fail-fast: false
       matrix:
