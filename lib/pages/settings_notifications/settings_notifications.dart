@@ -5,8 +5,12 @@
 
 import 'dart:convert';
 
+import 'package:android_intent_plus/android_intent.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
+import 'package:odango/config/app_config.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
@@ -18,6 +22,7 @@ import 'package:odango/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:odango/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:odango/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:odango/widgets/future_loading_dialog.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../widgets/matrix.dart';
 import 'settings_notifications_view.dart';
@@ -38,6 +43,38 @@ class SettingsNotifications extends StatefulWidget {
 
 class SettingsNotificationsController extends State<SettingsNotifications> {
   bool isLoading = false;
+
+  Future<void> openNotificationSoundSettings() async {
+    final l10n = L10n.of(context);
+    final packageName = (await PackageInfo.fromPlatform()).packageName;
+    await FlutterLocalNotificationsPlugin()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(
+          AndroidNotificationChannel(
+            AppConfig.pushNotificationsChannelId,
+            l10n.incomingMessages,
+            importance: Importance.high,
+          ),
+        );
+    try {
+      await AndroidIntent(
+        action: 'android.settings.CHANNEL_NOTIFICATION_SETTINGS',
+        arguments: {
+          'android.provider.extra.APP_PACKAGE': packageName,
+          'android.provider.extra.CHANNEL_ID':
+              AppConfig.pushNotificationsChannelId,
+        },
+      ).launch();
+    } on PlatformException {
+      // Android < 8 has no notification channels
+      await AndroidIntent(
+        action: 'android.settings.APPLICATION_DETAILS_SETTINGS',
+        data: 'package:$packageName',
+      ).launch();
+    }
+  }
 
   Future<void> onPusherTap(Pusher pusher) async {
     final delete = await showModalActionPopup<bool>(
