@@ -10,7 +10,10 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
+import 'package:odango/config/design_constants.dart';
+import 'package:odango/config/setting_keys.dart';
 import 'package:odango/config/themes.dart';
+import 'package:odango/utils/chat_list/swipe_actions.dart';
 import 'package:odango/utils/chat_list/unread_counts.dart';
 import 'package:odango/utils/motion.dart';
 import 'package:odango/utils/platform_infos.dart';
@@ -21,6 +24,8 @@ import 'package:odango/widgets/layouts/app_tab.dart';
 import 'package:odango/widgets/layouts/two_column_layout.dart';
 import 'package:odango/widgets/matrix.dart';
 import 'package:odango/widgets/own_avatar.dart';
+import 'package:odango/widgets/slide_on_change.dart';
+import 'package:odango/widgets/tab_swipe_area.dart';
 
 class AppShell extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -92,6 +97,20 @@ class _AppShellState extends State<AppShell> {
       tab.index,
       initialLocation: holdsOldAccount || tab == _selected,
     );
+  }
+
+  var _slideSerial = 0;
+  var _slideDirection = 1;
+  var _slideDuration = AppMotion.tabTap;
+
+  void _swipeTo(List<AppTab> tabs, int target, Duration duration) {
+    if (target < 0 || target >= tabs.length) return;
+    setState(() {
+      _slideDirection = target > tabs.indexOf(_selected) ? 1 : -1;
+      _slideDuration = duration;
+      _slideSerial++;
+    });
+    _select(tabs[target]);
   }
 
   void _markAllStale() => _stale
@@ -225,7 +244,6 @@ class _AppShellState extends State<AppShell> {
           },
           child: mode == ShellMode.mobile
               ? _MobileShell(
-                  navigationShell: widget.navigationShell,
                   showBar:
                       AppTab.isRoot(widget.location) &&
                       mq.viewInsets.bottom == 0,
@@ -238,6 +256,27 @@ class _AppShellState extends State<AppShell> {
                       profileAvatar: widget.profileAvatar(25),
                       chatsBadge: badge,
                       selectedFocus: _navFocus,
+                    ),
+                  ),
+                  child: ValueListenableBuilder(
+                    valueListenable: AppSettings.chatListSwipe.listenable,
+                    builder: (context, _, _) => TabSwipeArea(
+                      index: tabs.indexOf(selected),
+                      count: tabs.length,
+                      enabled:
+                          ChatListSwipe.fromSetting(
+                                AppSettings.chatListSwipe.value,
+                              ) ==
+                              ChatListSwipe.bottomTabs &&
+                          AppTab.isRoot(widget.location),
+                      onSelect: (target, duration) =>
+                          _swipeTo(tabs, target, duration),
+                      child: SlideOnChange(
+                        serial: _slideSerial,
+                        direction: _slideDirection,
+                        duration: _slideDuration,
+                        child: widget.navigationShell,
+                      ),
                     ),
                   ),
                 )
@@ -304,12 +343,12 @@ class _ChatsUnread extends StatelessWidget {
 }
 
 class _MobileShell extends StatelessWidget {
-  final StatefulNavigationShell navigationShell;
+  final Widget child;
   final bool showBar;
   final Widget bar;
 
   const _MobileShell({
-    required this.navigationShell,
+    required this.child,
     required this.showBar,
     required this.bar,
   });
@@ -330,7 +369,7 @@ class _MobileShell extends StatelessWidget {
                       viewPadding: mq.viewPadding.copyWith(bottom: inset),
                     )
                   : mq,
-              child: navigationShell,
+              child: child,
             ),
           ),
           PositionedDirectional(

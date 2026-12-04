@@ -6,8 +6,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:odango/config/setting_keys.dart';
 import 'package:odango/pages/chat_list/chat_list_item.dart';
 import 'package:odango/pages/chat_list/space_switcher.dart';
+import 'package:odango/utils/chat_list/swipe_actions.dart';
 import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/settings/settings_check_row.dart';
 import 'package:odango/widgets/settings/settings_row.dart';
@@ -214,18 +216,21 @@ extension on FluffyChatTester {
   Future<void> _chatListSwipeArchive() async {
     await ensureLoggedIn();
     await ensureGroupChatCreated();
+    await AppSettings.chatListSwipe.setItem(ChatListSwipe.actions.name);
+    await AppSettings.chatSwipeLeftAction.setItem(SwipeAction.archive.name);
+    addTearDown(
+      () => AppSettings.chatListSwipe.setItem(ChatListSwipe.topTabs.name),
+    );
     await openTab('Chats');
     await waitFor(_groupRow);
 
     await _swipeLeft(_groupRow);
-    await tapOn('Archive');
     await waitForGone(_groupRow);
     await waitFor('Archived chats');
 
     await tapOn('Archived chats');
     await waitFor(_groupRow);
     await _swipeLeft(_groupRow);
-    await tapOn('Unarchive');
     await waitFor(_groupRow);
     await waitForGone('Archived chats');
   }

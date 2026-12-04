@@ -9,7 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
+import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
+import 'package:odango/pages/chat_list/chat_list_tabs.dart';
 import 'package:odango/pages/chat_list/chat_list_view.dart';
 import 'package:odango/pages/chat_list/swipe_action_row.dart';
 import 'package:odango/utils/chat_list/folder_ref.dart';
@@ -58,22 +60,43 @@ class ChatListController extends State<ChatList>
     unawaited(context.push(routePath(['rooms', 'space', spaceId])));
   }
 
+  int tabDirection = 1;
+  Duration tabDuration = AppMotion.tabTap;
+  bool tabChanged = false;
+
   void selectTab(ChatListScope newScope) {
     setState(() {
       scope = newScope;
+      tabChanged = false;
     });
     AppSettings.chatFilter.setItem(newScope.folder.storageKey);
   }
 
-  void resetScope() => setState(() => scope = const ChatListScope());
+  void selectTabAt(
+    List<ChatListTabData> tabs,
+    int target, {
+    Duration? duration,
+  }) {
+    if (target < 0 || target >= tabs.length) return;
+    final current = tabs.indexWhere((tab) => tab.scope == scope);
+    if (current == target) return;
+    selectTab(tabs[target].scope);
+    setState(() {
+      tabDirection = target > current ? 1 : -1;
+      tabDuration = duration ?? AppMotion.tabTap;
+      tabChanged = true;
+    });
+  }
+
+  void resetScope() => setState(() {
+    scope = const ChatListScope();
+    tabChanged = false;
+  });
 
   void closeArchived() => selectTab(scope.copyWith(archived: false));
 
-  final ValueNotifier<String?> openSwipeRow = ValueNotifier(null);
-
   late final rowActions = ChatRowActions.forChatList(
     context,
-    openSwipeRow,
     chatContextAction,
     leaveChat,
   );
@@ -103,9 +126,10 @@ class ChatListController extends State<ChatList>
     }
   }
 
-  void selectSpace(String? spaceId) => setState(
-    () => scope = ChatListScope(spaceId: spaceId, folder: scope.folder),
-  );
+  void selectSpace(String? spaceId) => setState(() {
+    scope = ChatListScope(spaceId: spaceId, folder: scope.folder);
+    tabChanged = false;
+  });
 
   void openSpaceFromLink(String raw) {
     if (!_roomId.hasMatch(raw)) return;
@@ -160,7 +184,6 @@ class ChatListController extends State<ChatList>
   void addAccountAction() => context.go('/settings/addaccount');
 
   void _onScroll() {
-    openSwipeRow.value = null;
     final newScrolledToTop = scrollController.position.pixels <= 0;
     if (newScrolledToTop != scrolledToTop.value) {
       scrolledToTop.value = newScrolledToTop;
@@ -195,7 +218,7 @@ class ChatListController extends State<ChatList>
     _activeClientSubscription = Matrix.of(context).onActiveClientChanged.listen(
       (_) => setState(() {
         scope = const ChatListScope();
-        openSwipeRow.value = null;
+        tabChanged = false;
       }),
     );
 
@@ -219,7 +242,6 @@ class ChatListController extends State<ChatList>
     scrollController.removeListener(_onScroll);
     scrollController.dispose();
     scrolledToTop.dispose();
-    openSwipeRow.dispose();
     _clientStream.close();
     super.dispose();
   }
@@ -629,6 +651,7 @@ class ChatListController extends State<ChatList>
     context.go('/rooms');
     setState(() {
       scope = const ChatListScope();
+      tabChanged = false;
       Matrix.of(context).setActiveClient(client);
     });
     _clientStream.add(client);
@@ -638,6 +661,7 @@ class ChatListController extends State<ChatList>
     context.go('/rooms');
     setState(() {
       scope = const ChatListScope();
+      tabChanged = false;
       Matrix.of(context).activeBundle = bundle;
       if (!Matrix.of(
         context,

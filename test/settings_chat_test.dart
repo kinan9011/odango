@@ -136,6 +136,46 @@ void main() {
     });
   });
 
+  testWidgets('swipe action rows only exist in chat actions mode', (
+    tester,
+  ) async {
+    await pumpChatSettings(tester);
+    expect(find.text('Swipe right'), findsNothing);
+    expect(find.text('Swipe left'), findsNothing);
+    await tester.ensureVisible(find.text('Chat actions'));
+    await tester.tap(find.text('Chat actions'));
+    await tester.pumpAndSettle();
+    expect(AppSettings.chatListSwipe.value, 'actions');
+    expect(find.text('Swipe right'), findsOneWidget);
+    expect(find.text('Swipe left'), findsOneWidget);
+    expect(find.text('Read / unread'), findsOneWidget);
+    expect(find.text('Archive'), findsOneWidget);
+    await tester.tap(find.text('Bottom tabs'));
+    await tester.pumpAndSettle();
+    expect(AppSettings.chatListSwipe.value, 'bottomTabs');
+    expect(find.text('Swipe right'), findsNothing);
+    await tester.tap(find.text('Top tabs'));
+    await tester.pumpAndSettle();
+    expect(AppSettings.chatListSwipe.value, 'topTabs');
+    await harness.finish(tester);
+  });
+
+  testWidgets('picking a swipe action stores it', (tester) async {
+    await AppSettings.chatListSwipe.setItem('actions');
+    await pumpChatSettings(tester);
+    await tester.tap(find.text('Swipe left'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pin'));
+    await tester.pumpAndSettle();
+    expect(AppSettings.chatSwipeLeftAction.value, 'pin');
+    await tester.tap(find.text('Swipe right'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('None'));
+    await tester.pumpAndSettle();
+    expect(AppSettings.chatSwipeRightAction.value, 'none');
+    await harness.finish(tester);
+  });
+
   testWidgets('space navigation segments write the mode', (tester) async {
     await AppSettings.spaceNavigation.setItem('tabs');
     await pumpChatSettings(tester);

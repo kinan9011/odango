@@ -9,6 +9,18 @@ import 'package:odango/utils/privacy/read_markers.dart';
 
 enum SwipeAction { toggleRead, mute, pin, archive }
 
+enum ChatListSwipe {
+  topTabs,
+  bottomTabs,
+  actions;
+
+  static ChatListSwipe fromSetting(String value) =>
+      ChatListSwipe.values.asNameMap()[value] ?? topTabs;
+}
+
+SwipeAction? swipeActionFromSetting(String value) =>
+    SwipeAction.values.asNameMap()[value];
+
 Future<void> runSwipeAction(
   Client client,
   String roomId,

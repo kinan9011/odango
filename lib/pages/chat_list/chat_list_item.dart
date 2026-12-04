@@ -50,6 +50,8 @@ class ChatListItem extends StatelessWidget {
   final void Function()? onForget;
   final void Function() onTap;
   final ChatRowActions? actions;
+  final SwipeAction? swipeRight;
+  final SwipeAction? swipeLeft;
   final DraftStore? drafts;
   final bool showCallIndicator;
 
@@ -62,6 +64,8 @@ class ChatListItem extends StatelessWidget {
     this.onForget,
     this.space,
     this.actions,
+    this.swipeRight,
+    this.swipeLeft,
     this.drafts,
     this.showCallIndicator = false,
     super.key,
@@ -117,11 +121,17 @@ class ChatListItem extends StatelessWidget {
                 actions: actions,
                 showCallIndicator: showCallIndicator,
               );
-              if (rowActions == null || !room.canSwipe) return row;
+              if (rowActions == null ||
+                  !room.canSwipe ||
+                  (swipeRight == null && swipeLeft == null)) {
+                return row;
+              }
               return SwipeActionRow(
                 key: ValueKey('swipe_${room.id}'),
                 roomId: room.id,
                 actions: rowActions,
+                right: swipeRight,
+                left: swipeLeft,
                 unread: room.isUnread,
                 muted: room.pushRuleState != PushRuleState.notify,
                 pinned: room.isFavourite,
