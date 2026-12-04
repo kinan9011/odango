@@ -74,11 +74,16 @@ platform :ios do
       export_method: "app-store",
       export_options: { manageAppVersionAndBuildNumber: false }
     )
-    upload_to_testflight(
-      distribute_external: true,
-      groups: "Beta",
-      changelog: "Please search for regressions and report them on: https://github.com/kinan9011/odango/issues"
-    )
+    begin
+      upload_to_testflight(
+        distribute_external: true,
+        groups: "Beta",
+        changelog: "Please search for regressions and report them on: https://github.com/kinan9011/odango/issues"
+      )
+    rescue => e
+      raise unless e.message.include?("Another build is in review")
+      UI.important("Build uploaded; external distribution skipped: previous build still in beta review. Add it to the Beta group once review finishes.")
+    end
   end
 
   desc "Releases to the AppStore"
