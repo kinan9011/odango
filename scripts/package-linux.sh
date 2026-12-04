@@ -71,6 +71,15 @@ ARCH=$appimage_arch APPIMAGE_EXTRACT_AND_RUN=1 "$appimagetool" --no-appstream "$
 # .flatpak: same manifest as the Flathub one, with the local bundle instead of the release archives
 BUNDLE="$bundle" yq '.modules[0].sources |= ([{"type": "dir", "path": strenv(BUNDLE), "dest": "odango-bundle"}] + map(select(.type != "archive")))' \
   "$root/flatpak/de.swovo.odango.yml" > "$root/flatpak/ci-manifest.yml"
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak-builder --user --force-clean --install-deps-from=flathub --state-dir="$work/fb-state" --repo="$work/repo" "$work/fb-build" "$root/flatpak/ci-manifest.yml"
+# Flathub CDN intermittently answers with a redirect loop
+retry() {
+  for i in 1 2 3 4 5; do
+    "$@" && return 0
+    echo "attempt $i failed: $*" >&2
+    sleep 15
+  done
+  return 1
+}
+retry flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+retry flatpak-builder --user --force-clean --install-deps-from=flathub --state-dir="$work/fb-state" --repo="$work/repo" "$work/fb-build" "$root/flatpak/ci-manifest.yml"
 flatpak build-bundle "$work/repo" "$out/odango-linux-$arch.flatpak" de.swovo.odango
