@@ -23,6 +23,7 @@ import 'package:odango/utils/code_highlight_theme.dart';
 import 'package:odango/utils/event_checkbox_extension.dart';
 import 'package:odango/utils/html_image_size.dart';
 import 'package:odango/utils/html_limits.dart';
+import 'package:odango/utils/lru_cache.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/motion.dart';
 import 'package:odango/utils/visible_id.dart';
@@ -156,20 +157,6 @@ class HtmlMessage extends StatelessWidget {
         ],
       ],
     ];
-  }
-
-  InlineSpan _renderCodeBlockNode(dom.Node node) {
-    if (node is! dom.Element) {
-      return TextSpan(text: stripBidiOverrides(node.text ?? ''));
-    }
-    final style =
-        atomOneDarkTheme[node.className.split('-').last] ??
-        atomOneDarkTheme['root'];
-
-    return TextSpan(
-      children: node.nodes.map(_renderCodeBlockNode).toList(),
-      style: style,
-    );
   }
 
   /// Code and links keep their text as it is: only plain text can mention.
@@ -461,13 +448,7 @@ class HtmlMessage extends StatelessWidget {
                 ?.split('language-')
                 .last ??
             'md';
-        final highlightedHtml = highlight
-            .parse(node.text, language: lang)
-            .toHtml();
-        final element = parser.parse(highlightedHtml).body;
-        if (element == null) {
-          return const TextSpan(text: 'Unable to render code block!');
-        }
+        final code = highlightedCode(node.text, lang);
 
         return WidgetSpan(
           child: Material(
@@ -481,7 +462,7 @@ class HtmlMessage extends StatelessWidget {
                   ? const EdgeInsets.symmetric(horizontal: 4.0)
                   : const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
               child: Text.rich(
-                TextSpan(children: [_renderCodeBlockNode(element)]),
+                TextSpan(children: [code]),
                 selectionColor: hightlightTextColor.withAlpha(128),
               ),
             ),
@@ -741,9 +722,7 @@ class HtmlMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final element = parser.parse(html).body ?? dom.Element.html('');
-    limitHtmlElements(element);
-    limitHtmlImages(element);
+    final element = parseMessageHtml(html);
     final configuredMaxLines = AppSettings.messagePreviewMaxLines.value;
     final maxLines = configuredMaxLines <= 0 ? null : configuredMaxLines;
     final style = TextStyle(fontSize: fontSize, color: textColor);
@@ -775,6 +754,51 @@ class HtmlMessage extends StatelessWidget {
       child: body,
     );
   }
+}
+
+final _parsedMessages = LruCache<String, dom.Element>(256);
+final _highlightedCode = LruCache<(String, String), InlineSpan>(256);
+
+/// The capped tree of a formatted body, parsed once per distinct body: an
+/// edit has another body and so is parsed again. Rendering only reads the
+/// tree, which is why every message with this body can share it.
+@visibleForTesting
+dom.Element parseMessageHtml(String html) =>
+    _parsedMessages.putIfAbsent(html, () {
+      final element = parser.parse(html).body ?? dom.Element.html('');
+      limitHtmlElements(element);
+      limitHtmlImages(element);
+      return element;
+    });
+
+/// A sender picks the language and the code, so a failure of the highlighter
+/// shows the code as plain text instead of breaking the message.
+@visibleForTesting
+InlineSpan highlightedCode(String code, String language) =>
+    _highlightedCode.putIfAbsent((language, code), () {
+      final plain = TextSpan(text: stripBidiOverrides(code));
+      try {
+        final element = parser
+            .parse(highlight.parse(code, language: language).toHtml())
+            .body;
+        return element == null ? plain : _renderCodeBlockNode(element);
+      } catch (_) {
+        return plain;
+      }
+    });
+
+InlineSpan _renderCodeBlockNode(dom.Node node) {
+  if (node is! dom.Element) {
+    return TextSpan(text: stripBidiOverrides(node.text ?? ''));
+  }
+  final style =
+      atomOneDarkTheme[node.className.split('-').last] ??
+      atomOneDarkTheme['root'];
+
+  return TextSpan(
+    children: node.nodes.map(_renderCodeBlockNode).toList(),
+    style: style,
+  );
 }
 
 double _lineHeight(

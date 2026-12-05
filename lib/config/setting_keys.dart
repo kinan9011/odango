@@ -51,6 +51,7 @@ enum AppSettings<T> {
     'event_id_only',
   ),
   renderHtml<bool>('com.swovo.odango.renderHtml', true),
+  showLinkPreviews<bool>('com.swovo.odango.show_link_previews', true),
   fontSizeFactor<double>('com.swovo.odango.font_size_factor', 1.0),
   hideRedactedEvents<bool>('com.swovo.odango.hideRedactedEvents', false),
   showTopicBarInThread<bool>(
@@ -400,6 +401,7 @@ const webAllowedSettings = <AppSettings<Object?>>{
   AppSettings.audioRecordingEchoCancel,
   AppSettings.audioRecordingNoiseSuppress,
   AppSettings.renderHtml,
+  AppSettings.showLinkPreviews,
   AppSettings.hideRedactedEvents,
   AppSettings.hideUnknownEvents,
   AppSettings.autoplayImages,

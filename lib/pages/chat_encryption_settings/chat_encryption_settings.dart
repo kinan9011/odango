@@ -11,6 +11,7 @@ import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat_encryption_settings/chat_encryption_settings_view.dart';
+import 'package:odango/utils/link_preview.dart';
 import 'package:odango/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:odango/widgets/future_loading_dialog.dart';
 import 'package:odango/widgets/matrix.dart';
@@ -139,6 +140,19 @@ class ChatEncryptionSettingsController extends State<ChatEncryptionSettings> {
     await showFutureLoadingDialog(
       context: context,
       future: () => room.enableEncryption(),
+    );
+  }
+
+  Future<void> setLinkPreviews(bool enabled) async {
+    if (!room.canChangeStateEvent(linkPreviewsEventType)) return;
+    await showFutureLoadingDialog(
+      context: context,
+      future: () => room.client.setRoomStateWithKey(
+        room.id,
+        linkPreviewsEventType,
+        '',
+        {'disable': !enabled},
+      ),
     );
   }
 
