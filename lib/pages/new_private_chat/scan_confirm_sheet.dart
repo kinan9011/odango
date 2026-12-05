@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/links/matrix_link_policy.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 /// Shows what a scanned code points at and asks before anything is opened.
 /// Returns true only when the user taps Open.
@@ -16,8 +16,9 @@ Future<bool> confirmScannedTarget(
   BuildContext context,
   ScannedTarget target,
 ) async {
-  final result = await showAdaptiveBottomSheet<bool>(
+  final result = await showAppSheet<bool>(
     context: context,
+    dialogOnWide: true,
     maxHeight: 520,
     builder: (_) => ScanConfirmSheet(target: target),
   );

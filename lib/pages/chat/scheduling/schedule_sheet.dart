@@ -8,9 +8,9 @@ import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat/scheduling/schedule_labels.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/scheduling/schedule_time.dart';
 import 'package:odango/utils/scheduling/scheduled_store.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 /// The schedule picker (mockup screen 04): presets, three wheels and one
 /// button. Resolves with the chosen time, or null when closed.
@@ -21,8 +21,9 @@ Future<DateTime?> showScheduleSheet(
   required bool encrypted,
   DateTime? initial,
   DateTime Function()? now,
-}) => showAdaptiveBottomSheet<DateTime>(
+}) => showAppSheet<DateTime>(
   context: context,
+  dialogOnWide: true,
   maxHeight: AppSchedule.sheetMaxHeight,
   builder: (context) => ScheduleSheet(
     preview: preview,
@@ -219,7 +220,7 @@ class ScheduleSheetView extends StatelessWidget {
                         l10n.scheduleMessage,
                         style: TextStyle(
                           color: tokens.fg,
-                          fontSize: 21,
+                          fontSize: AppTypography.headline,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -266,7 +267,10 @@ class ScheduleSheetView extends StatelessWidget {
                   '"${widget.preview}"',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: tokens.mut, fontSize: 13.5),
+                  style: TextStyle(
+                    color: tokens.mut,
+                    fontSize: AppTypography.caption,
+                  ),
                 ),
               ),
               Padding(
@@ -300,7 +304,7 @@ class ScheduleSheetView extends StatelessWidget {
                   l10n.scheduleCustom.toUpperCase(),
                   style: TextStyle(
                     color: tokens.mut,
-                    fontSize: 12,
+                    fontSize: AppTypography.micro,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.48,
                   ),
@@ -334,7 +338,10 @@ class ScheduleSheetView extends StatelessWidget {
                   child: Text(
                     warning,
                     key: const ValueKey('schedule_warning'),
-                    style: TextStyle(color: tokens.red, fontSize: 13),
+                    style: TextStyle(
+                      color: tokens.red,
+                      fontSize: AppTypography.caption,
+                    ),
                   ),
                 ),
               _PrimaryButton(
@@ -402,14 +409,17 @@ class _PresetChip extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: selected ? tokens.acc : tokens.fg,
-                    fontSize: 14.5,
+                    fontSize: AppTypography.label,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: TextStyle(color: tokens.mut, fontSize: 13),
+                  style: TextStyle(
+                    color: tokens.mut,
+                    fontSize: AppTypography.caption,
+                  ),
                 ),
               ],
             ),
@@ -458,7 +468,7 @@ class _Wheels extends StatelessWidget {
                   key: const ValueKey('schedule_wheel_day'),
                   controller: c.dayWheel,
                   count: ScheduleSheetController.dayCount,
-                  fontSize: 16,
+                  fontSize: AppTypography.subtitle,
                   semanticsLabel: l10n.dayWheel,
                   label: (i) => scheduleDayLabel(
                     context,
@@ -474,7 +484,7 @@ class _Wheels extends StatelessWidget {
                   key: const ValueKey('schedule_wheel_hour'),
                   controller: c.hourWheel,
                   count: ScheduleSheetController.hourCount,
-                  fontSize: 18,
+                  fontSize: AppTypography.title,
                   semanticsLabel: l10n.hourWheel,
                   label: (i) => i.toString().padLeft(2, '0'),
                   onChanged: c.onHourChanged,
@@ -486,7 +496,7 @@ class _Wheels extends StatelessWidget {
                   key: const ValueKey('schedule_wheel_minute'),
                   controller: c.minuteWheel,
                   count: ScheduleSheetController.minuteCount,
-                  fontSize: 18,
+                  fontSize: AppTypography.title,
                   semanticsLabel: l10n.minuteWheel,
                   label: (i) =>
                       (i * ScheduleRules.minuteStep).toString().padLeft(2, '0'),
@@ -608,7 +618,11 @@ class _InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(color: tokens.mut, fontSize: 13, height: 1.4),
+              style: TextStyle(
+                color: tokens.mut,
+                fontSize: AppTypography.caption,
+                height: 1.4,
+              ),
             ),
           ),
         ],
@@ -664,7 +678,7 @@ class _PrimaryButton extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: enabled ? tokens.onacc : tokens.mut,
-                        fontSize: 16,
+                        fontSize: AppTypography.subtitle,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

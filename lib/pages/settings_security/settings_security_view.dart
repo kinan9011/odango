@@ -14,13 +14,13 @@ import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/settings_security/default_retention_sheet.dart';
 import 'package:odango/pages/settings_security/privacy_toggles.dart';
 import 'package:odango/pages/settings_security/settings_security.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/beautify_string_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/flutter_matrix_dart_sdk_database/cipher.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/retention/default_retention.dart';
 import 'package:odango/utils/server_capabilities/server_capabilities.dart';
 import 'package:odango/widgets/app_lock.dart';
+import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/database_unencrypted_warning.dart';
 import 'package:odango/widgets/matrix.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
@@ -133,8 +133,10 @@ class SettingsSecurityView extends StatelessWidget {
               title: l10n.shareKeysWith,
               subtitle: l10n.shareKeysWithDescription,
               value: client.shareKeysWith.localized(l10n),
-              onTap: () => showAdaptiveBottomSheet<void>(
+              onTap: () => showAppSheet<void>(
                 context: context,
+                dialogOnWide: true,
+                maxHeight: AppDialog.sheetMaxHeight,
                 builder: (_) => _ShareKeysSheet(controller: controller),
               ),
             ),

@@ -10,13 +10,14 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/pages/chat/poll_composer/poll_composer_view.dart';
 import 'package:odango/pages/chat/trust_user_key_dialog.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/localized_exception_extension.dart';
 import 'package:odango/utils/polls/poll_content.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 Future<void> showPollComposer(BuildContext context, Room room) =>
-    showAdaptiveBottomSheet<void>(
+    showAppSheet<void>(
       context: context,
+      dialogOnWide: true,
       maxHeight: AppSchedule.sheetMaxHeight,
       builder: (context) => PollComposer(room: room),
     );

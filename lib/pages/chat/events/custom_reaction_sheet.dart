@@ -6,16 +6,19 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
+import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat/sticker_picker_dialog.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 /// The full emoji and sticker sheet. Returns the emoji or the mxc URI of the
 /// chosen custom emote.
 Future<String?> showCustomReactionSheet(BuildContext context, Room room) {
   final theme = Theme.of(context);
-  return showAdaptiveBottomSheet<String>(
+  return showAppSheet<String>(
     context: context,
+    dialogOnWide: true,
+    maxHeight: AppDialog.sheetMaxHeight,
     builder: (context) => Scaffold(
       appBar: AppBar(
         title: Text(L10n.of(context).customReaction),

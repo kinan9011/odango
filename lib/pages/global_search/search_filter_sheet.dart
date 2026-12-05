@@ -9,12 +9,12 @@ import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/global_search/search_result_widgets.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/search/search_filter.dart';
 import 'package:odango/utils/search/search_kind.dart';
+import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/avatar.dart';
 import 'package:odango/widgets/matrix.dart';
 import 'package:odango/widgets/settings/settings_segmented.dart';
@@ -24,8 +24,9 @@ Future<MessageSearchFilter?> showSearchFilterSheet(
   BuildContext context, {
   required MessageSearchFilter initial,
   required List<String> suggestions,
-}) => showAdaptiveBottomSheet<MessageSearchFilter>(
+}) => showAppSheet<MessageSearchFilter>(
   context: context,
+  dialogOnWide: true,
   maxHeight: 720,
   builder: (_) => SearchFilterSheet(initial: initial, suggestions: suggestions),
 );

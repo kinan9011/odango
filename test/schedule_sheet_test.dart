@@ -167,7 +167,53 @@ void main() {
     expect(find.byType(ScheduleSheet), findsOneWidget, reason: 'stays open');
   });
 
+  testWidgets('its text sizes come from the AppTypography roles', (
+    tester,
+  ) async {
+    await pumpGoldenWidget(tester, sheet(), size: size);
+    final sizes = {
+      for (final text in tester.widgetList<Text>(
+        find.descendant(
+          of: find.byType(ScheduleSheet),
+          matching: find.byType(Text),
+        ),
+      ))
+        ?text.style?.fontSize,
+    };
+    expect(sizes, contains(AppTypography.headline));
+    expect(sizes, contains(AppTypography.caption));
+    expect(sizes, contains(AppTypography.title));
+    expect(sizes, isNot(contains(13.5)));
+    expect(sizes, isNot(contains(14.5)));
+  });
+
   group('as a sheet', () {
+    testWidgets('a wide window shows a dialog that a barrier tap closes', (
+      tester,
+    ) async {
+      await pumpGoldenWidget(
+        tester,
+        const SizedBox.expand(),
+        size: const Size(1200, 800),
+      );
+      final result = showScheduleSheet(
+        tester.element(find.byType(Scaffold)),
+        preview: 'hello',
+        mode: ScheduledMode.server,
+        encrypted: false,
+        now: () => thursday,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        ModalRoute.of(tester.element(find.byType(ScheduleSheet))),
+        isA<DialogRoute<DateTime>>(),
+      );
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      expect(find.byType(ScheduleSheet), findsNothing);
+      expect(await result, isNull);
+    });
+
     Future<Future<DateTime?>> show(WidgetTester tester) async {
       await pumpGoldenWidget(tester, const SizedBox.expand(), size: size);
       return showScheduleSheet(

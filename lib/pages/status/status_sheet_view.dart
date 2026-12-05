@@ -84,7 +84,7 @@ class StatusSheetView extends StatelessWidget {
                               l10n.setStatus,
                               style: TextStyle(
                                 color: tokens.fg,
-                                fontSize: 21,
+                                fontSize: AppTypography.headline,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -99,7 +99,7 @@ class StatusSheetView extends StatelessWidget {
                             child: Text(
                               l10n.statusClear,
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: AppTypography.text,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -148,7 +148,10 @@ class StatusSheetView extends StatelessWidget {
                               maxLines: 2,
                               minLines: 1,
                               textInputAction: TextInputAction.done,
-                              style: TextStyle(color: tokens.fg, fontSize: 16),
+                              style: TextStyle(
+                                color: tokens.fg,
+                                fontSize: AppTypography.subtitle,
+                              ),
                               buildCounter:
                                   (
                                     _, {
@@ -175,7 +178,10 @@ class StatusSheetView extends StatelessWidget {
                       ),
                       child: Text(
                         l10n.leaveEmptyToClearStatus,
-                        style: TextStyle(color: tokens.mut, fontSize: 12.5),
+                        style: TextStyle(
+                          color: tokens.mut,
+                          fontSize: AppTypography.footnote,
+                        ),
                       ),
                     ),
                     for (final value in StatusSheetController.suggestionKeys)
@@ -212,7 +218,7 @@ class StatusSheetView extends StatelessWidget {
                                       suggestionLabel(l10n, value),
                                       style: TextStyle(
                                         color: tokens.fg,
-                                        fontSize: 15,
+                                        fontSize: AppTypography.text,
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
@@ -248,7 +254,10 @@ class StatusSheetView extends StatelessWidget {
                       ),
                       child: Text(
                         l10n.statusClearNote,
-                        style: TextStyle(color: tokens.mut, fontSize: 12.5),
+                        style: TextStyle(
+                          color: tokens.mut,
+                          fontSize: AppTypography.footnote,
+                        ),
                       ),
                     ),
                     _Label(l10n.statusPresenceSection),
@@ -301,7 +310,10 @@ class StatusSheetView extends StatelessWidget {
                         ),
                         child: Text(
                           l10n.statusSharesPresenceNote,
-                          style: TextStyle(color: tokens.warn, fontSize: 12.5),
+                          style: TextStyle(
+                            color: tokens.warn,
+                            fontSize: AppTypography.footnote,
+                          ),
                         ),
                       ),
                   ],
@@ -326,7 +338,7 @@ class StatusSheetView extends StatelessWidget {
                     foregroundColor: tokens.onacc,
                     shape: const StadiumBorder(),
                     textStyle: const TextStyle(
-                      fontSize: 16,
+                      fontSize: AppTypography.subtitle,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -353,7 +365,7 @@ class _Label extends StatelessWidget {
       text.toUpperCase(),
       style: TextStyle(
         color: AppTokens.of(context).mut,
-        fontSize: 12,
+        fontSize: AppTypography.micro,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.48,
       ),
@@ -405,7 +417,7 @@ class _Chip extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: selected ? tokens.acc : tokens.fg,
-                fontSize: 13,
+                fontSize: AppTypography.caption,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -458,7 +470,7 @@ class _PresenceRow extends StatelessWidget {
                     label,
                     style: TextStyle(
                       color: tokens.fg,
-                      fontSize: 15,
+                      fontSize: AppTypography.text,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
