@@ -18,6 +18,10 @@ import 'package:odango/utils/platform_infos.dart';
 /// trust store, so we ship them ourselves to ensure TLS connections to
 /// Let's Encrypt–signed servers continue to work.
 class CustomHttpClient {
+  /// Only the TCP connect. A total request timeout would kill the sync
+  /// long-poll that shares this client.
+  static const connectionTimeout = Duration(seconds: 30);
+
   static HttpClient customHttpClient() {
     final context = SecurityContext.defaultContext;
 
@@ -32,7 +36,7 @@ class CustomHttpClient {
       }
     }
 
-    return HttpClient(context: context);
+    return HttpClient(context: context)..connectionTimeout = connectionTimeout;
   }
 
   static http.Client createHTTPClient() => retry.RetryClient(

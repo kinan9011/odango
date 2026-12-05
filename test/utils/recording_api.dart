@@ -57,6 +57,10 @@ class RecordingApi extends FakeMatrixApi {
   /// `auth` member gets the 401 flow, one with it succeeds.
   final uiaPaths = <String>{};
 
+  /// Writes whose path contains one of these are answered with an empty 200
+  /// although the fake server has no stub for them. Empty by default.
+  final acceptWrites = <String>{};
+
   /// Runs for every request that leaves the client, before it is answered.
   Future<void> Function(BaseRequest request)? onRequest;
 
@@ -199,7 +203,9 @@ class RecordingApi extends FakeMatrixApi {
       );
     }
     final unstubbed =
-        request.method != 'GET' && _accept.hasMatch(request.url.path);
+        request.method != 'GET' &&
+        (_accept.hasMatch(request.url.path) ||
+            acceptWrites.any(request.url.path.contains));
     if (!unstubbed) return super.send(copy);
     final response = switch (request.url.path) {
       final path when path.contains('/send/') || path.contains('/state/') => {

@@ -8,10 +8,10 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/retention/retention_labels.dart';
 import 'package:odango/utils/retention/retention_policy.dart';
 import 'package:odango/utils/server_capabilities/server_capabilities.dart';
+import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/future_loading_dialog.dart';
 import 'package:odango/widgets/matrix.dart';
 
@@ -19,8 +19,9 @@ Future<void> showRetentionSheet(BuildContext context, Room room) {
   final support = Matrix.of(
     context,
   ).serverCapabilities.cached(room.client)[ServerFeature.retention];
-  return showAdaptiveBottomSheet<void>(
+  return showAppSheet<void>(
     context: context,
+    dialogOnWide: true,
     maxHeight: AppSchedule.sheetMaxHeight,
     builder: (context) => RetentionSheet(room: room, serverSupport: support),
   );

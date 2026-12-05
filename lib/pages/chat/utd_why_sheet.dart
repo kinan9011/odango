@@ -11,7 +11,7 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 enum UtdWhyAction { verify, restore }
 
@@ -27,8 +27,10 @@ Future<void> showUtdWhySheet(BuildContext context, Event event) async {
       (Object _) => Logs().d('Unable to request the key of an event'),
     ),
   );
-  final action = await showAdaptiveBottomSheet<UtdWhyAction>(
+  final action = await showAppSheet<UtdWhyAction>(
     context: context,
+    dialogOnWide: true,
+    maxHeight: AppDialog.sheetMaxHeight,
     builder: (context) => const UtdWhySheet(),
   );
   if (action == null) return;

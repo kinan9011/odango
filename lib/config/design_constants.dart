@@ -219,6 +219,7 @@ abstract class AppDialog {
   static const double closeButton = 34;
   static const double profileAvatar = 104;
   static const double scrim = 0.35;
+  static const double sheetMaxHeight = 600;
   static const Duration sheetOpen = Duration(milliseconds: 400);
   static const Duration sheetClose = Duration(milliseconds: 250);
   static const Curve sheetOpenCurve = Cubic(.23, 1, .32, 1);
@@ -410,6 +411,15 @@ abstract class AppEncryption {
 abstract class AppTypography {
   static const monoFamily = 'JetBrainsMono';
   static const mono = TextStyle(fontFamily: monoFamily);
+
+  static const double headline = 21;
+  static const double title = 18;
+  static const double subtitle = 16;
+  static const double text = 15;
+  static const double label = 14;
+  static const double caption = 13;
+  static const double footnote = 12.5;
+  static const double micro = 12;
 
   /// Keeps Matrix IDs and server names left-to-right inside RTL text.
   static String ltr(String text) => '\u2066$text\u2069';

@@ -9,10 +9,12 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:lottie/lottie.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/config/themes.dart';
+import 'package:odango/utils/bounded_body.dart';
 import 'package:odango/utils/client_download_content_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_file_extension.dart';
 import 'package:odango/utils/motion.dart';
@@ -140,6 +142,12 @@ class _MxcImageState extends State<MxcImage> {
     }
     try {
       await _load();
+    } on BodyTooLargeException catch (e) {
+      Logs().d('Image is too large to load', e);
+    } on ClientException catch (_) {
+      if (!mounted) return;
+      await Future.delayed(widget.retryDuration);
+      _tryLoad();
     } on IOException catch (_) {
       if (!mounted) return;
       await Future.delayed(widget.retryDuration);

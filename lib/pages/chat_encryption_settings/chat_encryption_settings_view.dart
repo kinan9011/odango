@@ -13,6 +13,7 @@ import 'package:odango/pages/chat_encryption_settings/chat_encryption_settings.d
 import 'package:odango/pages/chat_encryption_settings/user_devices_section.dart';
 import 'package:odango/utils/branding/docs_links.dart';
 import 'package:odango/utils/launch_web_url.dart';
+import 'package:odango/utils/link_preview.dart';
 import 'package:odango/utils/localized_exception_extension.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
 import 'package:odango/widgets/settings/settings_notice.dart';
@@ -66,6 +67,20 @@ class ChatEncryptionSettingsView extends StatelessWidget {
                       title: l10n.encryptThisChat,
                       value: room.encrypted,
                       onChanged: controller.enableEncryption,
+                    ),
+                  ],
+                ),
+                SettingsGroup(
+                  footer: l10n.roomLinkPreviewsDescription,
+                  rows: [
+                    SettingsToggleRow(
+                      key: const ValueKey('room_link_previews'),
+                      icon: Icons.link_rounded,
+                      title: l10n.roomLinkPreviews,
+                      value: roomAllowsLinkPreviews(room),
+                      onChanged: room.canChangeStateEvent(linkPreviewsEventType)
+                          ? controller.setLinkPreviews
+                          : null,
                     ),
                   ],
                 ),

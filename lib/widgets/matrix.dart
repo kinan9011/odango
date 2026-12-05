@@ -455,6 +455,15 @@ class MatrixState extends State<Matrix> {
       );
       return;
     }
+    c.addCommand('logout', (_, _) async {
+      await logoutClient(c);
+      return null;
+    });
+    c.addCommand('logoutAll', (_, _) async {
+      await liveShare.stopFor(c.userID);
+      await c.logoutAll();
+      return null;
+    });
     onRoomKeyRequestSub[name] ??= c.onRoomKeyRequest.stream.listen((
       RoomKeyRequest request,
     ) async {

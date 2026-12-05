@@ -10,12 +10,14 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat/events/album_bubble.dart';
+import 'package:odango/pages/chat/events/link_preview_card.dart';
 import 'package:odango/pages/chat/events/poll.dart';
 import 'package:odango/pages/chat/events/video_player.dart';
 import 'package:odango/pages/chat/events/view_once.dart';
 import 'package:odango/pages/chat/round_video/round_video_rules.dart';
 import 'package:odango/pages/image_viewer/image_viewer.dart';
 import 'package:odango/utils/chat/text_direction.dart';
+import 'package:odango/utils/link_preview.dart';
 import 'package:odango/utils/location/beacon_names.dart';
 import 'package:odango/utils/location/geo_uri.dart';
 import 'package:odango/utils/matrix_sdk_extensions/filament_gallery.dart';
@@ -232,7 +234,15 @@ class MessageContent extends StatelessWidget {
             final bigEmotes =
                 !event.isRichMessage && bigEmojis.contains(event.body);
 
-            return Padding(
+            final previewUrl = linkPreviewsShown(event.room)
+                ? firstPreviewUrl(
+                    stripBidiOverrides(
+                      event.calcUnlocalizedBody(hideReply: true),
+                    ),
+                  )
+                : null;
+
+            final message = Padding(
               padding: const EdgeInsetsDirectional.only(
                 start: 13,
                 top: 8,
@@ -257,6 +267,21 @@ class MessageContent extends StatelessWidget {
                   EventCheckboxRoomExtension.relationshipType,
                 ),
               ),
+            );
+            if (previewUrl == null) return message;
+
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                message,
+                LinkPreviewCard(
+                  preview: fetchLinkPreview(event.room.client, previewUrl),
+                  url: previewUrl,
+                  client: event.room.client,
+                  outgoing: event.senderId == event.room.client.userID,
+                ),
+              ],
             );
         }
       case PollEventContent.startType:

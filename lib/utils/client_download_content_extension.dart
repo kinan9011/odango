@@ -7,7 +7,13 @@ import 'dart:math' show min;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:http/http.dart' show Request;
 import 'package:matrix/matrix.dart';
+import 'package:odango/utils/bounded_body.dart';
+
+const maxThumbnailDownloadBytes = 10 * 1024 * 1024;
+const maxMediaDownloadBytes = 100 * 1024 * 1024;
+const mediaDownloadIdleTimeout = Duration(seconds: 30);
 
 extension ClientDownloadContentExtension on Client {
   Future<Uint8List> downloadMxcCached(
@@ -44,11 +50,14 @@ extension ClientDownloadContentExtension on Client {
           )
         : await mxc.getDownloadUri(this);
 
-    final response = await httpClient.get(
-      httpUri,
-      headers: accessToken == null
-          ? null
-          : {'authorization': 'Bearer $accessToken'},
+    final response = await sendBounded(
+      httpClient,
+      Request('GET', httpUri)
+        ..headers.addAll(
+          accessToken == null ? {} : {'authorization': 'Bearer $accessToken'},
+        ),
+      maxBytes: isThumbnail ? maxThumbnailDownloadBytes : maxMediaDownloadBytes,
+      idleTimeout: mediaDownloadIdleTimeout,
     );
     if (response.statusCode != 200) {
       unexpectedResponse(response, response.bodyBytes);

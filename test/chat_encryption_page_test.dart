@@ -12,6 +12,7 @@ import 'package:odango/pages/chat_encryption_settings/chat_encryption_settings.d
 import 'package:odango/pages/chat_encryption_settings/user_devices_section.dart';
 import 'package:odango/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:odango/widgets/fluffy_chat_app.dart';
+import 'package:odango/widgets/settings/settings_toggle_row.dart';
 
 import 'utils/chat_page_harness.dart';
 import 'utils/details_fixtures.dart';
@@ -195,6 +196,57 @@ void main() {
       final room = make(encrypted: true);
       await open(tester, room);
       expect(key('start_verification'), findsNothing);
+      await h.finish(tester);
+    });
+  });
+
+  group('link previews of the room', () {
+    SettingsToggleRow toggle(WidgetTester tester) =>
+        tester.widget<SettingsToggleRow>(key('room_link_previews'));
+
+    testWidgets('a room without encryption shows them as on', (tester) async {
+      await open(tester, make());
+      expect(toggle(tester).value, isTrue);
+      expect(toggle(tester).onChanged, isNotNull);
+      await h.finish(tester);
+    });
+
+    testWidgets('an encrypted room shows them as off', (tester) async {
+      await open(tester, make(encrypted: true));
+      expect(toggle(tester).value, isFalse);
+      await h.finish(tester);
+    });
+
+    testWidgets('turning them off sends disable: true once', (tester) async {
+      await open(tester, make());
+      await tester.tap(key('room_link_previews'));
+      await h.settle(tester, rounds: 4);
+      final puts = api.requests('org.matrix.room.preview_urls', method: 'PUT');
+      expect(puts, hasLength(1));
+      expect(puts.single.json, {'disable': true});
+      await h.finish(tester);
+    });
+
+    testWidgets('an encrypted room turns them on with disable: false', (
+      tester,
+    ) async {
+      await open(tester, make(encrypted: true));
+      await tester.tap(key('room_link_previews'));
+      await h.settle(tester, rounds: 4);
+      final puts = api.requests('org.matrix.room.preview_urls', method: 'PUT');
+      expect(puts, hasLength(1));
+      expect(puts.single.json, {'disable': false});
+      await h.finish(tester);
+    });
+
+    testWidgets('a member without the power level cannot change them', (
+      tester,
+    ) async {
+      await open(tester, make(admin: false));
+      expect(toggle(tester).onChanged, isNull);
+      await tester.tap(key('room_link_previews'));
+      await h.settle(tester, rounds: 4);
+      expect(api.requests('org.matrix.room.preview_urls'), isEmpty);
       await h.finish(tester);
     });
   });

@@ -469,4 +469,70 @@ void main() {
       );
     });
   });
+
+  group('extended profiles', () {
+    FeatureSupport profiles({Object? versions, Object? capabilities}) => derive(
+      versions: versions,
+      capabilities: capabilities,
+    )[ServerFeature.extendedProfiles];
+
+    test('the unstable flag and the stable versions turn it on', () {
+      expect(
+        profiles(
+          versions: {
+            'versions': ['v1.1'],
+            'unstable_features': {'uk.tcpip.msc4133': true},
+          },
+        ),
+        FeatureSupport.supported,
+      );
+      expect(
+        profiles(
+          versions: {
+            'versions': ['v1.1'],
+            'unstable_features': {'uk.tcpip.msc4133.stable': true},
+          },
+        ),
+        FeatureSupport.supported,
+      );
+      expect(
+        profiles(
+          versions: {
+            'versions': ['v1.15', 'v1.16'],
+          },
+        ),
+        FeatureSupport.supported,
+      );
+    });
+
+    test('an older server without the flag is unsupported', () {
+      expect(
+        profiles(
+          versions: {
+            'versions': ['v1.1', 'v1.15'],
+            'unstable_features': {'uk.tcpip.msc4133': false},
+          },
+        ),
+        FeatureSupport.unsupported,
+      );
+    });
+
+    test('profile changes switched off make it read-only', () {
+      expect(
+        profiles(
+          versions: {
+            'versions': ['v1.16'],
+          },
+          capabilities: {
+            'm.profile_fields': {'enabled': false},
+          },
+        ),
+        FeatureSupport.partial,
+      );
+    });
+
+    test('no answer from /versions stays unknown', () {
+      expect(profiles(), FeatureSupport.unknown);
+    });
+  });
 }

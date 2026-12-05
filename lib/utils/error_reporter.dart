@@ -5,6 +5,7 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' show max;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -27,6 +28,32 @@ class ErrorReporter {
 
   const ErrorReporter(this.context, [this.message]);
 
+  @visibleForTesting
+  static const maxKnownErrorHashes = 50;
+
+  static final _perRunAddress = RegExp(r'abs\s+[0-9a-fA-F]+|0x[0-9a-fA-F]+');
+
+  /// Stable across repeats of the same error: the type and the first frames
+  /// without the addresses that release stack traces change on every run.
+  @visibleForTesting
+  static String errorHash(Object error, StackTrace? stackTrace) {
+    final lines = stackTrace?.toString().split('\n');
+    final frames = lines == null
+        ? [error.toString()]
+        : (lines.any((line) => line.startsWith('#'))
+                  ? lines.where((line) => line.startsWith('#'))
+                  : lines)
+              .take(5)
+              .map((line) => line.replaceAll(_perRunAddress, ''));
+    return '${error.runtimeType}\n${frames.join('\n')}'.hashCode.toString();
+  }
+
+  @visibleForTesting
+  static List<String> withKnownHash(List<String> known, String hash) {
+    final all = [...known, hash];
+    return all.sublist(max(0, all.length - maxKnownErrorHashes));
+  }
+
   static void onFlutterError(Object error, [StackTrace? stackTrace]) {
     if (AppSettings.autoSendErrorReports.value != true) {
       debugPrint('Exception caught but auto send crash reports is disabled.');
@@ -34,12 +61,11 @@ class ErrorReporter {
       debugPrintStack(stackTrace: stackTrace);
       return;
     }
-    final hash = (stackTrace ?? error).hashCode.toString();
+    final hash = errorHash(error, stackTrace);
     if (AppSettings.knownErrorHashes.value.contains(hash)) return;
-    AppSettings.knownErrorHashes.setItem([
-      ...AppSettings.knownErrorHashes.value,
-      hash,
-    ]);
+    AppSettings.knownErrorHashes.setItem(
+      withKnownHash(AppSettings.knownErrorHashes.value, hash),
+    );
     ErrorReporter(null, 'Flutter error').onErrorCallback(error, stackTrace);
   }
 

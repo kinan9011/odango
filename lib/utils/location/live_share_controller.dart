@@ -198,12 +198,14 @@ class LiveShareController extends ChangeNotifier {
   }
 
   /// The account of [owner] is gone (signed out): no more positions go out.
-  /// Nothing can be sent for it any more, the share ends by its timeout.
+  /// Nothing can be sent for it any more, the share ends by its timeout. The
+  /// record goes too, also after an offline [stop] that already forgot the
+  /// owner: no start of the app could end that share for a signed-out account.
   Future<void> abandonFor(String? owner) async {
-    if (owner == null || _owner != owner) return;
-    final roomId = _roomId;
-    await _cancelLocally();
-    if (roomId != null) await _clearRecordOf(roomId);
+    if (owner == null) return;
+    if (_owner == owner) await _cancelLocally();
+    final record = _ports.store.load();
+    if (record != null && record.owner == owner) await _ports.store.clear();
   }
 
   Future<void> _cancelLocally() async {

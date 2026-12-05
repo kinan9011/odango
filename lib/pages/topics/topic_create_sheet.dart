@@ -11,14 +11,15 @@ import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat/trust_user_key_dialog.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/localized_exception_extension.dart';
 import 'package:odango/utils/topics/topic.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 /// Resolves with the id of the new topic root, or null when closed.
 Future<String?> showTopicCreateSheet(BuildContext context, Room room) =>
-    showAdaptiveBottomSheet<String>(
+    showAppSheet<String>(
       context: context,
+      dialogOnWide: true,
       maxHeight: AppSchedule.sheetMaxHeight,
       builder: (context) => TopicCreateSheet(room: room),
     );

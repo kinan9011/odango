@@ -9,21 +9,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/pages/status/status_sheet_view.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/privacy/presence_policy.dart';
 import 'package:odango/utils/status/status_clear_store.dart';
 import 'package:odango/utils/status/status_policy.dart';
+import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/future_loading_dialog.dart';
 import 'package:odango/widgets/matrix.dart';
 
 enum StatusPresenceChoice { online, away, appearOffline }
 
-Future<void> showStatusSheet(BuildContext context) =>
-    showAdaptiveBottomSheet<void>(
-      context: context,
-      maxHeight: 760,
-      builder: (_) => const StatusSheet(),
-    );
+Future<void> showStatusSheet(BuildContext context) => showAppSheet<void>(
+  context: context,
+  dialogOnWide: true,
+  maxHeight: 760,
+  builder: (_) => const StatusSheet(),
+);
 
 class StatusSheet extends StatefulWidget {
   const StatusSheet({super.key});

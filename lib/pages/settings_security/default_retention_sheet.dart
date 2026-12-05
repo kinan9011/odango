@@ -8,9 +8,9 @@ import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/l10n/l10n.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/retention/default_retention.dart';
 import 'package:odango/utils/retention/retention_labels.dart';
+import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
 import 'package:odango/widgets/settings/settings_row.dart';
 
@@ -19,8 +19,10 @@ String defaultRetentionLabel(L10n l10n, int seconds) => seconds == 0
     : formatRetention(l10n, Duration(seconds: seconds));
 
 Future<void> showDefaultRetentionSheet(BuildContext context) =>
-    showAdaptiveBottomSheet<void>(
+    showAppSheet<void>(
       context: context,
+      dialogOnWide: true,
+      maxHeight: AppDialog.sheetMaxHeight,
       builder: (_) => const DefaultRetentionSheet(),
     );
 

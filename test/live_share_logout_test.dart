@@ -85,8 +85,9 @@ void main() {
 
   Future<(MatrixState, Client, _Ports, RecordingApi)> mount(
     WidgetTester tester,
-    String name,
-  ) async {
+    String name, {
+    void Function(Client)? beforeMount,
+  }) async {
     final api = RecordingApi();
     final ports = _Ports();
     late Client client;
@@ -98,6 +99,7 @@ void main() {
       );
       client.backgroundSync = false;
     });
+    beforeMount?.call(client);
     final prefs = await SharedPreferences.getInstance();
     late MatrixState state;
     await tester.pumpWidget(
@@ -145,6 +147,105 @@ void main() {
     expect(api.requests('/logout', method: 'POST'), hasLength(1));
     expect(state.liveShare.active, isFalse);
     expect(ports.store.record, isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 35));
+  });
+
+  testWidgets('I-1 an offline sign-out leaves no share record behind', (
+    tester,
+  ) async {
+    final (state, client, ports, api) = await mount(tester, 'ShareOffline');
+    await tester.runAsync(
+      () => state.liveShare.start(
+        _room,
+        const Duration(hours: 1),
+        owner: client.userID!,
+      ),
+    );
+    ports.failStop = true;
+    await tester.runAsync(() => state.logoutClient(client));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    expect(ports.events, ['info-live']);
+    expect(api.requests('/logout', method: 'POST'), hasLength(1));
+    expect(state.liveShare.active, isFalse);
+    expect(ports.store.record, isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 35));
+  });
+
+  testWidgets('R-3 the /logout chat command ends the share first', (
+    tester,
+  ) async {
+    final (state, client, ports, api) = await mount(tester, 'ShareCmdLogout');
+    await tester.runAsync(
+      () => state.liveShare.start(
+        _room,
+        const Duration(hours: 1),
+        owner: client.userID!,
+      ),
+    );
+    await tester.runAsync(() => client.parseAndRunCommand(null, '/logout'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(ports.events, ['info-live', 'info-stopped']);
+    expect(api.requests('/logout', method: 'POST'), hasLength(1));
+    expect(state.liveShare.active, isFalse);
+    expect(ports.store.record, isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 35));
+  });
+
+  testWidgets('R-3 the /logoutAll chat command ends the share first', (
+    tester,
+  ) async {
+    final (state, client, ports, api) = await mount(tester, 'ShareCmdAll');
+    await tester.runAsync(
+      () => state.liveShare.start(
+        _room,
+        const Duration(hours: 1),
+        owner: client.userID!,
+      ),
+    );
+    await tester.runAsync(() => client.parseAndRunCommand(null, '/logoutAll'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(ports.events, ['info-live', 'info-stopped']);
+    expect(api.requests('/logout/all', method: 'POST'), hasLength(1));
+    expect(state.liveShare.active, isFalse);
+    expect(ports.store.record, isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 35));
+  });
+
+  testWidgets('R-3 no other chat command is replaced', (tester) async {
+    late Map<String, CommandExecutionCallback> before;
+    final (state, client, ports, _) = await mount(
+      tester,
+      'ShareCmdOthers',
+      beforeMount: (c) => before = Map.of(c.commands),
+    );
+    expect(client.commands.keys.toSet(), before.keys.toSet());
+    expect(before.length, greaterThan(10));
+    for (final key in before.keys.where(
+      (k) => k != 'logout' && k != 'logoutall',
+    )) {
+      expect(identical(client.commands[key], before[key]), isTrue, reason: key);
+    }
+    expect(identical(client.commands['logout'], before['logout']), isFalse);
+    expect(
+      identical(client.commands['logoutall'], before['logoutall']),
+      isFalse,
+    );
+    await tester.runAsync(
+      () => state.liveShare.start(
+        _room,
+        const Duration(hours: 1),
+        owner: client.userID!,
+      ),
+    );
+    expect(state.liveShare.active, isTrue);
+    expect(ports.events, ['info-live']);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 35));
   });

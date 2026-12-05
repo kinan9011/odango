@@ -14,6 +14,7 @@ import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/client_download_content_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/room_notification_sound_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/notifications/notification_background_handler.dart';
@@ -115,10 +116,12 @@ Future<void> showLocalNotification(
 
   final unreadRooms = client.rooms.where((r) => r.isUnreadOrInvited).length;
 
-  final silent = notifySilently(
-    event,
-    highlight: event.room.client.pushruleEvaluator.match(event).highlight,
-  );
+  final silent =
+      notifySilently(
+        event,
+        highlight: event.room.client.pushruleEvaluator.match(event).highlight,
+      ) ||
+      event.room.notificationSound == RoomNotificationSound.silent;
 
   if (kIsWeb && AppSettings.webNotificationSound.value && !silent) {
     _audioPlayer.play();

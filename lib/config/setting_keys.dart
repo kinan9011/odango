@@ -51,6 +51,7 @@ enum AppSettings<T> {
     'event_id_only',
   ),
   renderHtml<bool>('com.swovo.odango.renderHtml', true),
+  showLinkPreviews<bool>('com.swovo.odango.show_link_previews', true),
   fontSizeFactor<double>('com.swovo.odango.font_size_factor', 1.0),
   hideRedactedEvents<bool>('com.swovo.odango.hideRedactedEvents', false),
   showTopicBarInThread<bool>(
@@ -111,6 +112,8 @@ enum AppSettings<T> {
   accentHue<int>('com.swovo.odango.accent_hue', 268),
   reduceTransparency<bool>('com.swovo.odango.reduce_transparency', false),
   glassMode<String>('com.swovo.odango.glass_mode', 'auto'),
+  pureBlackDark<bool>('com.swovo.odango.pure_black_dark', false),
+  followSystemAccent<bool>('com.swovo.odango.follow_system_accent', false),
   chatWallpaperPreset<String>(
     'com.swovo.odango.chat_wallpaper_preset',
     'default',
@@ -389,6 +392,8 @@ const webAllowedSettings = <AppSettings<Object?>>{
   AppSettings.accentHue,
   AppSettings.reduceTransparency,
   AppSettings.glassMode,
+  AppSettings.pureBlackDark,
+  AppSettings.followSystemAccent,
   AppSettings.enableMatrixNativeOIDC,
   AppSettings.enableSoftLogout,
   AppSettings.checkForUpdates,
@@ -400,6 +405,7 @@ const webAllowedSettings = <AppSettings<Object?>>{
   AppSettings.audioRecordingEchoCancel,
   AppSettings.audioRecordingNoiseSuppress,
   AppSettings.renderHtml,
+  AppSettings.showLinkPreviews,
   AppSettings.hideRedactedEvents,
   AppSettings.hideUnknownEvents,
   AppSettings.autoplayImages,

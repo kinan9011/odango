@@ -285,6 +285,47 @@ void main() {
       expect(sent, isEmpty);
     });
 
+    MatrixFile video(String handler, String sample) => MatrixFile(
+      bytes: mp4WithTrack(handler, sample),
+      name: 'clip.mp4',
+      mimeType: 'video/mp4',
+    );
+
+    test('R-1 a video with a GPS subtitle track is not sent', () async {
+      for (final handler in ['text', 'sbtl', 'subt']) {
+        final sent = <MatrixFile>[];
+        final pipeline = MediaSendPipeline(capture(sent));
+        await expectLater(
+          pipeline.send(
+            video(handler, subtitleGpsText),
+            const MediaSendOptions(),
+          ),
+          throwsA(isA<MediaCleanException>()),
+          reason: handler,
+        );
+        expect(sent, isEmpty, reason: handler);
+      }
+    });
+
+    test(
+      'R-1 control: a video without a subtitle track is sent once',
+      () async {
+        for (final handler in ['vide', 'soun', 'tmcd']) {
+          final sent = <MatrixFile>[];
+          final pipeline = MediaSendPipeline(capture(sent));
+          await pipeline.send(
+            video(handler, 'frame-bytes-marker'),
+            const MediaSendOptions(),
+          );
+          expect(sent, hasLength(1), reason: handler);
+          expect(
+            containsAscii(sent.single.bytes, 'frame-bytes-marker'),
+            isTrue,
+          );
+        }
+      },
+    );
+
     test('with stripping turned off the file goes as it is', () async {
       final sent = <MatrixFile>[];
       var calls = 0;

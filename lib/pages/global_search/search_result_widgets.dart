@@ -100,7 +100,7 @@ class SearchChip extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: foreground,
-                          fontSize: 13.5,
+                          fontSize: AppTypography.caption,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -220,7 +220,7 @@ class SearchSectionHeader extends StatelessWidget {
           text.toUpperCase(),
           style: TextStyle(
             color: tokens.mut,
-            fontSize: 12,
+            fontSize: AppTypography.micro,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.48,
           ),
@@ -255,7 +255,10 @@ class SearchNote extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(color: tokens.mut, fontSize: 12.5),
+              style: TextStyle(
+                color: tokens.mut,
+                fontSize: AppTypography.footnote,
+              ),
             ),
           ),
         ],
@@ -357,7 +360,7 @@ class ChatStrip extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: tokens.fg,
-                        fontSize: 12,
+                        fontSize: AppTypography.micro,
                         fontWeight: FontWeight.w500,
                         height: 1.2,
                       ),
@@ -435,14 +438,17 @@ class MessageHitTile extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: tokens.fg,
-                                fontSize: 15,
+                                fontSize: AppTypography.text,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
                           Text(
                             time,
-                            style: TextStyle(color: tokens.mut, fontSize: 12.5),
+                            style: TextStyle(
+                              color: tokens.mut,
+                              fontSize: AppTypography.footnote,
+                            ),
                           ),
                         ],
                       ),
@@ -452,7 +458,7 @@ class MessageHitTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: tokens.mut,
-                          fontSize: 14,
+                          fontSize: AppTypography.label,
                           height: 1.35,
                         ),
                       ),
@@ -532,7 +538,7 @@ class PersonTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: tokens.fg,
-                          fontSize: 15,
+                          fontSize: AppTypography.text,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -543,7 +549,7 @@ class PersonTile extends StatelessWidget {
                         textDirection: TextDirection.ltr,
                         style: TextStyle(
                           color: tokens.mut,
-                          fontSize: 12,
+                          fontSize: AppTypography.micro,
                           fontFamily: AppTypography.monoFamily,
                         ),
                       ),
@@ -606,7 +612,7 @@ class PublicRoomTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: tokens.fg,
-                          fontSize: 15,
+                          fontSize: AppTypography.text,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -618,7 +624,7 @@ class PublicRoomTile extends StatelessWidget {
                           textDirection: TextDirection.ltr,
                           style: TextStyle(
                             color: tokens.mut,
-                            fontSize: 12,
+                            fontSize: AppTypography.micro,
                             fontFamily: AppTypography.monoFamily,
                           ),
                         ),
@@ -637,7 +643,7 @@ class PublicRoomTile extends StatelessWidget {
                     l10n.join,
                     style: TextStyle(
                       color: tokens.acc,
-                      fontSize: 13,
+                      fontSize: AppTypography.caption,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

@@ -8,20 +8,47 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
+import 'package:odango/config/themes.dart';
 import 'package:odango/l10n/l10n.dart';
+import 'package:odango/utils/motion.dart';
 
 Future<T?> showAppSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   bool useRootNavigator = true,
+  bool dialogOnWide = false,
+  double? maxHeight,
 }) {
   final tokens = AppTokens.of(context);
+  if (dialogOnWide && FluffyThemes.isColumnMode(context)) {
+    return showDialog<T>(
+      context: context,
+      useRootNavigator: useRootNavigator,
+      barrierColor: AppTokens.overlay(AppDialog.scrim),
+      animationStyle: dialogAnimationStyle(context),
+      builder: (context) => Center(
+        child: Container(
+          margin: const EdgeInsets.all(AppSpacing.xxl),
+          constraints: const BoxConstraints(maxWidth: 512, maxHeight: 720),
+          child: Material(
+            elevation: Theme.of(context).dialogTheme.elevation ?? 4,
+            shadowColor: Theme.of(context).dialogTheme.shadowColor,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            color: tokens.surf,
+            clipBehavior: Clip.hardEdge,
+            child: builder(context),
+          ),
+        ),
+      ),
+    );
+  }
   return showModalBottomSheet<T>(
     context: context,
     useRootNavigator: useRootNavigator,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: false,
+    clipBehavior: Clip.hardEdge,
     backgroundColor: tokens.surf,
     barrierColor: AppTokens.overlay(AppDialog.scrim),
     constraints: BoxConstraints(
@@ -36,7 +63,16 @@ Future<T?> showAppSheet<T>({
             reverseDuration: AppDialog.sheetClose,
             reverseCurve: AppDialog.sheetCloseCurve,
           ),
-    builder: builder,
+    builder: maxHeight == null
+        ? builder
+        : (context) => ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight:
+                  MediaQuery.viewInsetsOf(context).bottom +
+                  math.min(MediaQuery.sizeOf(context).height - 32, maxHeight),
+            ),
+            child: builder(context),
+          ),
   );
 }
 

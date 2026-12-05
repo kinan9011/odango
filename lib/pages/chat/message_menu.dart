@@ -40,6 +40,10 @@ import 'package:odango/widgets/glass_menu.dart';
   MessageAction.pin => (icon: Icons.push_pin_rounded, label: l10n.pinMessage),
   MessageAction.unpin => (icon: Icons.push_pin_outlined, label: l10n.unpin),
   MessageAction.forward => (icon: Icons.forward_rounded, label: l10n.forward),
+  MessageAction.saveToNotes => (
+    icon: Icons.bookmark_add_outlined,
+    label: l10n.saveToNotes,
+  ),
   MessageAction.select => (
     icon: Icons.check_circle_outline_rounded,
     label: l10n.select,

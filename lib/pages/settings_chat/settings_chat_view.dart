@@ -123,6 +123,12 @@ class SettingsChatView extends StatelessWidget {
                 setting: AppSettings.renderHtml,
               ),
               AppSettingToggleRow(
+                icon: Icons.link_rounded,
+                title: l10n.showLinkPreviews,
+                subtitle: l10n.showLinkPreviewsDescription,
+                setting: AppSettings.showLinkPreviews,
+              ),
+              AppSettingToggleRow(
                 icon: Icons.delete_sweep_outlined,
                 title: l10n.hideRedactedMessages,
                 subtitle: l10n.hideRedactedMessagesBody,

@@ -156,6 +156,8 @@ class SettingsAppearanceController extends State<SettingsAppearance> {
     if (scope == AppearanceScope.room) {
       return _writeRoom(_currentRoom.copyWith(accentHue: hue));
     }
+    await AppSettings.followSystemAccent.setItem(false);
+    if (!mounted) return;
     await ThemeController.of(context).setAccentHue(hue);
     if (mounted) setState(() {});
   }

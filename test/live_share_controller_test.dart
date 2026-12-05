@@ -430,6 +430,38 @@ void main() {
       expect(ports.store.record, isNotNull);
     });
 
+    test(
+      'I-1 an offline sign-out leaves no record and nothing to retry',
+      () async {
+        await c.start(room, const Duration(hours: 1), owner: alice);
+        ports.failInfo = true;
+        await c.stopFor(alice);
+        expect(ports.store.record, isNotNull);
+        await c.abandonFor(alice);
+        expect(ports.store.record, isNull);
+        final sendsBefore = ports.infos.length;
+        await c.endStaleShares();
+        expect(ports.infos.length, sendsBefore);
+      },
+    );
+
+    test('I-1 abandonFor keeps the record of another account', () async {
+      await c.start(room, const Duration(hours: 1), owner: alice);
+      ports.failInfo = true;
+      await c.stopFor(alice);
+      await c.abandonFor(bob);
+      expect(ports.store.record?.owner, alice);
+    });
+
+    test('I-1 the online sign-out still sends live false and leaves no '
+        'record', () async {
+      await c.start(room, const Duration(hours: 1), owner: alice);
+      await c.stopFor(alice);
+      await c.abandonFor(alice);
+      expect(ports.infos.map((i) => i.live), [true, false]);
+      expect(ports.store.record, isNull);
+    });
+
     test('abandonFor of another account changes nothing', () async {
       await c.start(room, const Duration(hours: 1), owner: alice);
       await c.abandonFor(bob);

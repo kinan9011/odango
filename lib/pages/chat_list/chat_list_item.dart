@@ -19,6 +19,7 @@ import 'package:odango/utils/draft_store.dart';
 import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:odango/utils/matrix_sdk_extensions/chat_list_room_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/notes_room_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/motion.dart';
@@ -38,7 +39,7 @@ Event? _lastVisibleEvent(Room room) {
   return retention?.hides(event, DateTime.now()) == true ? null : event;
 }
 
-class ChatListItem extends StatelessWidget {
+class ChatListItem extends StatefulWidget {
   static const minHeight = 76.0;
   static const avatarSize = 56.0;
 
@@ -72,7 +73,18 @@ class ChatListItem extends StatelessWidget {
   });
 
   @override
+  State<ChatListItem> createState() => _ChatListItemState();
+}
+
+class _ChatListItemState extends State<ChatListItem> {
+  String? _heroKey;
+  Future<List<User>>? _heroUsers;
+  String? _previewKey;
+  Future<RowPreview>? _preview;
+
+  @override
   Widget build(BuildContext context) {
+    final room = widget.room;
     final l10n = L10n.of(context);
     final locals = MatrixLocals(l10n);
     final displayname = room.safeLocalizedDisplayname(locals);
@@ -85,53 +97,70 @@ class ChatListItem extends StatelessWidget {
         lastEvent != null &&
         room.getState(EventTypes.RoomMember, lastEvent.senderId) == null;
 
+    final heroKey = room.name.isEmpty
+        ? '${room.id}|${room.membership}|${room.directChatMatrixID}|'
+              '${room.summary.mHeroes}'
+        : null;
+    if (heroKey != _heroKey) {
+      _heroKey = heroKey;
+      _heroUsers = heroKey == null ? null : room.loadHeroUsers();
+    }
+    final previewKey = needLastEventSender
+        ? '${room.id}|${lastEvent.eventId}|${lastEvent.type}|'
+              '${lastEvent.redacted}|$withSenderPrefix|${l10n.localeName}'
+        : null;
+    if (previewKey != _previewKey) {
+      _previewKey = previewKey;
+      _preview = previewKey == null || lastEvent == null
+          ? null
+          : RowPreview.load(lastEvent, locals, withSenderPrefix);
+    }
+
     return FutureBuilder(
-      future: room.name.isEmpty ? room.loadHeroUsers() : null,
+      future: _heroUsers,
       builder: (context, _) => FutureBuilder<RowPreview>(
         key: ValueKey(
           '${lastEvent?.eventId}_${lastEvent?.type}_${lastEvent?.redacted}',
         ),
-        future: needLastEventSender
-            ? RowPreview.load(lastEvent, locals, withSenderPrefix)
-            : null,
+        future: _preview,
         initialData: lastEvent == null
             ? null
             : RowPreview.fallback(lastEvent, locals, withSenderPrefix),
         builder: (context, snapshot) {
           final preview = _previewText(context, snapshot.data);
-          final rowActions = actions;
+          final rowActions = widget.actions;
           return ValueListenableBuilder<int>(
             valueListenable: DraftStore.revision,
             builder: (context, _, _) {
               final row = _RowBody(
                 room: room,
-                space: space,
+                space: widget.space,
                 displayname: displayname,
                 directChatMatrixId: directChatMatrixId,
-                activeChat: activeChat,
+                activeChat: widget.activeChat,
                 preview: snapshot.data,
                 previewText: preview,
-                draft: activeChat || room.membership != Membership.join
+                draft: widget.activeChat || room.membership != Membership.join
                     ? null
-                    : drafts?.readForDisplay(room.id),
-                onTap: onTap,
-                onLongPress: onLongPress,
-                onPeek: onPeek,
-                onForget: onForget,
-                actions: actions,
-                showCallIndicator: showCallIndicator,
+                    : widget.drafts?.readForDisplay(room.id),
+                onTap: widget.onTap,
+                onLongPress: widget.onLongPress,
+                onPeek: widget.onPeek,
+                onForget: widget.onForget,
+                actions: widget.actions,
+                showCallIndicator: widget.showCallIndicator,
               );
               if (rowActions == null ||
                   !room.canSwipe ||
-                  (swipeRight == null && swipeLeft == null)) {
+                  (widget.swipeRight == null && widget.swipeLeft == null)) {
                 return row;
               }
               return SwipeActionRow(
                 key: ValueKey('swipe_${room.id}'),
                 roomId: room.id,
                 actions: rowActions,
-                right: swipeRight,
-                left: swipeLeft,
+                right: widget.swipeRight,
+                left: widget.swipeLeft,
                 unread: room.isUnread,
                 muted: room.pushRuleState != PushRuleState.notify,
                 pinned: room.isFavourite,
@@ -147,6 +176,7 @@ class ChatListItem extends StatelessWidget {
 
   String _previewText(BuildContext context, RowPreview? preview) {
     final l10n = L10n.of(context);
+    final room = widget.room;
     if (room.membership == Membership.invite) {
       final reason = room
           .getState(EventTypes.RoomMember, room.client.userID!)
@@ -480,29 +510,34 @@ class _RowAvatar extends StatelessWidget {
           PositionedDirectional(
             bottom: 0,
             end: 0,
-            child: Avatar(
-              client: room.client,
-              shapeBorder: space == null
-                  ? null
-                  : RoundedRectangleBorder(
-                      side: BorderSide(width: 2, color: background),
-                      borderRadius: BorderRadius.circular(
-                        ChatListItem.avatarSize,
-                      ),
-                    ),
-              borderRadius: room.isSpace
-                  ? BorderRadius.circular(AppConfig.spaceBorderRadius)
-                  : null,
-              mxContent: room.avatar,
-              colorSeed: room.avatarColorSeed,
-              size: space != null ? small : ChatListItem.avatarSize,
-              name: displayname,
-              presenceUserId: directChatMatrixId,
-              presenceBackgroundColor: background,
-              presenceSize: 15,
-              presenceBorder: 2.5,
-              onTap: () => onMore?.call(context),
-            ),
+            child: room.isNotesRoom
+                ? _NotesBadge(
+                    size: space != null ? small : ChatListItem.avatarSize,
+                    onTap: () => onMore?.call(context),
+                  )
+                : Avatar(
+                    client: room.client,
+                    shapeBorder: space == null
+                        ? null
+                        : RoundedRectangleBorder(
+                            side: BorderSide(width: 2, color: background),
+                            borderRadius: BorderRadius.circular(
+                              ChatListItem.avatarSize,
+                            ),
+                          ),
+                    borderRadius: room.isSpace
+                        ? BorderRadius.circular(AppConfig.spaceBorderRadius)
+                        : null,
+                    mxContent: room.avatar,
+                    colorSeed: room.avatarColorSeed,
+                    size: space != null ? small : ChatListItem.avatarSize,
+                    name: displayname,
+                    presenceUserId: directChatMatrixId,
+                    presenceBackgroundColor: background,
+                    presenceSize: 15,
+                    presenceBorder: 2.5,
+                    onTap: () => onMore?.call(context),
+                  ),
           ),
           PositionedDirectional(
             top: 0,
@@ -527,6 +562,32 @@ class _RowAvatar extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _NotesBadge extends StatelessWidget {
+  final double size;
+  final VoidCallback onTap;
+
+  const _NotesBadge({required this.size, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppTokens.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        key: const ValueKey('notes_badge'),
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: tokens.accs, shape: BoxShape.circle),
+        child: Icon(
+          Icons.bookmark_rounded,
+          size: size * 0.5,
+          color: tokens.acc,
+        ),
       ),
     );
   }

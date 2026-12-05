@@ -857,6 +857,21 @@
             }
         }
     },
+    "savedMessages": "Saved messages",
+    "@savedMessages": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "saveToNotes": "Save to notes",
+    "@saveToNotes": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "savedToNotes": "Saved to notes",
+    "@savedToNotes": {
+        "type": "String",
+        "placeholders": {}
+    },
     "forward": "Forward",
     "@forward": {
         "type": "String",
@@ -1254,6 +1269,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "chatLoadFailed": "Could not load this chat. Check your connection and try again.",
+    "@chatLoadFailed": {
+        "type": "String",
+        "placeholders": {}
+    },
     "openAppToReadMessages": "Open app to read messages",
     "@openAppToReadMessages": {
         "type": "String",
@@ -1390,6 +1410,28 @@
     "recordTooShort": "Hold longer to record",
     "recordVideoTooLong": "Video messages can be 1 minute long at most",
     "mediaCannotBeCleaned": "This photo or video cannot be cleaned of its location on this device, so it was not sent. Turn off \"Remove location and camera details\" in Settings to send it as it is.",
+    "mediaNotSentNotCleaned": "{count, plural, =1{This file was not sent, its location could not be removed: {names}} other{{count} files were not sent, their location could not be removed: {names}}}",
+    "@mediaNotSentNotCleaned": {
+        "type": "String",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "largeFileWarningTitle": "Large file",
+    "largeFileWarning": "You are sending a file of {size}. It is held in memory while it is sent, and the upload starts over if the connection drops.",
+    "@largeFileWarning": {
+        "type": "String",
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
     "liveLocationNotAllowed": "You cannot share your live location in this chat: its settings do not allow it.",
     "longPressToRecordVideoMessage": "Long press to record a video message.",
     "link": "Link",
@@ -2350,6 +2392,11 @@
     "sendReadReceiptsDescription": "Off: other people can't see when you've read their messages.",
     "formattedMessages": "Formatted messages",
     "formattedMessagesDescription": "Display rich message content like bold text using markdown.",
+    "showLinkPreviews": "Show link previews",
+    "showLinkPreviewsDescription": "Show a card with the title and picture of a page under a message with a link. Your homeserver loads the page for you.",
+    "roomLinkPreviews": "Link previews in this chat",
+    "roomLinkPreviewsDescription": "Chats without encryption show link previews unless you turn them off. In an encrypted chat they stay off until you turn them on, because your homeserver would see every link.",
+    "linkPreview": "Link preview",
     "verifyOtherUser": "🔐 Verify other user",
     "verifyOtherUserDescription": "If you verify another user, you can be sure that you know who you are really writing to. 💪\n\nWhen you start a verification, you and the other user will see a popup in the app. There you will then see a series of emojis or numbers that you have to compare with each other.\n\nThe best way to do this is to meet up or start a video call. 👭",
     "verifyOtherDevice": "🔐 Verify other device",
@@ -2847,6 +2894,21 @@
     "playSoundOnNotification": "Play sound on notification",
     "notificationSound": "Notification sound",
     "notificationSoundDescription": "Change the sound in system settings",
+    "silentNotifications": "Silent notifications",
+    "@silentNotifications": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "silentNotificationsDescription": "Notify without a sound. Mentions may still make one.",
+    "@silentNotificationsDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "silentNotificationsMutedHint": "Turn notifications on for this chat first",
+    "@silentNotificationsMutedHint": {
+        "type": "String",
+        "placeholders": {}
+    },
     "addTag": "Add tag",
     "removeTag": "Remove tag",
     "tagName": "Tag name",
@@ -3183,6 +3245,31 @@
     "unsafeSignInUrl": "The server sent a sign-in address that is not a web address, so the app did not open it. Check the server name, or try another server.",
     "calls": "Calls",
     "profile": "Profile",
+    "pronouns": "Pronouns",
+    "@pronouns": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "timeZone": "Time zone",
+    "@timeZone": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "timeZoneHint": "For example Europe/Berlin",
+    "@timeZoneHint": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "invalidTimeZone": "Use a name like Europe/Berlin, UTC or GMT",
+    "@invalidTimeZone": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "profileFieldNotSet": "Not set",
+    "@profileFieldNotSet": {
+        "type": "String",
+        "placeholders": {}
+    },
     "ongoingGroupCalls": "Ongoing group calls",
     "groupCallsComingLater": "Group calls arrive in a later update",
     "@groupCallsComingLater": {
@@ -3220,6 +3307,10 @@
     "glassEffectsDescription": "Blur looks great but costs battery on older devices. Lite uses solid surfaces. Auto picks for your device.",
     "reduceTransparency": "Reduce transparency",
     "reduceTransparencyDescription": "Use solid backgrounds instead of blurred glass",
+    "pureBlackTheme": "Pure black",
+    "pureBlackThemeDescription": "In dark mode, use black backgrounds to save battery on OLED screens",
+    "followSystemColor": "Follow system color",
+    "followSystemColorDescription": "Use your device's accent color and keep it in sync",
     "openProfile": "Open profile",
     "tabUnreadSemantics": "{name}, {count} unread",
     "@tabUnreadSemantics": {

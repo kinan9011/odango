@@ -17,6 +17,7 @@ enum ServerFeature {
   groupCalls,
   threadNotifications,
   serverSideSearchE2ee,
+  extendedProfiles,
 }
 
 class ServerCapabilityInputs {
@@ -124,9 +125,23 @@ class ServerCapabilities {
 
     final threadNotifications = !known
         ? FeatureSupport.unknown
-        : versions.any(_isAtLeastV1_4) || unstable['org.matrix.msc3773'] == true
+        : versions.any((v) => _isAtLeastV1(v, 4)) ||
+              unstable['org.matrix.msc3773'] == true
         ? FeatureSupport.supported
         : FeatureSupport.unsupported;
+
+    final extendedFlag = !known
+        ? FeatureSupport.unknown
+        : versions.any((v) => _isAtLeastV1(v, 16)) ||
+              unstable['uk.tcpip.msc4133'] == true ||
+              unstable['uk.tcpip.msc4133.stable'] == true
+        ? FeatureSupport.supported
+        : FeatureSupport.unsupported;
+    final extendedProfiles =
+        extendedFlag == FeatureSupport.supported &&
+            _map(capabilities?['m.profile_fields'])?['enabled'] == false
+        ? FeatureSupport.partial
+        : extendedFlag;
 
     final groupCalls = _hasLiveKit(wellKnown, transports)
         ? FeatureSupport.supported
@@ -147,6 +162,7 @@ class ServerCapabilities {
       ServerFeature.groupCalls: groupCalls,
       ServerFeature.threadNotifications: threadNotifications,
       ServerFeature.serverSideSearchE2ee: FeatureSupport.unsupported,
+      ServerFeature.extendedProfiles: extendedProfiles,
     }, enabled is bool ? enabled : null);
   }
 
@@ -182,12 +198,12 @@ class ServerCapabilities {
 
   static final _versionPattern = RegExp(r'^v(\d{1,4})\.(\d{1,4})$');
 
-  static bool _isAtLeastV1_4(String version) {
+  static bool _isAtLeastV1(String version, int atLeastMinor) {
     final match = _versionPattern.firstMatch(version);
     if (match == null) return false;
     final major = int.parse(match.group(1)!);
     final minor = int.parse(match.group(2)!);
-    return major > 1 || (major == 1 && minor >= 4);
+    return major > 1 || (major == 1 && minor >= atLeastMinor);
   }
 
   static Map<String, Object?>? _map(Object? value) {

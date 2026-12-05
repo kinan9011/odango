@@ -435,6 +435,34 @@ void main() {
       }
     });
 
+    test('R-1 a subtitle or text track with a GPS caption is refused', () {
+      for (final handler in ['text', 'sbtl', 'subt']) {
+        final video = mp4WithTrack(handler, subtitleGpsText);
+        expect(containsAscii(video, '+48.8584+002.2945/'), isTrue);
+        expect(
+          MediaMetadataStripper.cannotClean(video),
+          isTrue,
+          reason: handler,
+        );
+        expect(MediaMetadataStripper.isMediaContainer(video), isTrue);
+      }
+    });
+
+    test('R-1 control: a plain video, sound and timecode track is cleaned and '
+        'kept whole', () {
+      for (final handler in ['vide', 'soun', 'tmcd']) {
+        final video = mp4WithTrack(handler, 'frame-bytes-marker');
+        expect(
+          MediaMetadataStripper.cannotClean(video),
+          isFalse,
+          reason: handler,
+        );
+        final cleaned = MediaMetadataStripper.strip(video);
+        expect(cleaned.length, video.length, reason: handler);
+        expect(containsAscii(cleaned, 'frame-bytes-marker'), isTrue);
+      }
+    });
+
     test('S-2 a gps box next to the tracks is refused', () {
       final video = withBoxes(
         ftyp('isom'),

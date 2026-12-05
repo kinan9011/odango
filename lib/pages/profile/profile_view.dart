@@ -9,6 +9,8 @@ import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/profile/profile_page.dart';
+import 'package:odango/utils/chat/display_text.dart';
+import 'package:odango/utils/extended_profile.dart';
 import 'package:odango/widgets/avatar.dart';
 
 class ProfileView extends StatelessWidget {
@@ -23,6 +25,8 @@ class ProfileView extends StatelessWidget {
     final theme = Theme.of(context);
     final client = controller.client;
     final userId = client.userID!;
+    final pronouns = controller.extended?.pronouns;
+    final timezone = controller.extended?.timezone;
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -75,6 +79,42 @@ class ProfileView extends StatelessWidget {
               ),
             ],
           ),
+          if (controller.canEditExtended) ...[
+            const SizedBox(height: AppSpacing.huge),
+            _Group(
+              children: [
+                ListTile(
+                  key: const ValueKey('profile_pronouns'),
+                  leading: const Icon(Icons.record_voice_over_outlined),
+                  title: Text(l10n.pronouns),
+                  subtitle: Text(
+                    pronouns == null
+                        ? l10n.profileFieldNotSet
+                        : isolatedDisplayText(
+                            pronouns,
+                            maxGraphemes: maxPronounsLength,
+                          ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onTap: controller.setPronounsAction,
+                ),
+                ListTile(
+                  key: const ValueKey('profile_timezone'),
+                  leading: const Icon(Icons.schedule_outlined),
+                  title: Text(l10n.timeZone),
+                  subtitle: Text(
+                    timezone == null
+                        ? l10n.profileFieldNotSet
+                        : AppTypography.ltr(timezone),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onTap: controller.setTimezoneAction,
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: AppSpacing.huge),
           Padding(
             padding: const EdgeInsets.symmetric(

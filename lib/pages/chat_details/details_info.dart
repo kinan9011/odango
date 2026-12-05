@@ -15,10 +15,13 @@ import 'package:odango/pages/chat_details/chat_details.dart';
 import 'package:odango/utils/capped_text.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/chat_details/room_trust.dart';
+import 'package:odango/utils/matrix_sdk_extensions/room_notification_sound_extension.dart';
 import 'package:odango/utils/url_launcher.dart';
+import 'package:odango/widgets/future_loading_dialog.dart';
 import 'package:odango/widgets/settings/mono_value_row.dart';
 import 'package:odango/widgets/settings/settings_group.dart';
 import 'package:odango/widgets/settings/settings_row.dart';
+import 'package:odango/widgets/settings/settings_toggle_row.dart';
 
 class DetailsInfo extends StatelessWidget {
   final Room room;
@@ -146,6 +149,35 @@ class DetailsInfo extends StatelessWidget {
               title: l10n.encryption,
               subtitle: _encryptionSubtitle(l10n),
               onTap: () => context.go('/rooms/${room.id}/encryption'),
+            ),
+            StreamBuilder(
+              stream: room.client.onSync.stream.where(
+                (s) =>
+                    s.accountData?.any((data) => data.type == 'm.push_rules') ??
+                    false,
+              ),
+              builder: (context, _) {
+                final notifies = room.pushRuleState == PushRuleState.notify;
+                return SettingsToggleRow(
+                  key: const ValueKey('details_silent'),
+                  icon: Icons.volume_off_outlined,
+                  title: l10n.silentNotifications,
+                  subtitle: notifies
+                      ? l10n.silentNotificationsDescription
+                      : l10n.silentNotificationsMutedHint,
+                  value: room.notificationSound == RoomNotificationSound.silent,
+                  onChanged: notifies
+                      ? (silent) => showFutureLoadingDialog(
+                          context: context,
+                          future: () => room.setNotificationSound(
+                            silent
+                                ? RoomNotificationSound.silent
+                                : RoomNotificationSound.system,
+                          ),
+                        )
+                      : null,
+                );
+              },
             ),
             if (!room.isDirectChat) ...[
               SettingsRow(

@@ -5,6 +5,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/themes.dart';
+import 'package:odango/utils/hinge_split.dart';
 
 class TwoColumnLayout extends StatelessWidget {
   final Widget? rail;
@@ -24,6 +25,32 @@ class TwoColumnLayout extends StatelessWidget {
       width: 1.0,
       color: Theme.of(context).dividerColor,
     );
+    final hinge = hingeSplit(
+      width: MediaQuery.sizeOf(context).width,
+      direction: Directionality.of(context),
+      features: MediaQuery.displayFeaturesOf(context),
+    );
+    if (hinge != null) {
+      return Scaffold(
+        body: Row(
+          children: [
+            SizedBox(
+              width: hinge.start,
+              child: Row(
+                children: [
+                  if (rail != null) ...[_ReadingOrderColumn(rail!), divider],
+                  Expanded(
+                    child: ClipRect(child: _ReadingOrderColumn(mainView)),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: hinge.end - hinge.start),
+            Expanded(child: ClipRRect(child: _ReadingOrderColumn(sideView))),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       body: Row(
         children: [

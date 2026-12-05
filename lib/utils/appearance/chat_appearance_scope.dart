@@ -77,6 +77,7 @@ class _ChatAppearanceHostState extends State<ChatAppearanceHost> {
     AppSettings.chatWallpaperPreset,
     AppSettings.bubbleCorners,
     AppSettings.accentHue,
+    AppSettings.followSystemAccent,
   ];
 
   void _refresh() {

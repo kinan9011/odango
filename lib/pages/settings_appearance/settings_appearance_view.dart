@@ -100,6 +100,12 @@ class SettingsAppearanceView extends StatelessWidget {
                   onChanged: controller.switchTheme,
                 ),
               ),
+              AppSettingToggleRow(
+                icon: Icons.contrast_rounded,
+                title: l10n.pureBlackTheme,
+                subtitle: l10n.pureBlackThemeDescription,
+                setting: AppSettings.pureBlackDark,
+              ),
             ],
           ),
         _SectionLabel(l10n.sectionWallpaper),
@@ -155,25 +161,41 @@ class SettingsAppearanceView extends StatelessWidget {
               swatches,
               resolved.accentHue.toInt(),
             );
-            return Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                8,
-                0,
-                8,
-                AppSpacing.xxxl,
-              ),
-              child: Wrap(
-                spacing: 14,
-                runSpacing: 14,
-                children: [
-                  for (final (i, color) in swatches.indexed)
-                    _AccentSwatch(
-                      color: color,
-                      checked: checked == i,
-                      onTap: () => controller.setChatColor(color),
-                    ),
-                ],
-              ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (systemColor != null && !inRoom)
+                  SettingsGroup(
+                    rows: [
+                      AppSettingToggleRow(
+                        icon: Icons.palette_rounded,
+                        title: l10n.followSystemColor,
+                        subtitle: l10n.followSystemColorDescription,
+                        setting: AppSettings.followSystemAccent,
+                      ),
+                    ],
+                  ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    8,
+                    0,
+                    8,
+                    AppSpacing.xxxl,
+                  ),
+                  child: Wrap(
+                    spacing: 14,
+                    runSpacing: 14,
+                    children: [
+                      for (final (i, color) in swatches.indexed)
+                        _AccentSwatch(
+                          color: color,
+                          checked: checked == i,
+                          onTap: () => controller.setChatColor(color),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             );
           },
         ),

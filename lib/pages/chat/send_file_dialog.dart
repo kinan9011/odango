@@ -29,6 +29,7 @@ import 'package:odango/utils/show_scaffold_dialog.dart';
 import 'package:odango/utils/size_string.dart';
 import 'package:odango/utils/start_push_foreground_service.dart';
 import 'package:odango/widgets/adaptive_dialogs/dialog_text_field.dart';
+import 'package:odango/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/settings/settings_notice.dart';
 import 'package:odango/widgets/settings/settings_pill_button.dart';
@@ -77,6 +78,10 @@ class SendFileDialogState extends State<SendFileDialog> {
 
   /// Images smaller than 20kb don't need compression.
   static const int minSizeToCompress = 20 * 1000;
+
+  /// The SDK uploads one in-memory buffer (no streaming, no resume), twice
+  /// that in an encrypted room: a file above this size is confirmed first.
+  static const int largeFileWarningBytes = 50 * 1000 * 1000;
 
   final TextEditingController _labelTextController = TextEditingController();
 
@@ -143,6 +148,23 @@ class SendFileDialogState extends State<SendFileDialog> {
     );
     if (!context.mounted || !proceed) return;
 
+    var largest = 0;
+    for (final xfile in _files) {
+      final length = (await Result.capture(xfile.length())).asValue?.value;
+      if (length != null && length > largest) largest = length;
+    }
+    if (largest > largeFileWarningBytes) {
+      if (!widget.outerContext.mounted) return;
+      final answer = await showOkCancelAlertDialog(
+        context: widget.outerContext,
+        title: l10n.largeFileWarningTitle,
+        message: l10n.largeFileWarning(largest.sizeString),
+        okLabel: l10n.send,
+        cancelLabel: l10n.cancel,
+      );
+      if (answer != OkCancelResult.ok || !context.mounted) return;
+    }
+
     if (ForegroundServices.platformSupported) {
       await ForegroundServices.startService('send_files');
     } else {
@@ -150,6 +172,7 @@ class SendFileDialogState extends State<SendFileDialog> {
         l10n.sendingFilesDoNotExit(widget.files.length),
       );
     }
+    final skipped = <String>[];
     try {
       if (!widget.room.otherPartyCanReceiveMessages) {
         throw OtherPartyCanNotReceiveMessages();
@@ -198,9 +221,12 @@ class SendFileDialogState extends State<SendFileDialog> {
             );
           }
         } else {
-          // Else we just create a MatrixFile
+          final length = await xfile.length();
+          if (length > maxUploadSize) {
+            throw FileTooBigMatrixException(length, maxUploadSize);
+          }
           file = MatrixFile(
-            bytes: await _files[i].readAsBytes(),
+            bytes: await _bytesForUpload(i),
             name: xfile.name,
             mimeType: mimeType,
           ).detectFileType;
@@ -210,33 +236,56 @@ class SendFileDialogState extends State<SendFileDialog> {
           throw FileTooBigMatrixException(file.bytes.length, maxUploadSize);
         }
 
-        await pipeline.send(
-          file,
-          MediaSendOptions(
-            stripMetadata: AppSettings.stripMediaMetadata.value,
-            quality: !compress
-                ? MediaQuality.original
-                : hd
-                ? MediaQuality.hd
-                : MediaQuality.compressed,
-            asFile: asFile,
-            viewOnce: viewOnce,
-            album: albumId == null
-                ? null
-                : AlbumMark(id: albumId, index: i, count: _files.length),
-            extra: optOutOfAlbum ? {AlbumMarkData.optOutKey: true} : const {},
-          ),
-          caption: _labelTextController.text,
-          thumbnail: thumbnail,
-          threadRootEventId: widget.threadRootEventId,
-          threadLastEventId: widget.threadLastEventId,
-        );
+        try {
+          await pipeline.send(
+            file,
+            MediaSendOptions(
+              stripMetadata: AppSettings.stripMediaMetadata.value,
+              quality: !compress
+                  ? MediaQuality.original
+                  : hd
+                  ? MediaQuality.hd
+                  : MediaQuality.compressed,
+              asFile: asFile,
+              viewOnce: viewOnce,
+              album: albumId == null
+                  ? null
+                  : AlbumMark(id: albumId, index: i, count: _files.length),
+              extra: optOutOfAlbum ? {AlbumMarkData.optOutKey: true} : const {},
+            ),
+            caption: _labelTextController.text,
+            thumbnail: thumbnail,
+            threadRootEventId: widget.threadRootEventId,
+            threadLastEventId: widget.threadLastEventId,
+          );
+        } on MediaCleanException {
+          skipped.add(xfile.name);
+        }
       }
     } finally {
       if (ForegroundServices.platformSupported) {
         await ForegroundServices.stopService('send_files');
       } else {
         scaffoldMessenger.clearSnackBars();
+      }
+      if (skipped.isNotEmpty) {
+        scaffoldMessenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              l10n.mediaNotSentNotCleaned(
+                skipped.length,
+                skipped
+                    .map(
+                      (name) => safeDisplayText(
+                        name,
+                        maxGraphemes: AppProfile.nameCap,
+                      ),
+                    )
+                    .join(', '),
+              ),
+            ),
+          ),
+        );
       }
     }
 
@@ -252,6 +301,17 @@ class SendFileDialogState extends State<SendFileDialog> {
 
   Future<Uint8List> _bytesOf(int index) =>
       _bytes.putIfAbsent(index, () => _files[index].readAsBytes());
+
+  /// The preview already holds the bytes of a picture: send those instead of
+  /// reading the file a second time.
+  Future<Uint8List> _bytesForUpload(int index) async {
+    final cached = _bytes[index];
+    if (cached != null) {
+      final result = await Result.capture(cached);
+      if (result.isValue) return result.asValue!.value;
+    }
+    return _files[index].readAsBytes();
+  }
 
   late Future<String> _size = _calcCombinedFileSize();
 

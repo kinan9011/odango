@@ -12,7 +12,6 @@ import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat/chat.dart';
 import 'package:odango/pages/chat/message_action_runner.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/chat/edit_history.dart';
 import 'package:odango/utils/chat/message_actions.dart';
@@ -20,6 +19,7 @@ import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/chat/word_diff.dart';
 import 'package:odango/utils/date_time_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/widgets/app_sheet.dart';
 
 Future<void> showEditHistorySheet(
   BuildContext context,
@@ -27,8 +27,10 @@ Future<void> showEditHistorySheet(
   Event event,
 ) async {
   if (event.redacted) return;
-  await showAdaptiveBottomSheet<void>(
+  await showAppSheet<void>(
     context: context,
+    dialogOnWide: true,
+    maxHeight: AppDialog.sheetMaxHeight,
     builder: (context) =>
         EditHistorySheet(controller: controller, event: event),
   );

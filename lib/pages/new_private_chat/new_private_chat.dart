@@ -8,11 +8,11 @@ import 'dart:async';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
+import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/new_private_chat/new_private_chat_view.dart';
 import 'package:odango/pages/new_private_chat/qr_scanner_modal.dart';
 import 'package:odango/pages/new_private_chat/scan_confirm_sheet.dart';
-import 'package:odango/utils/adaptive_bottom_sheet.dart';
 import 'package:odango/utils/fluffy_share.dart';
 import 'package:odango/utils/links/matrix_link_policy.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
@@ -20,6 +20,7 @@ import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/new_message/contact_list.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/url_launcher.dart';
+import 'package:odango/widgets/app_sheet.dart';
 import 'package:odango/widgets/matrix.dart';
 
 import '../../widgets/adaptive_dialogs/user_dialog.dart';
@@ -126,8 +127,10 @@ class NewPrivateChatController extends State<NewPrivateChat> {
       }
     }
     if (!mounted) return;
-    await showAdaptiveBottomSheet(
+    await showAppSheet<void>(
       context: context,
+      dialogOnWide: true,
+      maxHeight: AppDialog.sheetMaxHeight,
       builder: (_) => QrScannerModal(onScan: handleScan),
     );
   }
