@@ -834,7 +834,6 @@ class ChatController extends State<ChatPageWithRoom>
       if (mounted) {
         ErrorReporter(context, 'Unable to load timeline').onErrorCallback(e, s);
       }
-      rethrow;
     }
   }
 
@@ -872,6 +871,13 @@ class ChatController extends State<ChatPageWithRoom>
 
   Future<void>? loadTimelineFuture;
 
+  bool timelineLoadFailed = false;
+
+  void retryTimelineLoad() {
+    setState(() => timelineLoadFailed = false);
+    unawaited(_tryLoadTimeline());
+  }
+
   Future<void> _getTimeline({String? eventContextId}) async {
     final matrix = Matrix.of(context);
     await matrix.client.roomsLoading;
@@ -893,12 +899,19 @@ class ChatController extends State<ChatPageWithRoom>
     } catch (e, s) {
       Logs().w('Unable to load timeline on event ID $eventContextId', e, s);
       if (!mounted) return;
-      timeline = await room.getTimeline(onUpdate: updateView);
+      try {
+        timeline = await room.getTimeline(onUpdate: updateView);
+      } catch (_) {
+        if (mounted) setState(() => timelineLoadFailed = true);
+        rethrow;
+      }
       if (!mounted) return;
-      if (e is TimeoutException || e is IOException) {
-        _showScrollUpMaterialBanner(eventContextId!);
+      if (eventContextId != null &&
+          (e is TimeoutException || e is IOException)) {
+        _showScrollUpMaterialBanner(eventContextId);
       }
     }
+    timelineLoadFailed = false;
     timeline!.requestKeys(onlineKeyBackupOnly: false);
     if (room.markedUnread) room.markUnread(false);
 

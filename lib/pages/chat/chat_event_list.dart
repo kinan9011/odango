@@ -30,12 +30,16 @@ import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/visible_id.dart';
 import 'package:odango/widgets/avatar.dart';
 import 'package:odango/widgets/mxc_image_viewer.dart';
+import 'package:odango/widgets/settings/settings_notice.dart';
+import 'package:odango/widgets/settings/settings_pill_button.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../config/app_config.dart';
 import '../../utils/date_time_extension.dart';
 
 class ChatEventList extends StatelessWidget {
+  static const retryKey = ValueKey('chat_timeline_retry');
+
   final ChatController controller;
   final double topPadding;
 
@@ -101,6 +105,30 @@ class ChatEventList extends StatelessWidget {
                         context,
                       ).senderHasInvitedYouToTheChat(sender, nameOrAlias),
                 textAlign: .center,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (timeline == null && controller.timelineLoadFailed) {
+      return Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 400),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SettingsNotice(
+                tone: SettingsNoticeTone.error,
+                icon: Icons.cloud_off_rounded,
+                text: L10n.of(context).chatLoadFailed,
+              ),
+              SettingsPillButton(
+                key: retryKey,
+                label: L10n.of(context).tryAgain,
+                expand: false,
+                onPressed: controller.retryTimelineLoad,
               ),
             ],
           ),

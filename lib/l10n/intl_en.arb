@@ -1254,6 +1254,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "chatLoadFailed": "Could not load this chat. Check your connection and try again.",
+    "@chatLoadFailed": {
+        "type": "String",
+        "placeholders": {}
+    },
     "openAppToReadMessages": "Open app to read messages",
     "@openAppToReadMessages": {
         "type": "String",
