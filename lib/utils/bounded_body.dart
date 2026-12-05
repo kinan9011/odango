@@ -9,6 +9,10 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart';
 
+class BodyTooLargeException extends ClientException {
+  BodyTooLargeException(super.message, super.uri);
+}
+
 /// GETs [url] and returns the body as text, or null when the answer is not a
 /// success or is longer than [maxBytes]. The body is read as a stream and the
 /// read stops at the cap, so a server cannot make the app buffer more than
@@ -41,14 +45,17 @@ Future<Response> sendBounded(
   final declared = response.contentLength;
   if (declared != null && declared > maxBytes) {
     unawaited(response.stream.listen(null).cancel());
-    throw ClientException('Body of $declared bytes is over $maxBytes', url);
+    throw BodyTooLargeException(
+      'Body of $declared bytes is over $maxBytes',
+      url,
+    );
   }
   final body = BytesBuilder(copy: false);
   try {
     await for (final chunk in response.stream.timeout(idleTimeout)) {
       body.add(chunk);
       if (body.length > maxBytes) {
-        throw ClientException('Body is over $maxBytes bytes', url);
+        throw BodyTooLargeException('Body is over $maxBytes bytes', url);
       }
     }
   } on TimeoutException {

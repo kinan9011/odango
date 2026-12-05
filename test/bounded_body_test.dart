@@ -95,7 +95,7 @@ void main() {
       });
       await expectLater(
         send(_Server(endless)),
-        throwsA(isA<ClientException>()),
+        throwsA(isA<BodyTooLargeException>()),
       );
       expect(chunks, lessThan(10));
     });
@@ -108,7 +108,7 @@ void main() {
       });
       await expectLater(
         send(_Server(endless, contentLength: 1000)),
-        throwsA(isA<ClientException>()),
+        throwsA(isA<BodyTooLargeException>()),
       );
       expect(chunks, 0);
     });
@@ -117,11 +117,9 @@ void main() {
       await expectLater(
         send(_Silent()),
         throwsA(
-          isA<ClientException>().having(
-            (e) => e.message,
-            'message',
-            contains('No answer'),
-          ),
+          isA<ClientException>()
+              .having((e) => e.message, 'message', contains('No answer'))
+              .having((e) => e is BodyTooLargeException, 'too large', false),
         ),
       );
     });
@@ -132,11 +130,9 @@ void main() {
       await expectLater(
         send(_Server(stalled.stream)),
         throwsA(
-          isA<ClientException>().having(
-            (e) => e.message,
-            'message',
-            contains('stalled'),
-          ),
+          isA<ClientException>()
+              .having((e) => e.message, 'message', contains('stalled'))
+              .having((e) => e is BodyTooLargeException, 'too large', false),
         ),
       );
     });
