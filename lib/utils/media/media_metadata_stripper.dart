@@ -427,11 +427,22 @@ abstract final class MediaMetadataStripper {
 
   /// A track of timed metadata (GPS telemetry of dash and action cameras)
   /// keeps its samples in the media data, where removing the track entry
-  /// would leave them in the file: such a video is refused, not cleaned.
+  /// would leave them in the file: such a video is refused, not cleaned. A
+  /// subtitle or text track is the same: drones and dashcams write a GPS
+  /// caption per frame into it.
+  static const _telemetryHandlers = {
+    'meta',
+    'gpmd',
+    'camm',
+    'mett',
+    'text',
+    'sbtl',
+    'subt',
+  };
+
   static bool _isTelemetryHandler(Uint8List b, int payload, int end) {
     if (payload + 12 > end) return false;
-    final type = _ascii(b, payload + 8, 4);
-    return type == 'meta' || type == 'gpmd' || type == 'camm' || type == 'mett';
+    return _telemetryHandlers.contains(_ascii(b, payload + 8, 4));
   }
 
   static void _zeroTimes(Uint8List b, int payload, int end) {

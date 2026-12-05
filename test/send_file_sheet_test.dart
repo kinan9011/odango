@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:desktop_drop/desktop_drop.dart';
@@ -31,18 +32,22 @@ final _png = base64Decode(
 
 class _Item extends DropItem {
   int reads = 0;
+  bool failFirstRead = false;
 
-  _Item.fromData(super.bytes, {required String name, String? mime})
+  _Item.fromData(super.bytes, {required String name, String? mime, int? length})
     : super.fromData(
         name: name,
         mimeType: mime,
-        length: bytes.length,
+        length: length ?? bytes.length,
         path: '/tmp/$name',
       );
 
   @override
   Future<Uint8List> readAsBytes() {
     reads++;
+    if (failFirstRead && reads == 1) {
+      return Future.error(const FileSystemException('busy'));
+    }
     return super.readAsBytes();
   }
 }
@@ -462,6 +467,243 @@ void main() {
     expect(find.byType(SnackBar), findsOneWidget);
     expect(api.requests('/upload', method: 'POST'), isEmpty);
     expect(api.requests('/send/', method: 'PUT'), isEmpty);
+    await h.finish(tester);
+  });
+
+  Uint8List damagedHeic() => u8([
+    ...box('ftyp', [...'heic'.codeUnits, 0, 0, 0, 0, ...'heic'.codeUnits]),
+    ...box('mdat', List.filled(40, 1)),
+  ]);
+
+  testWidgets('R-4 a refused file in the middle is skipped, the rest is sent '
+      'once and the notice names it', (tester) async {
+    await AppSettings.showThumbnailsInTimeline.setItem(false);
+    addTearDown(() => AppSettings.showThumbnailsInTimeline.setItem(true));
+    await drop(tester, [
+      image('a.png'),
+      _Item.fromData(damagedHeic(), name: 'x.heic', mime: 'image/heic'),
+      image('c.png'),
+    ]);
+    await tester.tap(find.byKey(SendFileDialog.sendKey));
+    await untilSent(tester, sends: 2);
+    final uploads = [
+      for (final r in api.requests('/upload', method: 'POST'))
+        r.url.queryParameters['filename'],
+    ];
+    // every picture uploads its thumbnail under the same name
+    expect(uploads, ['a.png', 'a.png', 'c.png', 'c.png']);
+    final sends = api.requests('/send/', method: 'PUT');
+    expect(sends, hasLength(2));
+    final contents = [
+      for (final r in sends)
+        (jsonDecode(r.body) as Map).cast<String, Object?>(),
+    ];
+    expect(contents.map((c) => c['body']), ['a.png', 'c.png']);
+    expect(sends.map((r) => r.url.pathSegments.last).toSet(), hasLength(2));
+    expect(contents.map((c) => (c['org.odango.album'] as Map)['i']), [0, 2]);
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(
+      find.text(
+        'This file was not sent, its location could not be removed: x.heic',
+      ),
+      findsOneWidget,
+    );
+    await h.finish(tester);
+  });
+
+  testWidgets('R-4 any other failure still stops the send and is not hidden '
+      'behind the skipped-files notice', (tester) async {
+    await AppSettings.showThumbnailsInTimeline.setItem(false);
+    addTearDown(() => AppSettings.showThumbnailsInTimeline.setItem(true));
+    await drop(tester, [image('a.png'), image('b.png'), image('c.png')]);
+    api.failNextSend = true;
+    await tester.tap(find.byKey(SendFileDialog.sendKey));
+    await untilSent(tester);
+    expect(find.textContaining('were not sent'), findsNothing);
+    expect(
+      api
+          .requests('/upload', method: 'POST')
+          .map((r) => r.url.queryParameters['filename'])
+          .toSet(),
+      {'a.png'},
+    );
+    await h.finish(tester);
+  });
+
+  testWidgets('R-4 two refused files are counted and named in one notice', (
+    tester,
+  ) async {
+    await AppSettings.showThumbnailsInTimeline.setItem(false);
+    addTearDown(() => AppSettings.showThumbnailsInTimeline.setItem(true));
+    await drop(tester, [
+      _Item.fromData(damagedHeic(), name: 'x.heic', mime: 'image/heic'),
+      image('b.png'),
+      _Item.fromData(damagedHeic(), name: 'y.heic', mime: 'image/heic'),
+    ]);
+    await tester.tap(find.byKey(SendFileDialog.sendKey));
+    await untilSent(tester);
+    expect(api.requests('/send/', method: 'PUT'), hasLength(1));
+    expect(
+      [
+        for (final r in api.requests('/upload', method: 'POST'))
+          r.url.queryParameters['filename'],
+      ],
+      ['b.png', 'b.png'],
+    );
+    expect(
+      find.text(
+        '2 files were not sent, their location could not be removed: x.heic, y.heic',
+      ),
+      findsOneWidget,
+    );
+    await h.finish(tester);
+  });
+
+  Future<void> uploadLimit(WidgetTester tester, int? bytes) async {
+    await tester.runAsync(
+      () => h.client.database.cacheCustomObject('media_config', {
+        'm.upload.size': bytes ?? 50000000,
+      }),
+    );
+  }
+
+  _Item bigAudio(int length) => _Item.fromData(
+    Uint8List(300),
+    name: 'big.mp3',
+    mime: 'audio/mpeg',
+    length: length,
+  );
+
+  Finder warningButton(String label) =>
+      find.descendant(of: find.byType(AlertDialog), matching: find.text(label));
+
+  testWidgets('#305 above 50 MB the user is asked first and sees the size', (
+    tester,
+  ) async {
+    await uploadLimit(tester, 100000000);
+    try {
+      await drop(tester, [bigAudio(50000001)]);
+      await tester.tap(find.byKey(SendFileDialog.sendKey));
+      await h.settle(tester, rounds: 3);
+      expect(find.text('Large file'), findsOneWidget);
+      expect(find.textContaining('a file of 50.0 MB'), findsOneWidget);
+      expect(api.requests('/upload', method: 'POST'), isEmpty);
+
+      await tester.tap(warningButton('Cancel'));
+      await h.settle(tester, rounds: 3);
+      expect(find.text('Large file'), findsNothing);
+      expect(find.byType(AppSheet), findsOneWidget);
+      expect(api.requests('/upload', method: 'POST'), isEmpty);
+      expect(api.requests('/send/', method: 'PUT'), isEmpty);
+
+      await tester.tap(find.byKey(SendFileDialog.sendKey));
+      await h.settle(tester, rounds: 3);
+      expect(find.text('Large file'), findsOneWidget);
+      await tester.tap(warningButton('Send'));
+      await untilSent(tester);
+      expect(api.requests('/upload', method: 'POST'), hasLength(1));
+      expect(api.requests('/send/', method: 'PUT'), hasLength(1));
+      await h.finish(tester);
+    } finally {
+      await uploadLimit(tester, null);
+    }
+  });
+
+  testWidgets('#305 at exactly 50 MB nobody is asked', (tester) async {
+    await uploadLimit(tester, 100000000);
+    try {
+      await drop(tester, [bigAudio(50000000)]);
+      await tester.tap(find.byKey(SendFileDialog.sendKey));
+      await untilSent(tester);
+      expect(find.text('Large file'), findsNothing);
+      expect(api.requests('/upload', method: 'POST'), hasLength(1));
+      expect(api.requests('/send/', method: 'PUT'), hasLength(1));
+      await h.finish(tester);
+    } finally {
+      await uploadLimit(tester, null);
+    }
+  });
+
+  testWidgets('#305 a file over the 100 MB limit is refused before it is '
+      'read', (tester) async {
+    await uploadLimit(tester, 100000000);
+    try {
+      final item = bigAudio(100000001);
+      await drop(tester, [item]);
+      await tester.tap(find.byKey(SendFileDialog.sendKey));
+      await h.settle(tester, rounds: 3);
+      await tester.tap(warningButton('Send'));
+      for (var i = 0; i < 10 && find.byType(SnackBar).evaluate().isEmpty; i++) {
+        await h.settle(tester, rounds: 1);
+      }
+      expect(
+        find.text(
+          'Unable to send! The server only supports attachments up to 100 MB.',
+        ),
+        findsOneWidget,
+      );
+      expect(item.reads, 0);
+      expect(api.requests('/upload', method: 'POST'), isEmpty);
+      await h.finish(tester);
+    } finally {
+      await uploadLimit(tester, null);
+    }
+  });
+
+  testWidgets('#305 a file on disk is read from its path and sent whole', (
+    tester,
+  ) async {
+    final dir = (await tester.runAsync(
+      () => Directory.systemTemp.createTemp('send_path_'),
+    ))!;
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final content = List.filled(200, 'path-read-marker ').join();
+    final file = File('${dir.path}/real.mp3');
+    await tester.runAsync(() => file.writeAsString(content));
+    await drop(tester, [
+      DropItemFile(file.path, name: 'real.mp3', mimeType: 'audio/mpeg'),
+    ]);
+    await tester.tap(find.byKey(SendFileDialog.sendKey));
+    for (
+      var i = 0;
+      i < 100 && api.requests('/send/', method: 'PUT').isEmpty;
+      i++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(api.requests('/upload', method: 'POST').single.body, content);
+    expect(api.requests('/send/', method: 'PUT'), hasLength(1));
+    await h.finish(tester);
+  });
+
+  testWidgets('#305 a picture that was shown as a preview is read once', (
+    tester,
+  ) async {
+    await AppSettings.showThumbnailsInTimeline.setItem(false);
+    addTearDown(() => AppSettings.showThumbnailsInTimeline.setItem(true));
+    final item = image('a.png');
+    await drop(tester, [item]);
+    await tester.tap(find.byKey(SendFileDialog.sendKey));
+    await untilSent(tester);
+    expect(api.requests('/send/', method: 'PUT'), hasLength(1));
+    expect(item.reads, 1);
+    await h.finish(tester);
+  });
+
+  testWidgets('#305 a preview that failed to load does not stop the send', (
+    tester,
+  ) async {
+    await AppSettings.showThumbnailsInTimeline.setItem(false);
+    addTearDown(() => AppSettings.showThumbnailsInTimeline.setItem(true));
+    final item = image('a.png')..failFirstRead = true;
+    await drop(tester, [item]);
+    await tester.tap(find.byKey(SendFileDialog.sendKey));
+    await untilSent(tester);
+    expect(api.requests('/send/', method: 'PUT'), hasLength(1));
+    expect(item.reads, 2);
     await h.finish(tester);
   });
 

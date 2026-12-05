@@ -64,6 +64,23 @@ void main() {
     expect(g.albumOf(events[0])!.map((e) => e.eventId), ['a', 'b', 'c']);
   });
 
+  test('R-4 an album of three with a skipped middle member groups the two '
+      'that were sent', () {
+    final events = [
+      media('a', extra: mark('al', 0, 3)),
+      media('c', seconds: 2, extra: mark('al', 2, 3)),
+    ];
+    final g = grouped(events);
+    expect(g.roleOf(events[0]), AlbumRole.leader);
+    expect(g.roleOf(events[1]), AlbumRole.follower);
+    expect(g.albumOf(events[0])!.map((e) => e.eventId), ['a', 'c']);
+  });
+
+  test('R-4 an album of three of which only one was sent is a plain photo', () {
+    final events = [media('a', extra: mark('al', 0, 3))];
+    expect(grouped(events).roleOf(events.single), AlbumRole.none);
+  });
+
   test('a single photo is no album', () {
     final events = [media('a')];
     expect(grouped(events).roleOf(events.single), AlbumRole.none);

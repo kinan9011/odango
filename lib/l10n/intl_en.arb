@@ -1410,6 +1410,28 @@
     "recordTooShort": "Hold longer to record",
     "recordVideoTooLong": "Video messages can be 1 minute long at most",
     "mediaCannotBeCleaned": "This photo or video cannot be cleaned of its location on this device, so it was not sent. Turn off \"Remove location and camera details\" in Settings to send it as it is.",
+    "mediaNotSentNotCleaned": "{count, plural, =1{This file was not sent, its location could not be removed: {names}} other{{count} files were not sent, their location could not be removed: {names}}}",
+    "@mediaNotSentNotCleaned": {
+        "type": "String",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "largeFileWarningTitle": "Large file",
+    "largeFileWarning": "You are sending a file of {size}. It is held in memory while it is sent, and the upload starts over if the connection drops.",
+    "@largeFileWarning": {
+        "type": "String",
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
     "liveLocationNotAllowed": "You cannot share your live location in this chat: its settings do not allow it.",
     "longPressToRecordVideoMessage": "Long press to record a video message.",
     "link": "Link",

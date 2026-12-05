@@ -204,3 +204,36 @@ Uint8List mp4WithMetadata() {
     ...box('mdat', [9, 9, 9, 9]),
   ]);
 }
+
+const subtitleGpsText = 'GPS(2.2945,48.8584,35) +48.8584+002.2945/';
+
+/// A video whose only track has the media handler [handler] (`text`, `sbtl`,
+/// `subt` for subtitles, `vide` for a picture track) and whose samples,
+/// [sample], sit in `mdat` as they do in a drone or dashcam file.
+Uint8List mp4WithTrack(String handler, String sample) {
+  final mdhd = box('mdhd', [0, 0, 0, 0, ...List.filled(20, 0)]);
+  final hdlr = box('hdlr', [
+    0, 0, 0, 0, //
+    0, 0, 0, 0,
+    ...ascii.encode(handler),
+    ...List.filled(12, 0),
+  ]);
+  final stsd = box('stsd', [
+    0, 0, 0, 0, 0, 0, 0, 1, //
+    ...box('tx3g', List.filled(6, 0) + [0, 1]),
+  ]);
+  final minf = box('minf', box('stbl', stsd));
+  final trak = box('trak', box('mdia', [...mdhd, ...hdlr, ...minf]));
+  return u8([
+    ...box('ftyp', [
+      ...ascii.encode('isom'),
+      0,
+      0,
+      2,
+      0,
+      ...ascii.encode('isom'),
+    ]),
+    ...box('moov', trak),
+    ...box('mdat', ascii.encode(sample)),
+  ]);
+}
