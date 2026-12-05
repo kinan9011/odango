@@ -105,9 +105,11 @@ void main(List<String> args) => runZonedGuarded(() async {
       clients = await ClientManager.getClients(store: store, background: true);
     } on DatabaseKeyUnavailableException catch (e) {
       Logs().w('Database key unavailable in background-fetch mode', e);
+      await ForegroundServices.stopService('background_push');
       return;
     } on DatabaseOpenFailedException catch (e) {
       Logs().w('Database not openable in background-fetch mode', e);
+      await ForegroundServices.stopService('background_push');
       return;
     }
 

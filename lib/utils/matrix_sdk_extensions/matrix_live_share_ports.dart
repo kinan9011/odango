@@ -99,8 +99,8 @@ class MatrixLiveSharePorts implements LiveSharePorts {
   Stream<GeoFix> positions() =>
       Geolocator.getPositionStream(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 5,
+          accuracy: LocationAccuracy.medium,
+          distanceFilter: 20,
         ),
       ).map(
         (p) => GeoFix(p.latitude, p.longitude, p.accuracy, p.timestamp.toUtc()),

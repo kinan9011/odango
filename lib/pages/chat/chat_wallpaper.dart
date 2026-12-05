@@ -97,6 +97,8 @@ class _ChatWallpaperState extends State<ChatWallpaper> {
       dark: Theme.of(context).brightness == Brightness.dark,
     );
     final blur = config.wallpaperBlur ?? 0.0;
+    final opacity = config.wallpaperOpacity ?? 0.5;
+    final blurred = blur > 0;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -112,18 +114,21 @@ class _ChatWallpaperState extends State<ChatWallpaper> {
           ),
         ),
         if (local != null)
-          Opacity(
-            opacity: config.wallpaperOpacity ?? 0.5,
-            child: ImageFiltered(
-              imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-              child: Image.memory(
-                local,
-                key: ChatWallpaper.localImageKey,
-                fit: BoxFit.cover,
-                cacheWidth: math.min(size.width * 2, 2048).round(),
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
+          _BlurredWallpaper(
+            opacity: opacity,
+            blur: blur,
+            child: Image.memory(
+              local,
+              key: ChatWallpaper.localImageKey,
+              fit: BoxFit.cover,
+              cacheWidth: math
+                  .min(
+                    size.width * MediaQuery.devicePixelRatioOf(context),
+                    2048,
+                  )
+                  .round(),
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           )
         else if (url == null && asset != null)
@@ -140,23 +145,51 @@ class _ChatWallpaperState extends State<ChatWallpaper> {
             child: CustomPaint(painter: WallpaperDots(tokens.dot2)),
           )
         else
-          Opacity(
-            opacity: config.wallpaperOpacity ?? 0.5,
-            child: ImageFiltered(
-              imageFilter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-              child: MxcImage(
-                client: widget.client,
-                cacheKey: url.toString(),
-                uri: url,
-                fit: BoxFit.cover,
-                height: size.height,
-                width: size.width,
-                isThumbnail: false,
-                placeholder: (_) => Container(),
-              ),
+          _BlurredWallpaper(
+            opacity: opacity,
+            blur: blur,
+            child: MxcImage(
+              client: widget.client,
+              cacheKey: '$url-$blurred',
+              uri: url,
+              fit: BoxFit.cover,
+              height: size.height,
+              width: size.width,
+              isThumbnail: blurred,
+              placeholder: (_) => Container(),
             ),
           ),
       ],
+    );
+  }
+}
+
+/// One filter layer inside its own repaint layer: the opacity is a colour
+/// filter applied to the blurred picture, not an extra Opacity layer.
+class _BlurredWallpaper extends StatelessWidget {
+  final double opacity;
+  final double blur;
+  final Widget child;
+
+  const _BlurredWallpaper({
+    required this.opacity,
+    required this.blur,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: ImageFiltered(
+        imageFilter: ui.ImageFilter.compose(
+          outer: ui.ColorFilter.mode(
+            Color.fromRGBO(0, 0, 0, opacity),
+            BlendMode.dstIn,
+          ),
+          inner: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        ),
+        child: child,
+      ),
     );
   }
 }
