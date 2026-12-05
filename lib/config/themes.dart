@@ -79,10 +79,20 @@ abstract class FluffyThemes {
     borderRadius: BorderRadius.circular(16),
   );
 
-  /// Precedence: the user's `accentHue` (a stored key is the user's intent,
-  /// even if it equals the default), then deployer `accentHue`, then deployer
+  /// The OS accent colour, kept current by `ThemeController`; null where the
+  /// platform has no dynamic colour.
+  static Color? systemAccent;
+
+  /// Precedence: the OS accent when `followSystemAccent` is on, then the
+  /// user's `accentHue` (a stored key is the user's intent, even if it equals
+  /// the default), then deployer `accentHue`, then deployer
   /// `colorSchemeSeedInt` (web config.json, MDM), then hue 268.
   static double accentHue() {
+    final system = systemAccent;
+    if (AppSettings.followSystemAccent.value && system != null) {
+      final systemHue = accentHueOf(system);
+      if (systemHue != null) return systemHue;
+    }
     if (AppSettings.store.containsKey(AppSettings.accentHue.key) ||
         AppSettings.accentHue.hasPlatformValue) {
       return normalizeHue(AppSettings.accentHue.value.toDouble());
@@ -101,9 +111,11 @@ abstract class FluffyThemes {
   }) {
     final hue = hueOverride ?? accentHue();
     final isDark = brightness == Brightness.dark;
-    final tokens = isDark
-        ? AppTokens.dark(hue: hue)
-        : AppTokens.light(hue: hue);
+    final tokens = !isDark
+        ? AppTokens.light(hue: hue)
+        : AppSettings.pureBlackDark.value
+        ? AppTokens.dark(hue: hue).pureBlack()
+        : AppTokens.dark(hue: hue);
     final colorScheme =
         ColorScheme.fromSeed(
           brightness: brightness,

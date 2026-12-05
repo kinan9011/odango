@@ -3,9 +3,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async';
+
 import 'package:collection/collection.dart';
+import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/setting_keys.dart';
+import 'package:odango/config/themes.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,9 +29,14 @@ class ThemeBuilder extends StatefulWidget {
   State<ThemeBuilder> createState() => ThemeController();
 }
 
-class ThemeController extends State<ThemeBuilder> {
+class ThemeController extends State<ThemeBuilder> with WidgetsBindingObserver {
   SharedPreferences? _sharedPreferences;
   ThemeMode? _themeMode;
+
+  static final _rebuildOn = [
+    AppSettings.pureBlackDark,
+    AppSettings.followSystemAccent,
+  ];
 
   ThemeMode get themeMode => _themeMode ?? ThemeMode.system;
 
@@ -66,10 +76,49 @@ class ThemeController extends State<ThemeBuilder> {
     setState(() {});
   }
 
+  Future<Color?> _readSystemAccent() async {
+    try {
+      final palette = await DynamicColorPlugin.getCorePalette();
+      if (palette != null) return palette.toColorScheme().primary;
+      return await DynamicColorPlugin.getAccentColor();
+    } on PlatformException {
+      return null;
+    }
+  }
+
+  Future<void> _refreshSystemAccent() async {
+    final accent = await _readSystemAccent();
+    if (!mounted || accent == FluffyThemes.systemAccent) return;
+    setState(() => FluffyThemes.systemAccent = accent);
+  }
+
+  void _rebuild() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refreshSystemAccent());
+  }
+
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback(_loadData);
+    WidgetsBinding.instance.addObserver(this);
+    for (final setting in _rebuildOn) {
+      setting.listenable.addListener(_rebuild);
+    }
+    unawaited(_refreshSystemAccent());
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    for (final setting in _rebuildOn) {
+      setting.listenable.removeListener(_rebuild);
+    }
+    super.dispose();
   }
 
   @override

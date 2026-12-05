@@ -112,6 +112,8 @@ enum AppSettings<T> {
   accentHue<int>('com.swovo.odango.accent_hue', 268),
   reduceTransparency<bool>('com.swovo.odango.reduce_transparency', false),
   glassMode<String>('com.swovo.odango.glass_mode', 'auto'),
+  pureBlackDark<bool>('com.swovo.odango.pure_black_dark', false),
+  followSystemAccent<bool>('com.swovo.odango.follow_system_accent', false),
   chatWallpaperPreset<String>(
     'com.swovo.odango.chat_wallpaper_preset',
     'default',
@@ -390,6 +392,8 @@ const webAllowedSettings = <AppSettings<Object?>>{
   AppSettings.accentHue,
   AppSettings.reduceTransparency,
   AppSettings.glassMode,
+  AppSettings.pureBlackDark,
+  AppSettings.followSystemAccent,
   AppSettings.enableMatrixNativeOIDC,
   AppSettings.enableSoftLogout,
   AppSettings.checkForUpdates,

@@ -3230,6 +3230,10 @@
     "glassEffectsDescription": "Blur looks great but costs battery on older devices. Lite uses solid surfaces. Auto picks for your device.",
     "reduceTransparency": "Reduce transparency",
     "reduceTransparencyDescription": "Use solid backgrounds instead of blurred glass",
+    "pureBlackTheme": "Pure black",
+    "pureBlackThemeDescription": "In dark mode, use black backgrounds to save battery on OLED screens",
+    "followSystemColor": "Follow system color",
+    "followSystemColorDescription": "Use your device's accent color and keep it in sync",
     "openProfile": "Open profile",
     "tabUnreadSemantics": "{name}, {count} unread",
     "@tabUnreadSemantics": {

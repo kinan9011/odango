@@ -154,6 +154,11 @@ class AppTokens extends ThemeExtension<AppTokens> {
     );
   }
 
+  /// AMOLED variant: backgrounds and surfaces go black. Raised elements
+  /// ([surf2], [line], [inBubble], [glass]) stay grey to remain visible.
+  AppTokens pureBlack() =>
+      copyWith(bg: const Color(0xFF000000), surf: const Color(0xFF000000));
+
   /// Accent text sits on the accent tint (mention pill, selected tab). Light
   /// green and cyan hues miss 4.5:1 at the specified lightness, so darken
   /// until it holds. Hue 268 is unchanged.
