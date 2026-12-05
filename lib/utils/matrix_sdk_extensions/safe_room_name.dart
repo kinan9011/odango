@@ -6,6 +6,8 @@
 
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/chat/text_direction.dart';
+import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/notes_room_extension.dart';
 
 final _overrides = RegExp(r'[\u202A-\u202E]');
 
@@ -18,7 +20,10 @@ extension SafeRoomName on Room {
   /// [getLocalizedDisplayname].
   String safeLocalizedDisplayname([
     MatrixLocalizations i18n = const MatrixDefaultLocalizations(),
-  ]) => inlineName(
-    getLocalizedDisplayname(i18n).replaceAll(_overrides, '\u{FFFD}'),
-  );
+  ]) {
+    if (i18n is MatrixLocals && isNotesRoom) return i18n.l10n.savedMessages;
+    return inlineName(
+      getLocalizedDisplayname(i18n).replaceAll(_overrides, '\u{FFFD}'),
+    );
+  }
 }

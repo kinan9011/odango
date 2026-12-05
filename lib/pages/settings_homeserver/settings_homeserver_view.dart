@@ -31,6 +31,7 @@ class SettingsHomeserverView extends StatelessWidget {
     ServerFeature.delayedEvents => Icons.schedule_send_rounded,
     ServerFeature.groupCalls => Icons.groups_rounded,
     ServerFeature.serverSideSearchE2ee => Icons.search_rounded,
+    ServerFeature.extendedProfiles => Icons.badge_outlined,
   };
 
   @override

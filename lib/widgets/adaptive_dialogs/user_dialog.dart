@@ -16,6 +16,7 @@ import 'package:odango/utils/fluffy_share.dart';
 import 'package:odango/utils/retention/default_retention.dart';
 import 'package:odango/utils/status/status_policy.dart';
 import 'package:odango/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
+import 'package:odango/widgets/adaptive_dialogs/profile_extended_rows.dart';
 import 'package:odango/widgets/adaptive_dialogs/profile_sheet_parts.dart';
 import 'package:odango/widgets/adaptive_dialogs/show_text_input_dialog.dart';
 import 'package:odango/widgets/app_sheet.dart';
@@ -224,6 +225,7 @@ class UserDialog extends StatelessWidget {
                       const SettingsDivider(
                         inset: AppSettingsLayout.rowPadding,
                       ),
+                    ProfileExtendedRows(client: client, userId: profile.userId),
                     ProfileIdRow(
                       id: profile.userId,
                       onQr: () => showQrCodeViewer(context, profile.userId),

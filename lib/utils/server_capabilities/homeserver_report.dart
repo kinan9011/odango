@@ -24,7 +24,7 @@ String featureTitle(L10n l10n, ServerFeature feature) => switch (feature) {
   ServerFeature.threadNotifications => l10n.featureThreadNotifications,
   ServerFeature.delayedEvents => l10n.featureScheduling,
   ServerFeature.groupCalls => l10n.featureGroupCalls,
-  ServerFeature.serverSideSearchE2ee => '',
+  ServerFeature.serverSideSearchE2ee || ServerFeature.extendedProfiles => '',
 };
 
 String featureDescription(L10n l10n, ServerFeature feature) =>
@@ -35,7 +35,8 @@ String featureDescription(L10n l10n, ServerFeature feature) =>
       ServerFeature.threadNotifications => l10n.featureThreadNotificationsDesc,
       ServerFeature.delayedEvents => l10n.featureSchedulingDesc,
       ServerFeature.groupCalls => l10n.featureGroupCallsDesc,
-      ServerFeature.serverSideSearchE2ee => '',
+      ServerFeature.serverSideSearchE2ee ||
+      ServerFeature.extendedProfiles => '',
     };
 
 String supportLabel(L10n l10n, FeatureSupport support) => switch (support) {

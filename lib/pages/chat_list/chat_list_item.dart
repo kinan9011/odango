@@ -19,6 +19,7 @@ import 'package:odango/utils/draft_store.dart';
 import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:odango/utils/matrix_sdk_extensions/chat_list_room_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/notes_room_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/motion.dart';
@@ -509,29 +510,34 @@ class _RowAvatar extends StatelessWidget {
           PositionedDirectional(
             bottom: 0,
             end: 0,
-            child: Avatar(
-              client: room.client,
-              shapeBorder: space == null
-                  ? null
-                  : RoundedRectangleBorder(
-                      side: BorderSide(width: 2, color: background),
-                      borderRadius: BorderRadius.circular(
-                        ChatListItem.avatarSize,
-                      ),
-                    ),
-              borderRadius: room.isSpace
-                  ? BorderRadius.circular(AppConfig.spaceBorderRadius)
-                  : null,
-              mxContent: room.avatar,
-              colorSeed: room.avatarColorSeed,
-              size: space != null ? small : ChatListItem.avatarSize,
-              name: displayname,
-              presenceUserId: directChatMatrixId,
-              presenceBackgroundColor: background,
-              presenceSize: 15,
-              presenceBorder: 2.5,
-              onTap: () => onMore?.call(context),
-            ),
+            child: room.isNotesRoom
+                ? _NotesBadge(
+                    size: space != null ? small : ChatListItem.avatarSize,
+                    onTap: () => onMore?.call(context),
+                  )
+                : Avatar(
+                    client: room.client,
+                    shapeBorder: space == null
+                        ? null
+                        : RoundedRectangleBorder(
+                            side: BorderSide(width: 2, color: background),
+                            borderRadius: BorderRadius.circular(
+                              ChatListItem.avatarSize,
+                            ),
+                          ),
+                    borderRadius: room.isSpace
+                        ? BorderRadius.circular(AppConfig.spaceBorderRadius)
+                        : null,
+                    mxContent: room.avatar,
+                    colorSeed: room.avatarColorSeed,
+                    size: space != null ? small : ChatListItem.avatarSize,
+                    name: displayname,
+                    presenceUserId: directChatMatrixId,
+                    presenceBackgroundColor: background,
+                    presenceSize: 15,
+                    presenceBorder: 2.5,
+                    onTap: () => onMore?.call(context),
+                  ),
           ),
           PositionedDirectional(
             top: 0,
@@ -556,6 +562,32 @@ class _RowAvatar extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _NotesBadge extends StatelessWidget {
+  final double size;
+  final VoidCallback onTap;
+
+  const _NotesBadge({required this.size, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppTokens.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        key: const ValueKey('notes_badge'),
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: tokens.accs, shape: BoxShape.circle),
+        child: Icon(
+          Icons.bookmark_rounded,
+          size: size * 0.5,
+          color: tokens.acc,
+        ),
       ),
     );
   }

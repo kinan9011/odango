@@ -24,11 +24,13 @@ import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/client_manager.dart';
 import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/room_notification_sound_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/notifications/call_kit_params.dart';
 import 'package:odango/utils/notifications/notification_avatar_extension.dart';
 import 'package:odango/utils/notifications/notification_background_handler.dart';
+import 'package:odango/utils/notifications/notification_channel.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/utils/scheduling/silent_notification.dart';
 import 'package:odango/utils/server_capabilities/call_support.dart';
@@ -306,9 +308,36 @@ Future<void> _tryPushHelper(
       >()
       ?.createNotificationChannel(roomsChannel);
 
+  final sound = event.room.notificationSound;
+  var channelId = AppConfig.pushNotificationsChannelId;
+  if (sound == RoomNotificationSound.silent) {
+    final silentChannel = AndroidNotificationChannel(
+      notificationChannelId(event.room.id, sound),
+      roomName,
+      groupId: notificationGroupId,
+      importance: Importance.high,
+      playSound: false,
+    );
+    try {
+      await flutterLocalNotificationsPlugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.createNotificationChannel(silentChannel);
+      channelId = silentChannel.id;
+    } catch (e, s) {
+      Logs().w(
+        'Unable to create the silent channel, using the global one',
+        e,
+        s,
+      );
+    }
+  }
+
   final androidPlatformChannelSpecifics = AndroidNotificationDetails(
-    AppConfig.pushNotificationsChannelId,
+    channelId,
     l10n.incomingMessages,
+    playSound: sound != RoomNotificationSound.silent,
     number: notification.counts?.unread,
     category: AndroidNotificationCategory.message,
     shortcutId: event.room.id,

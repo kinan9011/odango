@@ -9,6 +9,7 @@ import 'package:odango/utils/chat_list/folder_ref.dart';
 import 'package:odango/utils/chat_list/folder_store.dart';
 import 'package:odango/utils/chat_list/space_tabs_model.dart';
 import 'package:odango/utils/matrix_sdk_extensions/chat_list_room_extension.dart';
+import 'package:odango/utils/matrix_sdk_extensions/notes_room_extension.dart';
 
 @immutable
 class FolderContext {
@@ -76,7 +77,14 @@ abstract class FolderFilter {
     Iterable<Room> rooms,
     ChatListScope scope,
     FolderContext ctx,
-  ) => _pinOrdered(rooms.where((room) => _keeps(room, scope, ctx)).toList());
+  ) => _notesFirst(
+    _pinOrdered(rooms.where((room) => _keeps(room, scope, ctx)).toList()),
+  );
+
+  static List<Room> _notesFirst(List<Room> rooms) => [
+    ...rooms.where((room) => room.isNotesRoom),
+    ...rooms.where((room) => !room.isNotesRoom),
+  ];
 
   static List<Room> _pinOrdered(List<Room> rooms) {
     final start = rooms.indexWhere((room) => room.isFavourite);

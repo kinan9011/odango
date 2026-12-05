@@ -34,6 +34,7 @@ import 'package:odango/pages/chat/typing_notifier.dart';
 import 'package:odango/pages/chat/utils/web_file_to_x_file.dart';
 import 'package:odango/pages/chat_details/chat_details.dart';
 import 'package:odango/utils/chat/mention_jump.dart';
+import 'package:odango/utils/chat/notes_content.dart';
 import 'package:odango/utils/chat/room_mention.dart';
 import 'package:odango/utils/chat/thread_root.dart';
 import 'package:odango/utils/chat/visible_mentions.dart';
@@ -45,6 +46,7 @@ import 'package:odango/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:odango/utils/matrix_sdk_extensions/event_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:odango/utils/matrix_sdk_extensions/notes_room_extension.dart';
 import 'package:odango/utils/media/playback_temp_file.dart';
 import 'package:odango/utils/ogg_opus_remuxer.dart';
 import 'package:odango/utils/other_party_can_receive.dart';
@@ -1769,6 +1771,23 @@ class ChatController extends State<ChatPageWithRoom>
     );
     if (!mounted) return;
     setState(() => selectedEvents.clear());
+  }
+
+  Future<void> saveToNotesAction(Event event) async {
+    final timeline = this.timeline;
+    if (timeline == null || !canSaveEventToNotes(event)) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = L10n.of(context).savedToNotes;
+    final content = notesContentFor(event.getDisplayEvent(timeline));
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () async {
+        final notes = await room.client.ensureNotesRoom();
+        await notes.sendEvent(content);
+      },
+    );
+    if (result.error != null) return;
+    messenger.showSnackBar(SnackBar(content: Text(saved)));
   }
 
   void sendAgainAction() {

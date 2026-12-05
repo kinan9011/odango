@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/pages/chat/chat.dart';
 import 'package:odango/pages/chat/edit_history_sheet.dart';
 import 'package:odango/utils/chat/message_actions.dart';
+import 'package:odango/utils/chat/notes_content.dart';
 import 'package:odango/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 
 MessageActionContext messageActionContext(ChatController c, Event event) {
@@ -25,6 +26,7 @@ MessageActionContext messageActionContext(ChatController c, Event event) {
     canPin: readable && c.canPinEvent(event),
     isPinned: room.pinnedEventIds.contains(event.eventId),
     canForward: readable && sent,
+    canSaveToNotes: canSaveEventToNotes(event),
     canViewHistory:
         readable &&
         c.timeline != null &&
@@ -72,6 +74,8 @@ Future<void> runMessageAction(
       c.selectOnly(event);
       await c.forwardEventsAction();
       if (c.mounted) c.clearSelectedEvents();
+    case MessageAction.saveToNotes:
+      await c.saveToNotesAction(event);
     case MessageAction.report:
       c.selectOnly(event);
       await c.reportEventAction();

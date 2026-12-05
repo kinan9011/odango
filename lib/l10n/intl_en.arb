@@ -857,6 +857,21 @@
             }
         }
     },
+    "savedMessages": "Saved messages",
+    "@savedMessages": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "saveToNotes": "Save to notes",
+    "@saveToNotes": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "savedToNotes": "Saved to notes",
+    "@savedToNotes": {
+        "type": "String",
+        "placeholders": {}
+    },
     "forward": "Forward",
     "@forward": {
         "type": "String",
@@ -2857,6 +2872,21 @@
     "playSoundOnNotification": "Play sound on notification",
     "notificationSound": "Notification sound",
     "notificationSoundDescription": "Change the sound in system settings",
+    "silentNotifications": "Silent notifications",
+    "@silentNotifications": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "silentNotificationsDescription": "Notify without a sound. Mentions may still make one.",
+    "@silentNotificationsDescription": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "silentNotificationsMutedHint": "Turn notifications on for this chat first",
+    "@silentNotificationsMutedHint": {
+        "type": "String",
+        "placeholders": {}
+    },
     "addTag": "Add tag",
     "removeTag": "Remove tag",
     "tagName": "Tag name",
@@ -3193,6 +3223,31 @@
     "unsafeSignInUrl": "The server sent a sign-in address that is not a web address, so the app did not open it. Check the server name, or try another server.",
     "calls": "Calls",
     "profile": "Profile",
+    "pronouns": "Pronouns",
+    "@pronouns": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "timeZone": "Time zone",
+    "@timeZone": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "timeZoneHint": "For example Europe/Berlin",
+    "@timeZoneHint": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "invalidTimeZone": "Use a name like Europe/Berlin, UTC or GMT",
+    "@invalidTimeZone": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "profileFieldNotSet": "Not set",
+    "@profileFieldNotSet": {
+        "type": "String",
+        "placeholders": {}
+    },
     "ongoingGroupCalls": "Ongoing group calls",
     "groupCallsComingLater": "Group calls arrive in a later update",
     "@groupCallsComingLater": {
