@@ -2887,5 +2887,9 @@
             }
         }
     },
-    "spoiler": "Спойлер"
+    "spoiler": "Спойлер",
+    "join": "Присоединиться",
+    "unknownDevice": "Неизвестное устройство",
+    "createGroupAndInviteUsers": "Создать и начать приглашать",
+    "groupCanBeFoundViaSearch": "Группа может быть найдена поиском"
 }

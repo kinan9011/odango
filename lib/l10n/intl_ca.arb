@@ -2475,5 +2475,9 @@
     "support": "Aporta",
     "setLowPriority": "Estableix una prioritat baixa",
     "unsetLowPriority": "Restableix la prioritat",
-    "playSoundOnNotification": "Notificacions sonores"
+    "playSoundOnNotification": "Notificacions sonores",
+    "join": "Entra",
+    "unknownDevice": "Dispositiu desconegut",
+    "createGroupAndInviteUsers": "Crea un grup i convida-hi usuàrïis",
+    "groupCanBeFoundViaSearch": "El grup es pot trobar per la cerca general"
 }

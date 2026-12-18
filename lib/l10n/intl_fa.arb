@@ -2474,5 +2474,9 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "join": "عضویت",
+    "unknownDevice": "دستگاه ناشناس",
+    "createGroupAndInviteUsers": "ساختن گروه و دعوت کاربران",
+    "groupCanBeFoundViaSearch": "گروه با جستجو قابل یافتن است"
 }

@@ -638,13 +638,15 @@ class MatrixState extends State<Matrix> {
             defaultActionName: FluffyChatNotificationActions.open.name,
           ),
           windows: ClientManager.windowsNotificationSettings,
-          macOS: DarwinInitializationSettings(
-            notificationCategories: [
-              messageNotificationCategory(
-                await lookupL10n(PlatformDispatcher.instance.locale),
-              ),
-            ],
-          ),
+          macOS: PlatformInfos.isMacOS
+              ? DarwinInitializationSettings(
+                  notificationCategories: [
+                    messageNotificationCategory(
+                      await lookupL10n(PlatformDispatcher.instance.locale),
+                    ),
+                  ],
+                )
+              : const DarwinInitializationSettings(),
           iOS: const DarwinInitializationSettings(),
           android: const AndroidInitializationSettings('notifications_icon'),
         ),

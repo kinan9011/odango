@@ -2400,5 +2400,8 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "未知裝置",
+    "createGroupAndInviteUsers": "建立群組並邀請使用者",
+    "groupCanBeFoundViaSearch": "可以透過搜尋找到群組"
 }

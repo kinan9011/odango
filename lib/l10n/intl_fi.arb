@@ -2428,5 +2428,8 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Tuntematon laite",
+    "createGroupAndInviteUsers": "Luo ryhmä ja kutsu käyttäjiä",
+    "groupCanBeFoundViaSearch": "Ryhmä löytyy haun kautta"
 }

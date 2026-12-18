@@ -1999,5 +1999,6 @@
     "@areGuestsAllowedToJoin": {
         "type": "String",
         "placeholders": {}
-    }
+    },
+    "unknownDevice": "Ínconosset aparate"
 }

@@ -2550,5 +2550,9 @@
     "@passphraseNumberRequirement": {
         "type": "String",
         "placeholders": {}
-    }
+    },
+    "join": "Batu",
+    "unknownDevice": "Gailu ezezaguna",
+    "createGroupAndInviteUsers": "Sortu talde bat eta gonbidatu partaideak",
+    "groupCanBeFoundViaSearch": "Bilaketa erabiliz aurkitu daiteke taldea"
 }

@@ -2218,5 +2218,9 @@
     "signIn": "ログイン",
     "createNewAccount": "アカウントを作成",
     "signUpGreeting": "FluffyChatは分散型です！アカウントを作成したいサーバーを選択して、さあ始めましょう！",
-    "sendReadReceipts": "既読通知を送信"
+    "sendReadReceipts": "既読通知を送信",
+    "join": "参加",
+    "unknownDevice": "未知デバイス",
+    "createGroupAndInviteUsers": "グループを作成してユーザーを招待する",
+    "groupCanBeFoundViaSearch": "グループは検索で見つけることができます"
 }

@@ -2103,5 +2103,6 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Nekonata aparato"
 }

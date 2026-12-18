@@ -2478,5 +2478,8 @@
     "sendCanceled": "Odeslání přerušeno",
     "loginWithMatrixId": "Přihlásit se pomocí Matrix ID",
     "doesNotSeemToBeAValidHomeserver": "Vypadá to, že domovský server není kompatibilní. Je URL adresa správná?",
-    "calculatingFileSize": "Vypočítávám velikost souboru..."
+    "calculatingFileSize": "Vypočítávám velikost souboru...",
+    "unknownDevice": "Neznámé zařízení",
+    "createGroupAndInviteUsers": "Vytvořit skupinu a pozvat uživatele",
+    "groupCanBeFoundViaSearch": "Skupinu naleznete vyhledávním"
 }

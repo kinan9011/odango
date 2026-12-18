@@ -2892,5 +2892,9 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "join": "Téigh i",
+    "unknownDevice": "Gléas anaithnid",
+    "createGroupAndInviteUsers": "Cruthaigh grúpa agus tabhair cuireadh d'úsáideoirí",
+    "groupCanBeFoundViaSearch": "Is féidir teacht ar ghrúpa trí chuardach"
 }

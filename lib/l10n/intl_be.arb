@@ -2800,5 +2800,9 @@
         }
     },
     "download": "Спампаваць",
-    "sharedLocation": "Агульныя геаметкі"
+    "sharedLocation": "Агульныя геаметкі",
+    "join": "Далучыцца",
+    "unknownDevice": "Невядомая прылада",
+    "createGroupAndInviteUsers": "Стварыць групу і запрасіць карыстальнікаў",
+    "groupCanBeFoundViaSearch": "Група можа быць знойдзена праз пошук"
 }

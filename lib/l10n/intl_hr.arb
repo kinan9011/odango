@@ -2451,5 +2451,8 @@
     "logs": "Zapisi",
     "advancedConfigs": "Napredne konfiguracije",
     "advancedConfigurations": "Napredne konfiguracije",
-    "matrixId": "Matrix ID"
+    "matrixId": "Matrix ID",
+    "unknownDevice": "Nepoznat uređaj",
+    "createGroupAndInviteUsers": "Stvori grupu i pozovi korisnike",
+    "groupCanBeFoundViaSearch": "Grupa se može pronaći putem pretrage"
 }

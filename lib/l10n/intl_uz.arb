@@ -2440,5 +2440,8 @@
     "advancedConfigurations": "Kengaytirilgan sozlamalar",
     "@mute": {
         "description": "This should be a very short string because there is not much space in the button!"
-    }
+    },
+    "unknownDevice": "Notanish qurilma",
+    "createGroupAndInviteUsers": "Guruh yaratish va foydalanuvchilarni taklif qilish",
+    "groupCanBeFoundViaSearch": "Guruh qidiruv orqali topilishi mumkin"
 }

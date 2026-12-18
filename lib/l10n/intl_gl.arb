@@ -2887,5 +2887,9 @@
             }
         }
     },
-    "spoiler": "Espóiler"
+    "spoiler": "Espóiler",
+    "join": "Unirse",
+    "unknownDevice": "Dispositivo descoñecido",
+    "createGroupAndInviteUsers": "Crear un grupo e convidar usuarias",
+    "groupCanBeFoundViaSearch": "O grupo pódese atopar ao buscar"
 }

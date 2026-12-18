@@ -2888,5 +2888,9 @@
     },
     "add": "Legg til",
     "newGroup": "Ny gruppe",
-    "spoiler": "Spoiler"
+    "spoiler": "Spoiler",
+    "join": "Bli med",
+    "unknownDevice": "Ukjent enhet",
+    "createGroupAndInviteUsers": "Opprett en gruppe og inviter brukere",
+    "groupCanBeFoundViaSearch": "Gruppen kan finnes via søk"
 }

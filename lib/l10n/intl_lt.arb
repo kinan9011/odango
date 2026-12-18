@@ -1944,5 +1944,6 @@
     "logs": "Žurnalai",
     "baseUrl": "Pradinis URL",
     "identityServer": "Identifikavimo serveris:",
-    "matrixId": "„Matrix“ ID"
+    "matrixId": "„Matrix“ ID",
+    "unknownDevice": "Nežinomas įrenginys"
 }

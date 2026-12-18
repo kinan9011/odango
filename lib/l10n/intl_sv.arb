@@ -2678,5 +2678,9 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "join": "Gå med",
+    "unknownDevice": "Okänd enhet",
+    "createGroupAndInviteUsers": "Skapa en grupp och bjud in användare",
+    "groupCanBeFoundViaSearch": "Gruppen kan hittas genom sökning"
 }

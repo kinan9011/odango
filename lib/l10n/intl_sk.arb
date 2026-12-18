@@ -1256,5 +1256,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "confirmMatrixId": "Prosím potvrďte svoje Matrix ID pre odstránenie účtu."
+    "confirmMatrixId": "Prosím potvrďte svoje Matrix ID pre odstránenie účtu.",
+    "unknownDevice": "Neznáme zariadenie"
 }

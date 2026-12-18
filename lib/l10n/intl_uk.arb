@@ -2589,5 +2589,9 @@
     "@resetAccount": {
         "type": "String",
         "placeholders": {}
-    }
+    },
+    "join": "Приєднатись",
+    "unknownDevice": "Невідомий пристрій",
+    "createGroupAndInviteUsers": "Створити групу та запросити користувачів",
+    "groupCanBeFoundViaSearch": "Групу можна знайти через пошук"
 }

@@ -2443,5 +2443,8 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Dispositivo desconhecido",
+    "createGroupAndInviteUsers": "Criar um grupo e convidar pessoas",
+    "groupCanBeFoundViaSearch": "Grupos podem ser encontrados por pesquisa"
 }

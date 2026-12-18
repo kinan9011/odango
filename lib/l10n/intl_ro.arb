@@ -2175,5 +2175,6 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Dispozitiv necunoscut"
 }

@@ -2888,5 +2888,9 @@
             }
         }
     },
-    "spoiler": "Masqué"
+    "spoiler": "Masqué",
+    "join": "Rejoindre",
+    "unknownDevice": "Appareil inconnu",
+    "createGroupAndInviteUsers": "Créer un groupe et inviter des utilisateurs/trices",
+    "groupCanBeFoundViaSearch": "Le groupe peut être trouvé via la recherche"
 }

@@ -2850,5 +2850,9 @@
             }
         }
     },
-    "spoiler": "Spoiler"
+    "spoiler": "Spoiler",
+    "join": "Deelnemen",
+    "unknownDevice": "Onbekend apparaat",
+    "createGroupAndInviteUsers": "Maak groep en nodig personen uit",
+    "groupCanBeFoundViaSearch": "Groep kan gevonden worden via zoeken"
 }

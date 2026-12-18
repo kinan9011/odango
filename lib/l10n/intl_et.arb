@@ -2890,5 +2890,9 @@
             }
         }
     },
-    "spoiler": "Spoiler"
+    "spoiler": "Spoiler",
+    "join": "Liitu",
+    "unknownDevice": "Tundmatu seade",
+    "createGroupAndInviteUsers": "Lisa jututuba ja kutsu sinna kasutajaid",
+    "groupCanBeFoundViaSearch": "Jututuba on leitav otsinguga"
 }

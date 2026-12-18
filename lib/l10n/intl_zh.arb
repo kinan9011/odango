@@ -2887,5 +2887,9 @@
             }
         }
     },
-    "spoiler": "剧透"
+    "spoiler": "剧透",
+    "join": "加入",
+    "unknownDevice": "未知设备",
+    "createGroupAndInviteUsers": "创建群组并邀请用户",
+    "groupCanBeFoundViaSearch": "可通过搜索找到该群组"
 }

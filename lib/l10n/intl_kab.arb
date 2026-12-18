@@ -2332,5 +2332,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "join": "Ttekki",
+    "unknownDevice": "Ibenk arussin"
 }

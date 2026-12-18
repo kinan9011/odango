@@ -112,7 +112,7 @@ Future<String?> getDatabaseCipher(
   if (!PlatformInfos.canUseSecureStorage) {
     Logs().w('Secure storage not available. Database encryption disabled.');
     _sendNoEncryptionWarning(
-      'Run `snap connect fluffychat:password-manager-service` to enable it.',
+      'Run `snap connect odango:password-manager-service` to enable it.',
     );
     return null;
   }

@@ -2682,5 +2682,9 @@
     "biometricsDescription": "Za pomocą biometrycznego uwierzytelniania możesz odblokować aplikację za pomocą swojej twarzy lub odsisku palca. Możliwości zależą od twojego urządzenia.",
     "doubleTapToReact": "Podwójne dotknięcie, aby zareagować",
     "doubleTapToReactDescription": "Podwójne dotknięcie wiadomości reaguje zamiast zaznaczania tekstu",
-    "doubleTapReaction": "Reakcja podwójnego dotknięcia"
+    "doubleTapReaction": "Reakcja podwójnego dotknięcia",
+    "join": "Dołącz",
+    "unknownDevice": "Nieznane urządzenie",
+    "createGroupAndInviteUsers": "Utwórz grupę i zaproś użytkowników",
+    "groupCanBeFoundViaSearch": "Grupa może być znaleziona poprzez wyszukiwanie"
 }

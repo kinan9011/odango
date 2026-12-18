@@ -214,7 +214,7 @@ void main() {
         for (final path in files)
           if (path.endsWith('.dart') &&
               path != 'test/odango_rename_guard_test.dart' &&
-              (_read(path) ?? '').contains('package:odango/'))
+              (_read(path) ?? '').contains('package:fluffychat/'))
             path,
       ];
       expect(hits, isEmpty, reason: hits.take(20).join('\n'));

@@ -20,7 +20,9 @@ class SpoilerWidget extends StatelessWidget {
       ),
       child: Text(
         L10n.of(context).spoiler,
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+        style: Theme.of(
+          context,
+        ).textTheme.bodyLarge?.copyWith(color: Colors.white),
       ),
     );
   }

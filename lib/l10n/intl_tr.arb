@@ -2851,5 +2851,8 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Bilinmeyen aygıt",
+    "createGroupAndInviteUsers": "Bir grup oluşturun ve kullanıcıları davet edin",
+    "groupCanBeFoundViaSearch": "Grup, arama ile bulunabilir"
 }

@@ -2540,5 +2540,9 @@
             }
         }
     },
-    "download": "Scarica"
+    "download": "Scarica",
+    "join": "Unisciti",
+    "unknownDevice": "Dispositivo sconosciuto",
+    "createGroupAndInviteUsers": "Crea un gruppo e invita gli utenti",
+    "groupCanBeFoundViaSearch": "Il gruppo può essere cercato"
 }

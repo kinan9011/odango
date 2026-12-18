@@ -2403,5 +2403,8 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Ismeretlen eszköz",
+    "createGroupAndInviteUsers": "Hozzon létre egy csoportot és hívjon meg felhasználókat",
+    "groupCanBeFoundViaSearch": "A csoportokat kereséssel találhatja meg"
 }

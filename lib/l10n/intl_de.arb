@@ -2847,5 +2847,9 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "join": "Beitreten",
+    "unknownDevice": "Unbekanntes Gerät",
+    "createGroupAndInviteUsers": "Gruppe erstellen und Nutzer einladen",
+    "groupCanBeFoundViaSearch": "Gruppe kann über die Suche gefunden werden"
 }

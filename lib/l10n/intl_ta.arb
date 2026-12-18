@@ -2720,5 +2720,9 @@
     "loadingMessages": "செய்திகளை ஏற்றுகிறது...",
     "buildDoesNotSupportFirebase": "இந்த பில்ட் ஃபயர்பேச் முகில் மெசேசிங்கை ஆதரிக்காது.",
     "unableToRegisterDeviceForFirebase": "ஃபயர்பேச் முகில் மெசேசிங்கிற்கான சாதனத்தைப் பதிவு செய்ய முடியவில்லை.",
-    "unifiedPushDistributors": "ஒருங்கிணைந்த புச் விநியோகச்தர்கள்:"
+    "unifiedPushDistributors": "ஒருங்கிணைந்த புச் விநியோகச்தர்கள்:",
+    "join": "சேர்",
+    "unknownDevice": "தெரியாத சாதனம்",
+    "createGroupAndInviteUsers": "ஒரு குழுவை உருவாக்கி பயனர்களை அழைக்கவும்",
+    "groupCanBeFoundViaSearch": "தேடல் வழியாக குழுவை காணலாம்"
 }

@@ -2838,5 +2838,9 @@
     },
     "sharedLocation": "Lokasi yang dibagikan",
     "doYouAlsoWantToBlock": "Apakah Anda juga ingin memblokir pengguna ini?",
-    "declineAndBlock": "Tolak dan blokir"
+    "declineAndBlock": "Tolak dan blokir",
+    "join": "Bergabung",
+    "unknownDevice": "Perangkat tidak dikenal",
+    "createGroupAndInviteUsers": "Buat sebuah grup dan undang pengguna",
+    "groupCanBeFoundViaSearch": "Grup dapat dicari melalui pencarian"
 }
