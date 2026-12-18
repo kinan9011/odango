@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T19:13:40Z
+updated-at: 2026-12-18T19:13:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -52,4 +52,4 @@ claimed-at: 2026-12-18T19:13:40Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-18 19:13 · Kinan** — dispatcher: no open decisions. Assumption: build number stays +1 (2.12.0+1), per 'odango keeps its own build number' and current 1.0.0+1. Branch name by precedent PR #21: upstream-sync/2026-12-18. Transport: subagents (no Herdr).
