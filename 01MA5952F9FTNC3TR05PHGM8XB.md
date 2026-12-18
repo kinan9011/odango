@@ -33,10 +33,10 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:36:59Z
+updated-at: 2026-12-18T23:38:30Z
 updated-by: Kinan
-claimed-by: DZQ75T-83620
-claimed-at: 2026-12-18T19:13:40Z
+claimed-by: DZQ75T-684487
+claimed-at: 2026-12-18T23:38:30Z
 outcome-what: "Merged upstream FluffyChat 928081118 (v2.12.0) into odango, adapted to matrix SDK 20 typed ids, version 2.12.0+1; fix-now round restores the name fallback (UserId.localpartOrId, l10n.user in user_dialog) for an empty UserId.localpart at 8 sites"
 outcome-why: "odango was 117 upstream commits behind; keeps security and dependency fixes and Flutter 3.50.3 current; SDK 20 made localpart non-null and the merge dropped the fallbacks, so ids like @:server showed an empty name"
 outcome-resolves: "Branch upstream-sync/2026-12-18 pushed, local lint gate clean, empty-localpart fallback restored with a parametrised test. Checked concurrency (none: pure sync getter), error paths (malformed id no longer yields empty name), unusual input (@:server, @, empty string tested), permissions (none involved). PR, merge and release left to the user."
