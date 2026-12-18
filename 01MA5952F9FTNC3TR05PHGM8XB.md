@@ -25,7 +25,8 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T19:13:09Z
+updated-at: 2026-12-18T19:13:38Z
+updated-by: Kinan
 ---
 
 # Merge upstream FluffyChat 928081118 and release as 2.12.0
