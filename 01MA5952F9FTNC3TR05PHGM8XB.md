@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:48:10Z
+updated-at: 2026-12-18T23:48:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
@@ -110,3 +110,4 @@ back-count: 1
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/pages/chat_list/chat_list.dart:53 - class: own room-id regex rejects room-version-12 ids (no :server part), diverging from lib/utils/matrix_room_id.dart isMatrixRoomId which accepts them; example: openSpaceFromLink('!' + 43 base64 chars) returns silently at line 135, so joining/opening a v12 space via /rooms?spaceId= (chat.dart:463, public_room_dialog.dart:91) opens nothing; blame: 90eb083b43 (no HGM8XB); read
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/pages/chat/chat.dart:883-917 - class: async load with no mounted/generation check after awaits; example: leave the chat before room.getTimeline resolves - dispose() already ran with timeline==null, the late Timeline is assigned and its subscriptions never cancelled, and room.markUnread(false) clears the user's marked-unread flag after they left; two overlapping _getTimeline calls (setSendingClient + scrollToEventId reload) leak the first Timeline the same way; blame: 641343d5fe, baaf40f055 (no HGM8XB); read
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/pages/chat/chat.dart:1682-1687 - class: loop body uses the first item instead of the loop item, and a missing client returns success; example: multi-select redaction of events from bundled accounts A and B - event 2 is redacted via client of selectedEvents.first.senderId (A), gets M_FORBIDDEN and aborts the rest; if no client matches, 'return' ends the loop reported as success with remaining events unredacted; blame: ec7acc5385 (no HGM8XB); read
+- **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/pages/new_group/new_group.dart:107,131,139-150 and lib/pages/space_overview/space_overview.dart:258-280 - class: room created, then a follow-up step (postLoad/setSpaceChild, or 'Space not found' throw) fails with no rollback and no memory of the created id; example: create a group in a space while setSpaceChild fails on a network drop - error shown, button re-enabled, retry creates a second room, first is orphaned outside the space; same for addAnnouncementsRoom, where the action stays offered and each retry adds a duplicate announcements room; blame: 9fd85a8b58, 0f8c4e9ffb (no HGM8XB); read
