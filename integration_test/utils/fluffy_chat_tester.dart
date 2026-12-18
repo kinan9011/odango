@@ -118,8 +118,10 @@ extension type FluffyChatTester(WidgetTester tester) {
       finder = finder.at(index);
     }
 
-    // Page transitions and dialog barriers swallow gestures until they are gone:
-    if (finder.hitTestable().evaluate().isEmpty) {
+    // Page transitions and dialog barriers swallow gestures until they are
+    // gone. A row in a list is scrolled clear of the bars by _clearOfOverlays.
+    if (finder.hitTestable().evaluate().isEmpty &&
+        Scrollable.maybeOf(finder.evaluate().first) == null) {
       await waitFor(finder.hitTestable());
     }
     return finder;
