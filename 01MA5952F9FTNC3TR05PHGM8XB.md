@@ -32,7 +32,7 @@ commits:
   - 21172d986
   - 1041b8f90
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:30:08Z
+updated-at: 2026-12-18T23:30:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -101,3 +101,4 @@ back-count: 1
 - **2026-12-18 23:26 · Kinan** — model used: review lane (tier strong) = opus, passed explicitly. in-progress lane: inherited, see earlier note.
 - **2026-12-18 23:30 · Kinan** — review: done at 1041b8f90
 - **2026-12-18 23:30 · Kinan** — review: fix-now: restore the name fallback dropped with SDK 20's non-null UserId.localpart. An empty localpart (id like @:server) gives an empty name at search_result_widgets.dart, invitation_selection_view.dart x2, key_verification_dialog.dart, new_private_chat_view.dart, profile_view.dart x2 and user_dialog.dart:100. Fall back to the full id, or l10n.user in user_dialog, when localpart is empty.
+- **2026-12-18 23:30 · Kinan** — model used: in-progress fix-now round (review sent back, count 1) = sonnet, passed explicitly (tier cheap).
