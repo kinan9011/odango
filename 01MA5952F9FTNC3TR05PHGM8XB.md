@@ -32,7 +32,7 @@ commits:
   - 21172d986
   - 1041b8f90
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:30:44Z
+updated-at: 2026-12-18T23:36:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -102,3 +102,4 @@ back-count: 1
 - **2026-12-18 23:30 · Kinan** — review: done at 1041b8f90
 - **2026-12-18 23:30 · Kinan** — review: fix-now: restore the name fallback dropped with SDK 20's non-null UserId.localpart. An empty localpart (id like @:server) gives an empty name at search_result_widgets.dart, invitation_selection_view.dart x2, key_verification_dialog.dart, new_private_chat_view.dart, profile_view.dart x2 and user_dialog.dart:100. Fall back to the full id, or l10n.user in user_dialog, when localpart is empty.
 - **2026-12-18 23:30 · Kinan** — model used: in-progress fix-now round (review sent back, count 1) = sonnet, passed explicitly (tier cheap).
+- **2026-12-18 23:36 · Kinan** — fix-now round: UserId is an extension type on String in SDK 20; localpart is '' (not null) for ids with no localpart, so the old '?? userId' cannot be restored literally. Added UserId.localpartOrId (lib/utils/matrix_sdk_extensions/user_id_extension.dart) used at 7 sites; user_dialog.dart:100 uses l10n.user inline. Sibling grep over 'git diff main...HEAD -- lib | grep localpart': input_bar.dart:187 and client_chooser_button.dart:130 were '!' before (no fallback lost), left alone. settings_view.dart:216/318 and search_filter_sheet.dart:117 still carry '?? userId' (untouched upstream-side, id there is not a UserId). Test: test/user_id_extension_test.dart (4 cases). Skipped the full suite; ran 10 test files touching the changed views, 137 pass.
