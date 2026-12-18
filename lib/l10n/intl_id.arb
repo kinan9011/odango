@@ -296,11 +296,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "directChats": "Chat Langsung",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "devices": "Perangkat",
     "@devices": {
         "type": "String",
@@ -1069,11 +1064,6 @@
     },
     "unknownEncryptionAlgorithm": "Algoritma enkripsi tidak dikenal",
     "@unknownEncryptionAlgorithm": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "unknownDevice": "Perangkat tidak dikenal",
-    "@unknownDevice": {
         "type": "String",
         "placeholders": {}
     },
@@ -1961,10 +1951,8 @@
     "roomUpgradeDescription": "Percakapannya akan dibuat ulang dengan versi ruangan yang baru. Semua anggota akan diberi tahu bahwa mereka harus ganti ke percakapan yang baru. Kamu bisa mempelajari lebih lanjut tentang versi ruangan di https://spec.matrix.org/latest/rooms/",
     "pleaseEnterANumber": "Silakan masukkan angka lebih dari 0",
     "kickUserDescription": "Pengguna ini dikeluarkan dari percakapan tetapi tidak dicekal. Dalam percakapan publik, penggunanya dapat bergabung ulang kapan pun.",
-    "groupCanBeFoundViaSearch": "Grup dapat dicari melalui pencarian",
     "groupName": "Nama grup",
     "wrongRecoveryKey": "Maaf... ini sepertinya bukan kunci pemulihan yang benar.",
-    "addChatOrSubSpace": "Tambahkan percakapan atau subspace",
     "pleaseChooseAStrongPassword": "Silakan pilih kata sandi yang kuat",
     "joinSpace": "Bergabung ke space",
     "acceptedKeyVerification": "{sender} menerima verifikasi kunci",
@@ -2025,7 +2013,6 @@
     },
     "passwordIsWrong": "Kata sandi yang kamu masukkan salah",
     "searchChatsRooms": "Cari #percakapan, @pengguna...",
-    "createGroupAndInviteUsers": "Buat sebuah grup dan undang pengguna",
     "pleaseEnterYourCurrentPassword": "Silakan masukkan kata sandimu saat ini",
     "passwordsDoNotMatch": "Kata sandi tidak cocok",
     "sendTypingNotificationsDescription": "Anggota lain dalam percakapan dapat melihat ketika kamu sedang mengetik sebuah pesan baru.",
@@ -2148,11 +2135,6 @@
     "sendCanceled": "Pengiriman dibatalkan",
     "noChatsFoundHere": "Belum ada chat di sini. Mulai chat baru dengan seseorang menggunakan tombol di bawah. ⤵️",
     "markAsUnread": "Tandai sebagai belum dibaca",
-    "goToSpace": "Pergi ke space: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
-    },
     "changeTheChatPermissions": "Ubah perizinan chat",
     "changeTheCanonicalRoomAlias": "Ubah alamat chat publik utama",
     "changeTheVisibilityOfChatHistory": "Ubah keterlihatan riwayat chat",
@@ -2473,7 +2455,6 @@
     "signUpGreeting": "FluffyChat terdesentralisasi! Pilih server tempat Anda ingin membuat akun dan mari kita mulai!",
     "signInGreeting": "Anda sudah memiliki akun di Matrix? Selamat datang kembali! Pilih homeserver Anda dan masuk.",
     "theProcessWasCanceled": "Proses dibatalkan.",
-    "join": "Bergabung",
     "searchOrEnterHomeserverAddress": "Cari atau masukkan alamat homeserver",
     "matrixId": "Matrix ID",
     "setPowerLevel": "Atur level kekuasaan",

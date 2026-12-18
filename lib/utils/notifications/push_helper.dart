@@ -92,8 +92,10 @@ Future<void> pushHelper(
         body: l10n.openAppToReadMessages,
         notificationDetails: NotificationDetails(
           iOS: DarwinNotificationDetails(
+            sound: 'notification.caf',
             threadIdentifier:
                 '${notification.clientName}_${notification.roomId}',
+            categoryIdentifier: 'message',
           ),
           android: AndroidNotificationDetails(
             AppConfig.pushNotificationsChannelId,
@@ -108,6 +110,7 @@ Future<void> pushHelper(
             shortcutId: notification.roomId,
             category: AndroidNotificationCategory.message,
             groupKey: notification.clientName,
+            visibility: .private,
           ),
         ),
       );
@@ -282,39 +285,12 @@ Future<void> _tryPushHelper(
 
   final roomName = event.room.safeLocalizedDisplayname(MatrixLocals(l10n));
 
-  final notificationGroupId = event.room.isDirectChat
-      ? 'directChats'
-      : 'groupChats';
-  final groupName = event.room.isDirectChat ? l10n.directChats : l10n.groups;
-
-  final messageRooms = AndroidNotificationChannelGroup(
-    notificationGroupId,
-    groupName,
-  );
-  final roomsChannel = AndroidNotificationChannel(
-    event.room.id,
-    roomName,
-    groupId: notificationGroupId,
-  );
-
-  await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >()
-      ?.createNotificationChannelGroup(messageRooms);
-  await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >()
-      ?.createNotificationChannel(roomsChannel);
-
   final sound = event.room.notificationSound;
   var channelId = AppConfig.pushNotificationsChannelId;
   if (sound == RoomNotificationSound.silent) {
     final silentChannel = AndroidNotificationChannel(
       notificationChannelId(event.room.id, sound),
       roomName,
-      groupId: notificationGroupId,
       importance: Importance.high,
       playSound: false,
     );
@@ -362,6 +338,7 @@ Future<void> _tryPushHelper(
     priority: Priority.max,
     silent: silent,
     groupKey: client.clientName,
+    visibility: .private,
     actions: switch (event.type) {
       EventTypes.Message ||
       EventTypes.Encrypted ||
@@ -398,8 +375,10 @@ Future<void> _tryPushHelper(
       ? await client.getIosNotificationAvatar(event.room.avatar)
       : null;
   final iOSPlatformChannelSpecifics = DarwinNotificationDetails(
+    sound: 'notification.caf',
     threadIdentifier: '${notification.clientName}_${notification.roomId}',
     presentSound: !silent,
+    categoryIdentifier: 'message',
     attachments: iOSAttachmentPath == null
         ? null
         : [
@@ -491,6 +470,7 @@ Future<void> updateSummaryNotification({
         ),
         autoCancel: false,
         silent: true,
+        visibility: .private,
       ),
     ),
   );
@@ -602,79 +582,5 @@ Future<void> _showIncomingCall(Event event, L10n l10n) async {
       await FlutterCallkitIncoming.endCall(params.id);
       break;
     }
-  }
-}
-
-Future<void> cancelNotificationsOnSync(
-  SyncUpdate syncUpdate,
-  String clientName,
-  String userId,
-  L10n l10n,
-  FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
-) async {
-  final newReadRoomIds =
-      syncUpdate.rooms?.join?.entries
-          .where(
-            (entry) =>
-                (entry.value.ephemeral?.any(
-                      (event) =>
-                          event.type == 'm.receipt' &&
-                          event.content.values.any(
-                            (value) =>
-                                value is Map<String, Object?> &&
-                                (value
-                                            .tryGetMap<String, Object?>(
-                                              'm.read',
-                                            )
-                                            ?.keys
-                                            .contains(userId) ==
-                                        true ||
-                                    value
-                                            .tryGetMap<String, Object?>(
-                                              'm.read.private',
-                                            )
-                                            ?.keys
-                                            .contains(userId) ==
-                                        true),
-                          ),
-                    ) ??
-                    false) &&
-                entry.value.unreadNotifications?.notificationCount == 0,
-          )
-          .map((entry) => entry.key)
-          .toSet() ??
-      {};
-  if (newReadRoomIds.isEmpty) return;
-
-  List<ActiveNotification>? activeNotifications;
-
-  for (final roomId in newReadRoomIds) {
-    if (PlatformInfos.isMacOS || PlatformInfos.isIOS || PlatformInfos.isWeb) {
-      activeNotifications ??= await flutterLocalNotificationsPlugin
-          .getActiveNotifications();
-      for (final notification in activeNotifications) {
-        final payload = FluffyChatPushPayload.fromString(
-          notification.payload ?? '',
-        );
-        if (payload.clientName != clientName || payload.roomId != roomId) {
-          continue;
-        }
-        final id = notification.id;
-        // TODO: notifications from NSE have no id. How to clean them up?
-        if (id == null) continue;
-        await flutterLocalNotificationsPlugin.cancel(id: id);
-      }
-      continue;
-    }
-    final id = '${clientName}_$roomId'.hashCode;
-    await flutterLocalNotificationsPlugin.cancel(id: id);
-  }
-
-  if (PlatformInfos.isAndroid) {
-    await updateSummaryNotification(
-      clientName: clientName,
-      flutterLocalNotificationsPlugin: flutterLocalNotificationsPlugin,
-      l10n: l10n,
-    );
   }
 }

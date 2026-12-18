@@ -60,7 +60,14 @@ class CallOverlay extends StatelessWidget {
                       onDidRemovePage: (_) {
                         Matrix.of(context).activeCallRoomId.value = null;
                       },
-                      pages: [MaterialPage(child: CallPage(roomId: roomId))],
+                      pages: [
+                        MaterialPage(
+                          child: CallPage(
+                            key: ValueKey(roomId),
+                            roomId: roomId,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

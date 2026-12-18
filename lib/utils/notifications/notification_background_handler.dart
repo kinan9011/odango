@@ -172,9 +172,9 @@ Future<void> notificationTap(
       Logs().v('Open room from notification tap', roomId);
       await client.roomsLoading;
       await client.accountDataLoading;
-      if (client.getRoomById(roomId) == null) {
+      if (client.getRoomById(RoomId(roomId)) == null) {
         await client
-            .waitForRoomInSync(roomId)
+            .waitForRoomInSync(RoomId(roomId))
             .timeout(const Duration(seconds: 30));
       }
       router.go('/rooms/$roomId?client=${client.clientName}');
@@ -192,7 +192,7 @@ Future<void> notificationTap(
       await client.roomsLoading;
       await client.accountDataLoading;
       await client.userDeviceKeysLoading;
-      final room = client.getRoomById(roomId);
+      final room = client.getRoomById(RoomId(roomId));
       if (room == null) {
         throw Exception(
           'Selected notification with action but unknown room $roomId',
@@ -230,3 +230,34 @@ Future<void> notificationTap(
 }
 
 enum FluffyChatNotificationActions { markAsRead, reply, mute, open, enterCall }
+
+/// iOS needs [foreground] because it suspends the app before the action ran.
+DarwinNotificationCategory messageNotificationCategory(
+  L10n l10n, {
+  bool foreground = false,
+}) {
+  final options = {if (foreground) DarwinNotificationActionOption.foreground};
+  return DarwinNotificationCategory(
+    'message',
+    options: {DarwinNotificationCategoryOption.hiddenPreviewShowTitle},
+    actions: [
+      DarwinNotificationAction.text(
+        FluffyChatNotificationActions.reply.name,
+        l10n.reply,
+        buttonTitle: l10n.reply,
+        placeholder: l10n.writeAMessage,
+        options: options,
+      ),
+      DarwinNotificationAction.plain(
+        FluffyChatNotificationActions.markAsRead.name,
+        l10n.markAsRead,
+        options: options,
+      ),
+      DarwinNotificationAction.plain(
+        FluffyChatNotificationActions.mute.name,
+        l10n.mute,
+        options: options,
+      ),
+    ],
+  );
+}

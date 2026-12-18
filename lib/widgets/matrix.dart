@@ -638,7 +638,13 @@ class MatrixState extends State<Matrix> {
             defaultActionName: FluffyChatNotificationActions.open.name,
           ),
           windows: ClientManager.windowsNotificationSettings,
-          macOS: const DarwinInitializationSettings(),
+          macOS: DarwinInitializationSettings(
+            notificationCategories: [
+              messageNotificationCategory(
+                await lookupL10n(PlatformDispatcher.instance.locale),
+              ),
+            ],
+          ),
           iOS: const DarwinInitializationSettings(),
           android: const AndroidInitializationSettings('notifications_icon'),
         ),
@@ -655,6 +661,24 @@ class MatrixState extends State<Matrix> {
           );
         },
       );
+      // A tap or action on a notification may have launched the app:
+      FlutterLocalNotificationsPlugin()
+          .getNotificationAppLaunchDetails()
+          .then((details) {
+            final response = details?.notificationResponse;
+            if (details?.didNotificationLaunchApp != true || response == null) {
+              return null;
+            }
+            return notificationTap(
+              response,
+              clients: widget.clients,
+              router: FluffyChatApp.router,
+              l10n: null,
+            );
+          })
+          .catchError(
+            (e, s) => Logs().w('Unable to handle launch notification', e, s),
+          );
     }
 
     for (final c in widget.clients) {

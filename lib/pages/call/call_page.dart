@@ -24,6 +24,7 @@ import 'package:odango/widgets/avatar.dart';
 import 'package:odango/widgets/future_loading_dialog.dart';
 import 'package:odango/widgets/matrix.dart';
 import 'package:odango/widgets/view_model_builder.dart';
+import 'package:matrix/matrix.dart';
 
 class CallPage extends StatelessWidget {
   final String roomId;
@@ -32,7 +33,7 @@ class CallPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId)!;
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId))!;
     final mini = Matrix.of(context).callPosition.value != .fullScreen;
     final tileSize = FluffyThemes.isColumnMode(context) ? 256.0 : 128.0;
     return ViewModelBuilder(

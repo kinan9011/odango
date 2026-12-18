@@ -53,16 +53,17 @@ class _PublicRoomDialogState extends State<PublicRoomDialog> {
       context: context,
       future: () async {
         if (chunk != null &&
-            client.getRoomById(chunk.roomId) != null &&
-            client.getRoomById(chunk.roomId)?.membership != Membership.leave) {
+            client.getRoomById(RoomId(chunk.roomId)) != null &&
+            client.getRoomById(RoomId(chunk.roomId))?.membership !=
+                Membership.leave) {
           return chunk.roomId;
         }
         final roomId = chunk != null && knock
             ? await client.knockRoom(chunk.roomId, via: via)
             : await client.joinRoom(roomAlias ?? chunk!.roomId, via: via);
 
-        if (!knock && client.getRoomById(roomId) == null) {
-          await client.waitForRoomInSync(roomId);
+        if (!knock && client.getRoomById(RoomId(roomId)) == null) {
+          await client.waitForRoomInSync(RoomId(roomId));
         }
         return roomId;
       },
@@ -70,7 +71,7 @@ class _PublicRoomDialogState extends State<PublicRoomDialog> {
     final roomId = result.result;
     if (roomId == null) return;
     if (!context.mounted) return;
-    if (knock && client.getRoomById(roomId) == null) {
+    if (knock && client.getRoomById(RoomId(roomId)) == null) {
       Navigator.of(context).pop<bool>(true);
       await showOkAlertDialog(
         context: context,
@@ -84,7 +85,7 @@ class _PublicRoomDialogState extends State<PublicRoomDialog> {
     Navigator.of(context).pop<bool>(true);
     // don't open the room if the joined room is a space
     if (chunk?.roomType != 'm.space' &&
-        !client.getRoomById(result.result!)!.isSpace) {
+        !client.getRoomById(RoomId(result.result!))!.isSpace) {
       context.go('/rooms/$roomId');
     } else {
       context.go('/rooms?spaceId=$roomId');

@@ -248,8 +248,7 @@ abstract class FluffyThemes {
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         strokeCap: StrokeCap.round,
-        color: colorScheme.primary,
-        refreshBackgroundColor: colorScheme.primaryContainer,
+        circularTrackColor: colorScheme.primaryContainer,
       ),
       snackBarTheme: isColumnMode
           ? SnackBarThemeData(

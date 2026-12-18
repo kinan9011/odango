@@ -50,7 +50,25 @@ extension type FluffyChatTester(WidgetTester tester) {
     final end = DateTime.now().add(timeout);
     while (object.toFinder().evaluate().isEmpty) {
       if (DateTime.now().isAfter(end)) {
-        throw Exception('⏱️ Timed out waiting for "$object"!');
+        throw Exception('⏱️ Timed out waiting for "${object.describe()}"!');
+      }
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+  }
+
+  Future<void> waitUntilGone(
+    Object object, {
+    Duration timeout = const Duration(seconds: 30),
+  }) async {
+    _print(
+      '👻 Waiting until "${object.describe()}" is gone (${timeout.inSeconds}s)',
+    );
+    final end = DateTime.now().add(timeout);
+    while (object.toFinder().evaluate().isNotEmpty) {
+      if (DateTime.now().isAfter(end)) {
+        throw Exception(
+          '⏱️ Timed out waiting for "${object.describe()}" to disappear!',
+        );
       }
       await tester.pump(const Duration(milliseconds: 500));
     }
@@ -89,15 +107,20 @@ extension type FluffyChatTester(WidgetTester tester) {
     if (finder.evaluate().length > 1) {
       if (index == null) {
         throw Exception(
-          '⚠️ Found ${finder.evaluate().length} "$object" objects. Please specify an index!',
+          '⚠️ Found ${finder.evaluate().length} "${object.describe()}" objects. Please specify an index!',
         );
       }
       if (finder.evaluate().length <= index) {
         throw Exception(
-          '⚠️ Found ${finder.evaluate().length} "$object" objects. So index $index does not exist!',
+          '⚠️ Found ${finder.evaluate().length} "${object.describe()}" objects. So index $index does not exist!',
         );
       }
       finder = finder.at(index);
+    }
+
+    // Page transitions and dialog barriers swallow gestures until they are gone:
+    if (finder.hitTestable().evaluate().isEmpty) {
+      await waitFor(finder.hitTestable());
     }
     return finder;
   }
@@ -157,6 +180,8 @@ extension type FluffyChatTester(WidgetTester tester) {
     _print('⌨️ Enter "$text" into "${_describe(object)}"');
     await tester.enterText(finder, text);
     FocusManager.instance.primaryFocus?.unfocus();
+    // Otherwise the next enterText into the same field won't reconnect the keyboard:
+    tester.binding.focusedEditable = null;
     if (pumpAndSettle) await tester.pumpAndSettle();
   }
 
@@ -176,6 +201,11 @@ extension type FluffyChatTester(WidgetTester tester) {
 }
 
 extension on Object {
+  String describe() => switch (this) {
+    final Finder finder => finder.describeMatch(Plurality.one),
+    _ => toString(),
+  };
+
   Finder toFinder() => switch (this) {
     final Finder finder => finder,
     final String string => find.text(string),
@@ -194,7 +224,11 @@ extension StartTest on WidgetTester {
     binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     // The router is static and keeps the page the flow before ended on.
     FluffyChatApp.router.go('/');
+    final flutterTestOnError = FlutterError.onError;
     app.main(['integration_test']);
+    // The app forwards Flutter errors to its zone, which makes flutter_test
+    // hang after a failed test instead of reporting it:
+    FlutterError.onError = flutterTestOnError;
     final tester = FluffyChatTester(this);
     await tester.waitFor(Matrix);
     final clients = state<MatrixState>(find.byType(Matrix)).widget.clients;

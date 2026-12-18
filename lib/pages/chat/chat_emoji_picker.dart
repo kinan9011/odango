@@ -154,7 +154,7 @@ class _ChatEmojiPickerState extends State<ChatEmojiPicker>
                 ),
               ],
             )
-          : null,
+          : const SizedBox.shrink(),
     );
   }
 }

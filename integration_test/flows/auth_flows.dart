@@ -76,12 +76,31 @@ extension AuthFlows on FluffyChatTester {
 
   Future<void> logout() async {
     await ensureLoggedIn();
+    await logoutActiveAccount();
+    await waitFor('Sign in');
+  }
+
+  Future<void> logoutActiveAccount() async {
     await tapOn(Key('accounts_and_settings_buttons'));
     await tapOn(find.widgetWithText(PopupMenuItem<Object>, 'Settings'));
     await scrollUntilVisible('Logout');
     await tapOn('Logout');
     await tapOn(Key('ok_cancel_alert_dialog_ok_button'));
-    await waitFor('Sign in');
+  }
+
+  Future<void> addAccount({
+    required String username,
+    required String password,
+  }) async {
+    await tapOn(Key('accounts_and_settings_buttons'));
+    await tapOn('Add account');
+    await login(username: username, password: password);
+    await initCryptoIdentity(username: username);
+  }
+
+  Future<void> switchAccount(String username) async {
+    await tapOn(Key('accounts_and_settings_buttons'));
+    await tapOn(Key('switch_account_$username'));
   }
 
   Future<void> skipNoNotificationsDialog() async {

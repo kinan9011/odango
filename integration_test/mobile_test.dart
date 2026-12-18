@@ -8,6 +8,7 @@ import 'package:integration_test/integration_test.dart';
 
 import 'flows/auth_flows.dart';
 import 'flows/basic_messaging.dart';
+import 'flows/chat_details.dart';
 import 'flows/chat_flows.dart';
 import 'flows/chat_list_flows.dart';
 import 'flows/composer_flows.dart';

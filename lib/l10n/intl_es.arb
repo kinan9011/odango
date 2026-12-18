@@ -1111,11 +1111,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "unknownDevice": "Dispositivo desconocido",
-    "@unknownDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "unknownEncryptionAlgorithm": "Algoritmo de cifrado desconocido",
     "@unknownEncryptionAlgorithm": {
         "type": "String",
@@ -1336,11 +1331,6 @@
     },
     "iHaveClickedOnLink": "He hecho clic en el enlace",
     "@iHaveClickedOnLink": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "directChats": "Chat directo",
-    "@directChats": {
         "type": "String",
         "placeholders": {}
     },
@@ -1825,7 +1815,7 @@
             }
         }
     },
-    "confirmEventUnpin": "¿Seguro que quiere desfijar permanentemente el evento?",
+    "confirmEventUnpin": "¿Seguro que desea des fijar permanentemente el evento?",
     "youInvitedUser": "📩 Usted invitó a {user}",
     "@youInvitedUser": {
         "placeholders": {
@@ -2045,8 +2035,6 @@
     },
     "deletePushRuleCanNotBeUndone": "Si eliminas este ajuste de notificación, esto no se puede deshacer.",
     "more": "Más",
-    "groupCanBeFoundViaSearch": "Los grupos se pueden encontrar buscando",
-    "addChatOrSubSpace": "Añadir chat o sub espacio",
     "sendRoomNotifications": "Mandar notificación @sala",
     "changeTheChatPermissions": "Cambiar los permisos de chat",
     "setWallpaper": "Poner fondo",
@@ -2113,7 +2101,6 @@
     },
     "searchChatsRooms": "Buscar #chats, @usuarios...",
     "groupName": "Nombre de grupo",
-    "createGroupAndInviteUsers": "Crear un grupo e invitar usuarios",
     "databaseMigrationTitle": "La base de datos está optimizada",
     "searchForUsers": "Buscar @usuarios...",
     "gallery": "Galería",
@@ -2276,11 +2263,6 @@
                 "type": "String"
             }
         }
-    },
-    "goToSpace": "Ir al espacio: {space}",
-    "@goToSpace": {
-        "type": "String",
-        "space": {}
     },
     "oneOfYourDevicesIsNotVerified": "Uno de tus dispositivos no está verificado",
     "noticeChatBackupDeviceVerification": "Nota: Cuando conectas todos tus dispositivos a la copia de seguridad del chat, son verificados automáticamente.",
@@ -2482,7 +2464,6 @@
     "signUpGreeting": "¡FluffyChat está descentralizado! ¡Selecciona un servidor donde quieres crear tu cuenta y sigamos!",
     "signInGreeting": "¿Ya tienes una cuenta en Matrix? ¡Bienvenido de nuevo! Selecciona tu servidor e inicia sesión.",
     "theProcessWasCanceled": "El proceso se ha cancelado.",
-    "join": "Unirse",
     "searchOrEnterHomeserverAddress": "Buscar o pon la dirección de tu servidor local",
     "matrixId": "Matrix ID",
     "setPowerLevel": "Establecer nivel de poder",
@@ -2544,7 +2525,7 @@
             }
         }
     },
-    "editImage": "Esitar imagen",
+    "editImage": "Editar imagen",
     "@editImage": {
         "type": "String",
         "placeholders": {}
@@ -2868,6 +2849,17 @@
                 "type": "String"
             },
             "nameOrAlias": {
+                "type": "String"
+            }
+        }
+    },
+    "senderMessage": "{sender}:{message}",
+    "@senderMessage": {
+        "placeholders": {
+            "sender": {
+                "type": "String"
+            },
+            "message": {
                 "type": "String"
             }
         }

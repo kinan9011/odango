@@ -184,7 +184,8 @@ enum AppSettings<T> {
   fallbackLiveKitInstance<String>(
     'com.swovo.odango.fallback_live_kit_instance',
     '',
-  );
+  ),
+  roomCreationMaxInvite<int>('com.swovo.odango.room_creation_max_invite', 10);
 
   final String key;
   final T _defaultValue;

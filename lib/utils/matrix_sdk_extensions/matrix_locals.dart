@@ -390,7 +390,7 @@ class MatrixLocals extends MatrixLocalizations {
 
   @override
   String startedAPoll(String senderName) =>
-      '${inlineName(senderName)} started a poll';
+      l10n.startedAPoll(inlineName(senderName));
 
   @override
   String get pollHasBeenEnded => l10n.pollHasBeenEnded;

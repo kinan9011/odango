@@ -40,7 +40,7 @@ class InvitationSelectionView extends StatelessWidget {
     final l10n = L10n.of(context);
     final room = Matrix.of(
       context,
-    ).client.getRoomById(controller.widget.roomId);
+    ).client.getRoomById(RoomId(controller.widget.roomId));
     if (room == null) {
       return SettingsScaffold(
         title: l10n.oopsSomethingWentWrong,
