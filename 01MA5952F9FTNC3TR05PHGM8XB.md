@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T19:22:29Z
+updated-at: 2026-12-18T19:26:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-18T19:13:40Z
 
 ## Definition of Done
 
-- [ ] Branch contains upstream commits up to 928081118 (git merge-base --is-ancestor 928081118 HEAD succeeds); merge commit message starts with 'chore: merge upstream FluffyChat'
+- [x] Branch contains upstream commits up to 928081118 (git merge-base --is-ancestor 928081118 HEAD succeeds); merge commit message starts with 'chore: merge upstream FluffyChat'
+  proof: git merge-base --is-ancestor 928081118 HEAD ok; merge commit fcdbc01ec 'chore: merge upstream FluffyChat 928081118'
 - [ ] Every odango feature on main still works: conflicts resolved in favour of odango changes where both touch the same behaviour, no odango file deleted by the merge unless upstream removed the same thing
 - [ ] pubspec.yaml version is 2.12.0+<odango build number>; pubspec.lock regenerated and up to date (decision user 2026-12-18)
 - [ ] CI lint gate from CLAUDE.md passes: dart format, flutter analyze, dart_code_linter analyze/check-unused-code/check-unused-files/check-unused-l10n, license_checker
