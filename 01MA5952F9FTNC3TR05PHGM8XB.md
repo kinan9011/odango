@@ -1,7 +1,7 @@
 ---
 id: 01MA5952F9FTNC3TR05PHGM8XB
 title: Merge upstream FluffyChat 928081118 and release as 2.12.0
-status: in-progress
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -31,14 +31,15 @@ commits:
   - a287ea140
   - 21172d986
   - 1041b8f90
+  - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:36:32Z
+updated-at: 2026-12-18T23:36:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
-outcome-what: "Merged upstream FluffyChat 928081118 (v2.12.0) into odango, adapted to matrix SDK 20 typed ids, version 2.12.0+1"
-outcome-why: odango was 117 upstream commits behind; keeps security and dependency fixes and Flutter 3.50.3 current
-outcome-resolves: "Branch upstream-sync/2026-12-18 pushed, local lint gate clean, full flutter test has no new failures vs main, CI run 50402892238 green on all jobs. PR, merge and release left to the user."
+outcome-what: "Merged upstream FluffyChat 928081118 (v2.12.0) into odango, adapted to matrix SDK 20 typed ids, version 2.12.0+1; fix-now round restores the name fallback (UserId.localpartOrId, l10n.user in user_dialog) for an empty UserId.localpart at 8 sites"
+outcome-why: "odango was 117 upstream commits behind; keeps security and dependency fixes and Flutter 3.50.3 current; SDK 20 made localpart non-null and the merge dropped the fallbacks, so ids like @:server showed an empty name"
+outcome-resolves: "Branch upstream-sync/2026-12-18 pushed, local lint gate clean, empty-localpart fallback restored with a parametrised test. Checked concurrency (none: pure sync getter), error paths (malformed id no longer yields empty name), unusual input (@:server, @, empty string tested), permissions (none involved). PR, merge and release left to the user."
 review-summary: "Merges upstream FluffyChat 928081118 (117 commits) into odango as merge fcdbc01ec, then five follow-up commits. The merge took odango's side in every conflicted odango view (chat list, timeline, new group, send dialog, redesigned pickers/sheets) and pulled in upstream's notification work (iOS/macOS reply-markRead-mute categories, desktop avatars, web actions, launch-from-notification handling, cancel-on-sync moved to its own file and now also clearing left rooms), MSC4140 delayed leave for calls with Android Telecom speaker routing, spoiler image/video rendering, and a snap guard that turns off DB encryption instead of crashing when the password-manager plug is missing. Odango's silent per-room Android channel survives; only the unused per-room and group channels upstream dropped are gone (and are deleted on startup). ffb04645e adapts odango code to matrix SDK 20 typed ids (RoomId/UserId/EventId wraps, about 600 sites); the 73 'ignore_for_file: invalid_use_of_internal_member' lines are all in test/ fixtures that build Room/Event through SDK-20 @internal members, none in lib/. No package:fluffychat import is left except the guard test's literal. logout_cleanup, bidi helpers and live-share code are unchanged apart from id wraps. The only file deleted versus the branch point is ios/Gemfile.lock, which upstream deleted too. Version is 2.12.0+1. CI run 50402892238 on 21172d986 is green on all 11 jobs; HEAD 1041b8f90 differs from it only by reverting the 2-line temporary push trigger in integrate.yaml."
 review-gaps: |-
   note: edge: fix-now: SDK 20 UserId.localpart is never null, so the 8 dropped `?? userId` / `?? l10n.user` fallbacks (search_result_widgets.dart, invitation_selection_view.dart x2, key_verification_dialog.dart, new_private_chat_view.dart, profile_view.dart x2, user_dialog.dart:100) now show an empty name for an id like `@:server`. Fall back when localpart is empty.
