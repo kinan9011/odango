@@ -1,7 +1,7 @@
 ---
 id: 01MA5952F9FTNC3TR05PHGM8XB
 title: Merge upstream FluffyChat 928081118 and release as 2.12.0
-status: in-progress
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,12 +23,22 @@ tags:
   - upstream-sync
 blocked-by: []
 related: []
-commits: []
+commits:
+  - fcdbc01ec
+  - ffb04645e
+  - 4e1a749aa
+  - 222fe34b2
+  - a287ea140
+  - 21172d986
+  - 1041b8f90
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:25:12Z
+updated-at: 2026-12-18T23:25:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
+outcome-what: "Merged upstream FluffyChat 928081118 (v2.12.0) into odango, adapted to matrix SDK 20 typed ids, version 2.12.0+1"
+outcome-why: odango was 117 upstream commits behind; keeps security and dependency fixes and Flutter 3.50.3 current
+outcome-resolves: "Branch upstream-sync/2026-12-18 pushed, local lint gate clean, full flutter test has no new failures vs main, CI run 50402892238 green on all jobs. PR, merge and release left to the user."
 ---
 
 # Merge upstream FluffyChat 928081118 and release as 2.12.0
