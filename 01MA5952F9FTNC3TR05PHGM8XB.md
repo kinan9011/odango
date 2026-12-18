@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:48:22Z
+updated-at: 2026-12-18T23:48:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
@@ -116,3 +116,4 @@ back-count: 1
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/widgets/adaptive_dialogs/public_room_dialog.dart:130-136 - class: room alias passed where a room id is expected; example: matrix.to link to #room:server whose alias is not in the public directory - _search throws, resolved is null, reportRoom(RoomId('#room:server')) is rejected by the server so the room cannot be reported (alias never resolved via getRoomIdByAlias); HGM8XB ffb04645e only added the RoomId() wrap, same input reached it before; blame logic: d39e149a04; read
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/utils/notifications/push_helper.dart:187 - class: null-assert on state that a swallowed timeout leaves unset; example: clearing push in the background isolate for a client that never synced - oneShotSync times out after 8s, catchError swallows it, client.onSync.value! throws, stale notifications stay and the push handler errors; blame: ceb1331b0b, a928ecec1e (no HGM8XB); read
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/utils/notifications/show_local_notification.dart:189-191 - class: platform-specific work done on every platform without cleanup; example: on Linux/Windows every notification in a room with an avatar runs getIosNotificationAvatar (notification_avatar_extension.dart:44-48), copying the avatar into the temp dir and never deleting it; a copy failure is uncaught and drops the notification; blame: 1d3dcefedc (no HGM8XB); read
+- **2026-12-18 23:48 · Kinan** — hunt report: 9 findings, 0 change, 9 pre-existing, all as bughunt notes on HGM8XB; SDK 20 typed-id wraps, localpartOrId fix, macOS init guard, translation restores and CI revert hold up | first hunt at 748aa61c1: 65 lib modules read whole (diffs of ffb04645e, 4e1a749aa, 748aa61c1 reviewed first), all .arb files checked for JSON/keys/placeholders, integrate.yaml and prepare_integration_test.sh read; test/, integration_test/ and graphify-out/ files only read as diff, not whole | nothing run: no flutter test or analyze in the worktree, every finding confirmed by reading code and matrix-20.0.0 SDK source; upstream merge fcdbc01ec does not name the ticket so its conflict resolutions outside these files were not hunted
