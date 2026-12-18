@@ -1,0 +1,52 @@
+---
+id: 01MA5952F9FTNC3TR05PHGM8XB
+title: Merge upstream FluffyChat 928081118 and release as 2.12.0
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Bring the 117 missing upstream krille-chan/fluffychat commits (up to 9280811185326dc8b5d8e800302eae04287aa51a) into odango, keep every odango change, and make the app version 2.12.0 so we can release the same version as upstream plus our mods."
+context: |-
+  GitHub issue #30 (label upstream-sync) lists 117 upstream commits not yet in odango.
+  Range: 391c24a319b5ce2e1d6189b0f1b45de6d3a3049c..9280811185326dc8b5d8e800302eae04287aa51a, 167 files, +5403/-2857.
+  Upstream main pubspec says 2.12.0+3582. Upstream's last tag is v2.11.6.
+  odango pubspec says 1.0.0+1 (commit e5b1c7b63 reset it). Release tags so far: rc1.0.0-N.
+  Notable upstream changes: timeline moved to slivers (2464d2895), Flutter 3.50.2, AGP 9.3.1, Gradle 9.5.0, Kotlin 2.4.20, material_ui 1.12.0, file_picker 13.4.1, flutter_webrtc 1.7.0, many dependabot bumps, html linebreak fix.
+  odango touches the chat timeline, settings, media send pipeline, so conflicts are likely there.
+  Precedent: PR #21 (branch upstream-sync/2026-12-03, commit message 'chore: merge upstream FluffyChat').
+  Known baseline: full flutter test shows 17 failures on main before this work; CI flutter_tests job takes about 46 minutes.
+  Golden tests must be refreshed on the Flutter version in .fvmrc, not the local one (local was 3.50.2 while .fvmrc pinned 3.50.1 earlier).
+  Decision (user 2026-12-18): version is 2.12.0, odango keeps its own build number after the plus sign.
+  The user opens the PR and creates the GitHub release; do not merge or release.
+definition-of-done: "Branch contains upstream commits up to 928081118 (git merge-base --is-ancestor 928081118 HEAD succeeds); merge commit message starts with 'chore: merge upstream FluffyChat'"
+tags:
+  - upstream-sync
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-18T19:13:09Z
+updated-at: 2026-12-18T19:13:09Z
+---
+
+# Merge upstream FluffyChat 928081118 and release as 2.12.0
+
+## Definition of Done
+
+- [ ] Branch contains upstream commits up to 928081118 (git merge-base --is-ancestor 928081118 HEAD succeeds); merge commit message starts with 'chore: merge upstream FluffyChat'
+- [ ] Every odango feature on main still works: conflicts resolved in favour of odango changes where both touch the same behaviour, no odango file deleted by the merge unless upstream removed the same thing
+- [ ] pubspec.yaml version is 2.12.0+<odango build number>; pubspec.lock regenerated and up to date (decision user 2026-12-18)
+- [ ] CI lint gate from CLAUDE.md passes: dart format, flutter analyze, dart_code_linter analyze/check-unused-code/check-unused-files/check-unused-l10n, license_checker
+- [ ] flutter test with TZ=Europe/Berlin shows no failures beyond the 17 known baseline ones; goldens refreshed on the Flutter version pinned in .fvmrc
+- [ ] Branch pushed, CI run on it is green including flutter_tests; PR not opened or merged by the agent
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
