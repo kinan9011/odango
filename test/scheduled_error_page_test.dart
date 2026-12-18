@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/pages/chat/scheduling/scheduled_messages_page.dart';
@@ -44,7 +46,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomMember,
         stateKey: '@rlo:example.org',
-        senderId: '@rlo:example.org',
+        senderId: UserId('@rlo:example.org'),
         content: {'membership': 'join', 'displayname': 'ann\u202Egpj'},
       ),
     );

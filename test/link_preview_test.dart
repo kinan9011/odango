@@ -36,7 +36,10 @@ void main() {
   });
 
   Room room({bool encrypted = false, Map<String, Object?>? preview}) {
-    final room = Room(id: '!lp${counter++}:example.org', client: client);
+    final room = Room(
+      id: RoomId('!lp${counter++}:example.org'),
+      client: client,
+    );
     if (encrypted) {
       putState(room, EventTypes.Encryption, {
         'algorithm': AlgorithmTypes.megolmV1AesSha2,
@@ -132,10 +135,10 @@ void main() {
     test('ignores an address in the quote of a reply', () {
       final reply = Event(
         type: EventTypes.Message,
-        eventId: r'$reply',
-        senderId: '@a:example.org',
+        eventId: EventId(r'$reply'),
+        senderId: UserId('@a:example.org'),
         originServerTs: DateTime(2030),
-        room: Room(id: '!r:example.org', client: client),
+        room: Room(id: RoomId('!r:example.org'), client: client),
         content: {
           'msgtype': MessageTypes.Text,
           'body': '> <@b:example.org> look https://quoted.example/a\n\nI agree',

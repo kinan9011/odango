@@ -20,7 +20,8 @@ class ChatSearchPage extends StatefulWidget {
 }
 
 class ChatSearchController extends State<ChatSearchPage> {
-  Room? get room => Matrix.of(context).client.getRoomById(widget.roomId);
+  Room? get room =>
+      Matrix.of(context).client.getRoomById(RoomId(widget.roomId));
 
   final TextEditingController searchController = TextEditingController();
   late final MessageSearchFeed messages = MessageSearchFeed(_searchMessages);

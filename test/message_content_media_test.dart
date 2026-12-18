@@ -72,8 +72,8 @@ void main() {
         type: type,
         content: content,
         room: harness.fixtureRoom,
-        eventId: r'$media:example.org',
-        senderId: '@alice:example.org',
+        eventId: EventId(r'$media:example.org'),
+        senderId: UserId('@alice:example.org'),
         stateKey: stateKey,
         originServerTs: DateTime.now(),
       );
@@ -221,8 +221,8 @@ void main() {
       ...extra,
     },
     room: harness.fixtureRoom,
-    eventId: r'$pic:example.org',
-    senderId: sender ?? '@alice:example.org',
+    eventId: EventId(r'$pic:example.org'),
+    senderId: UserId(sender ?? '@alice:example.org'),
     originServerTs: DateTime.now(),
   );
 

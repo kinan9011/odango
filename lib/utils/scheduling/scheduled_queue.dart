@@ -49,7 +49,7 @@ class ScheduledQueue {
   }) => ScheduledQueue(
     store,
     send: (roomId, content) async {
-      final room = client.getRoomById(roomId);
+      final room = client.getRoomById(RoomId(roomId));
       if (room == null || room.membership != Membership.join) {
         throw const ScheduledRoomUnavailable();
       }
@@ -61,7 +61,7 @@ class ScheduledQueue {
         .map((p) => p.userid),
     isOnline: (userId) async {
       try {
-        final presence = await client.fetchCurrentPresence(userId);
+        final presence = await client.fetchCurrentPresence(UserId(userId));
         return presence.presence == PresenceType.online;
       } catch (_) {
         return false;

@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -337,7 +339,7 @@ void main() {
     tester,
   ) async {
     final space = Room(
-      id: '!space:example.org',
+      id: RoomId('!space:example.org'),
       client: harness.client,
       membership: Membership.join,
     );
@@ -347,8 +349,8 @@ void main() {
         stateKey: '',
         content: {'type': RoomCreationTypes.mSpace},
         room: space,
-        eventId: r'$create:example.org',
-        senderId: '@alice:example.org',
+        eventId: EventId(r'$create:example.org'),
+        senderId: UserId('@alice:example.org'),
         originServerTs: DateTime(2025),
       ),
     );

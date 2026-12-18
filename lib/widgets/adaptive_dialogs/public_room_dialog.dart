@@ -133,7 +133,7 @@ class _PublicRoomDialogState extends State<PublicRoomDialog> {
         try {
           resolved = await future;
         } catch (_) {}
-        return client.reportRoom(resolved?.roomId ?? roomLink, reason);
+        return client.reportRoom(RoomId(resolved?.roomId ?? roomLink), reason);
       },
     );
   }

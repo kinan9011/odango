@@ -98,7 +98,7 @@ void defineProfileGoldens({
         UserDialog.show(
           context: context,
           profile: Profile(
-            userId: '@carol:example.org',
+            userId: UserId('@carol:example.org'),
             displayName: 'Carol Lindqvist',
           ),
         ),
@@ -148,8 +148,8 @@ void defineProfileGoldens({
               'url': 'mxc://example.org/p$i',
               'info': {'mimetype': 'image/png'},
             },
-            eventId: '\$p$i',
-            senderId: '@anna:example.org',
+            eventId: EventId('\$p$i'),
+            senderId: UserId('@anna:example.org'),
             originServerTs: DateTime(2030, 1, 6, 18, 22),
             room: harness.fixtureRoom,
           ),

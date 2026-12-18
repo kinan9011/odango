@@ -57,9 +57,9 @@ void main() {
       Event(
         type: EventTypes.Message,
         content: {'msgtype': 'm.text', 'body': body},
-        room: harness.client.getRoomById(roomId)!,
-        eventId: id,
-        senderId: sender,
+        room: harness.client.getRoomById(RoomId(roomId))!,
+        eventId: EventId(id),
+        senderId: UserId(sender),
         originServerTs: DateTime.now(),
       );
 

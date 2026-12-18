@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:matrix/matrix.dart';
 
 Room testSpace(
@@ -14,7 +16,7 @@ Room testSpace(
   List<String> parents = const [],
   int? userPower,
 }) {
-  final space = Room(id: id, client: client, membership: membership);
+  final space = Room(id: RoomId(id), client: client, membership: membership);
   if (userPower != null) {
     space.setState(
       Event(
@@ -25,8 +27,8 @@ Room testSpace(
           'state_default': 50,
         },
         room: space,
-        eventId: '\$power$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$power$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -40,8 +42,8 @@ Room testSpace(
           'via': ['example.org'],
         },
         room: space,
-        eventId: '\$parent$parent',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$parent$parent'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -52,8 +54,8 @@ Room testSpace(
       stateKey: '',
       content: {'type': RoomCreationTypes.mSpace},
       room: space,
-      eventId: '\$create',
-      senderId: '@admin:example.org',
+      eventId: EventId('\$create'),
+      senderId: UserId('@admin:example.org'),
       originServerTs: DateTime(2030),
     ),
   );
@@ -64,8 +66,8 @@ Room testSpace(
         stateKey: '',
         content: {'name': name},
         room: space,
-        eventId: '\$name',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$name'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -79,8 +81,8 @@ Room testSpace(
           'via': ['example.org'],
         },
         room: space,
-        eventId: '\$$child',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$$child'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -95,7 +97,7 @@ Room testSpaceChild(
   Membership? membership,
   List<String> tags = const [],
 }) => Room(
-  id: id,
+  id: RoomId(id),
   client: client,
   membership: membership ?? Membership.join,
   notificationCount: unread,

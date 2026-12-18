@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/chat_list/space_tabs_model.dart';
@@ -40,8 +42,8 @@ void main() {
               'via': ['example.org'],
             },
             room: target,
-            eventId: '\$link${parent.id}${target.id}',
-            senderId: '@admin:example.org',
+            eventId: EventId('\$link${parent.id}${target.id}'),
+            senderId: UserId('@admin:example.org'),
             originServerTs: DateTime(2030),
           ),
         );

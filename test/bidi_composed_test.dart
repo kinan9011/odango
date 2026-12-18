@@ -55,8 +55,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': type ?? MessageTypes.Text, 'body': body},
         room: room,
-        eventId: r'$composed:example.org',
-        senderId: sender,
+        eventId: EventId(r'$composed:example.org'),
+        senderId: UserId(sender),
         originServerTs: DateTime.now(),
       );
 
@@ -207,8 +207,8 @@ void main() {
         type: EventTypes.Message,
         content: const {},
         room: room,
-        eventId: r'$red4:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$red4:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
         unsigned: {
           'redacted_because': {
@@ -235,8 +235,8 @@ void main() {
         stateKey: '@bob:example.org',
         content: {'membership': 'ban'},
         room: room,
-        eventId: r'$ban:example.org',
-        senderId: '@mallory:example.org',
+        eventId: EventId(r'$ban:example.org'),
+        senderId: UserId('@mallory:example.org'),
         originServerTs: DateTime.now(),
       );
       expect(
@@ -252,8 +252,8 @@ void main() {
         type: EventTypes.Message,
         content: const {},
         room: room,
-        eventId: r'$red:example.org',
-        senderId: '@mallory:example.org',
+        eventId: EventId(r'$red:example.org'),
+        senderId: UserId('@mallory:example.org'),
         originServerTs: DateTime.now(),
         unsigned: {
           'redacted_because': {
@@ -337,8 +337,8 @@ void main() {
         type: EventTypes.Message,
         content: const {},
         room: room,
-        eventId: r'$red2:example.org',
-        senderId: '@mallory:example.org',
+        eventId: EventId(r'$red2:example.org'),
+        senderId: UserId('@mallory:example.org'),
         originServerTs: DateTime.now(),
         unsigned: {
           'redacted_because': {
@@ -363,8 +363,8 @@ void main() {
         type: EventTypes.Message,
         content: const {},
         room: room,
-        eventId: r'$red3:example.org',
-        senderId: '@ann:example.org',
+        eventId: EventId(r'$red3:example.org'),
+        senderId: UserId('@ann:example.org'),
         originServerTs: DateTime.now(),
         unsigned: {
           'redacted_because': {
@@ -432,8 +432,8 @@ void main() {
         type: EventTypes.Message,
         content: const {},
         room: room,
-        eventId: r'$red5:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$red5:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
         unsigned: {
           'redacted_because': {

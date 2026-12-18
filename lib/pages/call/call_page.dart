@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_config.dart';
 import 'package:odango/config/themes.dart';
 import 'package:odango/l10n/l10n.dart';
@@ -24,7 +25,6 @@ import 'package:odango/widgets/avatar.dart';
 import 'package:odango/widgets/future_loading_dialog.dart';
 import 'package:odango/widgets/matrix.dart';
 import 'package:odango/widgets/view_model_builder.dart';
-import 'package:matrix/matrix.dart';
 
 class CallPage extends StatelessWidget {
   final String roomId;

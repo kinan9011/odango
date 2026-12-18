@@ -151,7 +151,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
           ?.unsafeGetUserFromMemoryOrFallback(request.userId);
     }
     final displayName = safeDisplayText(
-      user?.calcDisplayname() ?? request.userId.localpart ?? request.userId,
+      user?.calcDisplayname() ?? request.userId.localpart,
       maxGraphemes: 48,
     );
     var title = l10n.verifyTitle;

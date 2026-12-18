@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter/widgets.dart' show Size;
@@ -68,7 +70,10 @@ late Room room;
 
 void main() {
   setUpAll(() async {
-    room = Room(id: '!r:example.org', client: await prepareTestClient());
+    room = Room(
+      id: RoomId('!r:example.org'),
+      client: await prepareTestClient(),
+    );
   });
 
   Future<(_Ports, LiveShareController)> pump(
@@ -88,8 +93,8 @@ void main() {
         BeaconNames.sendTs: DateTime.now().millisecondsSinceEpoch,
       },
       room: room,
-      eventId: r'$kim',
-      senderId: '@kim:example.org',
+      eventId: EventId(r'$kim'),
+      senderId: UserId('@kim:example.org'),
       stateKey: '@kim:example.org',
       originServerTs: DateTime.now(),
     );
@@ -99,8 +104,8 @@ void main() {
         type: EventTypes.RoomMember,
         content: {'membership': 'join', 'displayname': 'Kim Sato'},
         room: room,
-        eventId: r'$member',
-        senderId: '@kim:example.org',
+        eventId: EventId(r'$member'),
+        senderId: UserId('@kim:example.org'),
         stateKey: '@kim:example.org',
         originServerTs: DateTime.now(),
       ),

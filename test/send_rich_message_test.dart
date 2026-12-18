@@ -55,7 +55,7 @@ void main() {
 
   setUp(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!localpart:server.abc', client: client);
+    room = Room(id: RoomId('!localpart:server.abc'), client: client);
   });
 
   test('one PUT with the escaped html and the masked body', () async {
@@ -97,7 +97,7 @@ void main() {
     final message = rich('edited', [const FormatRange(0, 6, RangeKind.italic)]);
     final content = await capture(
       room,
-      () => sendRichMessage(room, message, editEventId: r'$original'),
+      () => sendRichMessage(room, message, editEventId: EventId(r'$original')),
     );
     expect(content['m.new_content'], isA<Map>());
     expect(
@@ -114,7 +114,8 @@ void main() {
     ]);
     final content = await capture(
       room,
-      () => sendRichMessage(room, message, threadRootEventId: r'$root'),
+      () =>
+          sendRichMessage(room, message, threadRootEventId: EventId(r'$root')),
     );
     expect((content['m.relates_to'] as Map)['rel_type'], 'm.thread');
   });

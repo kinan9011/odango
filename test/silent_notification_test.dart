@@ -15,7 +15,7 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient(clientName: 'silent');
-    room = Room(id: '!a:example.org', client: client);
+    room = Room(id: RoomId('!a:example.org'), client: client);
   });
 
   Event event({
@@ -31,8 +31,8 @@ void main() {
       ...extra,
     },
     room: room,
-    eventId: r'$e:example.org',
-    senderId: '@bob:example.org',
+    eventId: EventId(r'$e:example.org'),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime(2025),
   );
 

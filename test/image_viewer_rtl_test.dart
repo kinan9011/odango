@@ -46,8 +46,8 @@ void main() {
         'url': 'mxc://example.org/a',
         'info': {'mimetype': 'image/png'},
       },
-      eventId: r'$a',
-      senderId: '@anna:example.org',
+      eventId: EventId(r'$a'),
+      senderId: UserId('@anna:example.org'),
       originServerTs: DateTime(2030),
       room: harness.fixtureRoom,
     );
@@ -86,8 +86,8 @@ void main() {
         'url': 'mxc://example.org/p$n',
         'info': {'mimetype': 'image/png'},
       },
-      eventId: '\$p$n',
-      senderId: '@anna:example.org',
+      eventId: EventId('\$p$n'),
+      senderId: UserId('@anna:example.org'),
       originServerTs: DateTime(2030),
       room: harness.fixtureRoom,
     );

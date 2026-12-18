@@ -52,7 +52,7 @@ void main() {
   void joinNewRoom() {
     harness.client.rooms.removeWhere((room) => room.id == _newRoomId);
     harness.client.rooms.add(
-      Room(id: _newRoomId, client: harness.client, membership: .join),
+      Room(id: RoomId(_newRoomId), client: harness.client, membership: .join),
     );
   }
 
@@ -63,7 +63,7 @@ void main() {
     unawaited(
       UserDialog.show(
         context: context,
-        profile: Profile(userId: _peer, displayName: 'Peer'),
+        profile: Profile(userId: UserId(_peer), displayName: 'Peer'),
       ),
     );
     await harness.settle(tester);

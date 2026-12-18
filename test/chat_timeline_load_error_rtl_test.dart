@@ -13,7 +13,7 @@ import 'utils/chat_page_harness.dart';
 
 class _BrokenRoom extends Room {
   _BrokenRoom(String id, Client client)
-    : super(id: id, client: client, membership: Membership.join);
+    : super(id: RoomId(id), client: client, membership: Membership.join);
 
   @override
   Future<Timeline> getTimeline({

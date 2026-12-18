@@ -265,7 +265,7 @@ class UrlLauncher {
         if (result != null) {
           roomId = result.roomId;
           servers.addAll(result.servers ?? const []);
-          room = matrix.client.getRoomById(roomId!);
+          room = matrix.client.getRoomById(RoomId(roomId!));
         }
       }
       servers.addAll(identityParts.via);

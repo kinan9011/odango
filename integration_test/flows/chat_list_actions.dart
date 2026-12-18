@@ -3,9 +3,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import 'package:odango/widgets/adaptive_dialogs/dialog_text_field.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:odango/widgets/adaptive_dialogs/dialog_text_field.dart';
 
 import '../utils/fluffy_chat_tester.dart';
 import 'auth_flows.dart';

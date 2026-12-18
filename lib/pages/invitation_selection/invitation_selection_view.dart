@@ -29,8 +29,7 @@ class InvitationSelectionView extends StatelessWidget {
     for (final profile in controller.foundProfiles)
       InviteCandidate(
         id: profile.userId,
-        displayName:
-            profile.displayName ?? profile.userId.localpart ?? profile.userId,
+        displayName: profile.displayName ?? profile.userId.localpart,
         avatarUrl: profile.avatarUrl,
       ),
   ];
@@ -142,10 +141,7 @@ class InvitationSelectionView extends StatelessWidget {
                       for (final user in contacts)
                         InviteCandidate(
                           id: user.id,
-                          displayName:
-                              user.displayName ??
-                              user.id.localpart ??
-                              l10n.user,
+                          displayName: user.displayName ?? user.id.localpart,
                           avatarUrl: user.avatarUrl,
                         ),
                     ],

@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -43,8 +45,8 @@ void main() {
           'users': {harness.client.userID!: 100},
         },
         room: harness.room,
-        eventId: r'$admin:example.org',
-        senderId: '@alice:example.com',
+        eventId: EventId(r'$admin:example.org'),
+        senderId: UserId('@alice:example.com'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -76,7 +78,7 @@ void main() {
       stateKey: '',
       content: content,
       room: harness.room,
-      eventId: r'$retention:example.org',
+      eventId: EventId(r'$retention:example.org'),
       senderId: harness.client.userID!,
       originServerTs: DateTime.now(),
     ),
@@ -222,8 +224,8 @@ void main() {
           'state_default': 50,
         },
         room: harness.room,
-        eventId: r'$pl:example.org',
-        senderId: '@alice:example.com',
+        eventId: EventId(r'$pl:example.org'),
+        senderId: UserId('@alice:example.com'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -419,8 +421,8 @@ void main() {
       stateKey: '',
       content: content,
       room: room,
-      eventId: r'$s:example.org',
-      senderId: '@alice:example.com',
+      eventId: EventId(r'$s:example.org'),
+      senderId: UserId('@alice:example.com'),
       originServerTs: DateTime.now(),
     );
 

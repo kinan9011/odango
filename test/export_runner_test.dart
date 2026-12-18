@@ -73,8 +73,8 @@ void main() {
     type: type,
     content: content ?? {'msgtype': 'm.text', 'body': body},
     room: room,
-    eventId: id,
-    senderId: sender,
+    eventId: EventId(id),
+    senderId: UserId(sender),
     originServerTs: base.add(Duration(minutes: minutes)),
     unsigned: unsigned,
   );

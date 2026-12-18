@@ -27,7 +27,7 @@ Future<void> runSwipeAction(
   SwipeAction action, {
   required bool publicReceipts,
 }) async {
-  final room = client.getRoomById(roomId);
+  final room = client.getRoomById(RoomId(roomId));
   if (room == null || room.membership != Membership.join) return;
   switch (action) {
     case SwipeAction.mute:

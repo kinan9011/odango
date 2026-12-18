@@ -37,11 +37,11 @@ class ChatRowActions {
     run: (roomId, action) =>
         _runRowAction(context, Matrix.of(context).client, roomId, action),
     more: (roomId, rowContext) {
-      final room = Matrix.of(context).client.getRoomById(roomId);
+      final room = Matrix.of(context).client.getRoomById(RoomId(roomId));
       if (room != null && rowContext.mounted) more(room, rowContext);
     },
     peek: (roomId, rowContext) {
-      final room = Matrix.of(context).client.getRoomById(roomId);
+      final room = Matrix.of(context).client.getRoomById(RoomId(roomId));
       if (room == null || !room.canSwipe) return;
       showPeek(
         rowContext,

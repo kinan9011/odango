@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -81,15 +83,15 @@ void main() {
       stateKey: key,
       content: content,
       room: room,
-      eventId: '\$$type${room.id}$key',
-      senderId: '@admin:example.org',
+      eventId: EventId('\$$type${room.id}$key'),
+      senderId: UserId('@admin:example.org'),
       originServerTs: DateTime(2030),
     ),
   );
 
   Room addSpace({bool admin = false, String? alias}) {
     final room = Room(
-      id: _space,
+      id: RoomId(_space),
       client: harness.client,
       membership: Membership.join,
     );
@@ -119,7 +121,7 @@ void main() {
     Map<String, Object?>? retention,
   }) {
     final room = Room(
-      id: id,
+      id: RoomId(id),
       client: harness.client,
       membership: Membership.join,
     );
@@ -130,8 +132,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': 'm.text', 'body': last},
         room: room,
-        eventId: '\$last$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$last$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: at ?? DateTime.now().subtract(const Duration(hours: 1)),
       );
     }
@@ -166,7 +168,7 @@ void main() {
 
   Room addRemote(String id) {
     final room = Room(
-      id: id,
+      id: RoomId(id),
       client: harness.client,
       membership: Membership.join,
     );
@@ -273,7 +275,11 @@ void main() {
       return null;
     };
     harness.client.rooms.add(
-      Room(id: remote, client: harness.client, membership: Membership.join),
+      Room(
+        id: RoomId(remote),
+        client: harness.client,
+        membership: Membership.join,
+      ),
     );
     await harness.open(tester, path: path());
     expect(find.byType(AnnouncementsCard), findsOneWidget);
@@ -299,7 +305,11 @@ void main() {
       }
     };
     harness.client.rooms.add(
-      Room(id: remote, client: harness.client, membership: Membership.join),
+      Room(
+        id: RoomId(remote),
+        client: harness.client,
+        membership: Membership.join,
+      ),
     );
     await harness.open(tester, path: path());
     expect(find.byType(AnnouncementsCard), findsNothing);

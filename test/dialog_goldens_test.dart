@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -201,8 +203,8 @@ void defineDialogGoldens(List<GoldenVariant> variants) {
           Event(
             type: MatrixRtcCallMember.eventType,
             stateKey: '_@bob:example.org_D_m.call',
-            senderId: '@bob:example.org',
-            eventId: r'$call:example.org',
+            senderId: UserId('@bob:example.org'),
+            eventId: EventId(r'$call:example.org'),
             originServerTs: DateTime.now(),
             room: call,
             content: {

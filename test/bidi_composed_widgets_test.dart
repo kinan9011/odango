@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -180,8 +182,8 @@ void main() {
       type: EventTypes.Message,
       content: const {},
       room: harness.fixtureRoom,
-      eventId: r'$redactedcomposed:example.org',
-      senderId: '@bob:example.org',
+      eventId: EventId(r'$redactedcomposed:example.org'),
+      senderId: UserId('@bob:example.org'),
       originServerTs: DateTime.now(),
       unsigned: {
         'redacted_because': {
@@ -259,7 +261,10 @@ void main() {
     unawaited(
       UserDialog.show(
         context: context,
-        profile: Profile(userId: '@evil:example.org', displayName: '$lrm$rlm'),
+        profile: Profile(
+          userId: UserId('@evil:example.org'),
+          displayName: '$lrm$rlm',
+        ),
       ),
     );
     await harness.settle(tester, rounds: 3);

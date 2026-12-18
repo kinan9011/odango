@@ -125,7 +125,7 @@ class SettingsIgnoreListView extends StatelessWidget {
                               ),
                               onPressed: () => showFutureLoadingDialog(
                                 context: context,
-                                future: () => client.unignoreUser(id),
+                                future: () => client.unignoreUser(UserId(id)),
                               ),
                             ),
                           ),

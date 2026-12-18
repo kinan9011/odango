@@ -120,10 +120,10 @@ void main() {
       type: EventTypes.Redaction,
       content: {},
       room: encrypted,
-      eventId: r'$r:example.org',
-      senderId: '@alice:example.org',
+      eventId: EventId(r'$r:example.org'),
+      senderId: UserId('@alice:example.org'),
       originServerTs: DateTime.now(),
-      redacts: target,
+      redacts: target == null ? null : EventId(target),
     );
     expect(IndexPolicy.redactionTarget(redaction(id)), id);
     expect(IndexPolicy.redactionTarget(redaction('bad')), isNull);

@@ -70,7 +70,7 @@ class SettingsAppearanceController extends State<SettingsAppearance> {
   Room? get room {
     final id = widget.roomId;
     if (id == null) return null;
-    return Matrix.of(context).client.getRoomById(id);
+    return Matrix.of(context).client.getRoomById(RoomId(id));
   }
 
   RoomAppearance? get roomAppearance {
@@ -138,7 +138,7 @@ class SettingsAppearanceController extends State<SettingsAppearance> {
       context: context,
       future: () => client.setAccountDataPerRoom(
         userId,
-        id,
+        RoomId(id),
         RoomAppearance.type,
         next?.toContent() ?? <String, Object?>{},
       ),

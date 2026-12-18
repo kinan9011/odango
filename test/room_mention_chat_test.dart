@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -31,14 +33,14 @@ void main() {
   });
   tearDown(harness.tearDown);
 
-  Room roomOf() => harness.client.getRoomById(roomId)!;
+  Room roomOf() => harness.client.getRoomById(RoomId(roomId))!;
 
   void levels({required int own, required int sender, int? notifyRoom}) {
     roomOf().setState(
       StrippedStateEvent(
         type: EventTypes.RoomPowerLevels,
         stateKey: '',
-        senderId: bob,
+        senderId: UserId(bob),
         content: {
           'users': {harness.client.userID!: own, bob: sender},
           'notifications': {'room': ?notifyRoom},
@@ -72,8 +74,8 @@ void main() {
         if (flag) 'm.mentions': {'room': true},
       },
       room: roomOf(),
-      eventId: '\$roommention$counter:example.org',
-      senderId: sender,
+      eventId: EventId('\$roommention$counter:example.org'),
+      senderId: UserId(sender),
       originServerTs: DateTime.now(),
     );
   }
@@ -239,8 +241,8 @@ void main() {
         'm.mentions': {'room': true},
       },
       room: roomOf(),
-      eventId: '\$code$counter:example.org',
-      senderId: bob,
+      eventId: EventId('\$code$counter:example.org'),
+      senderId: UserId(bob),
       originServerTs: DateTime.now(),
     );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);

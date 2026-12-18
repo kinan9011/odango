@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/config/setting_keys.dart';
@@ -34,8 +36,8 @@ Event info({
     BeaconNames.sendTs: (at ?? now).millisecondsSinceEpoch,
   },
   room: room,
-  eventId: id,
-  senderId: sender,
+  eventId: EventId(id),
+  senderId: UserId(sender),
   stateKey: stateKey,
   originServerTs: at ?? now,
 );
@@ -55,8 +57,8 @@ Event beacon({
         .millisecondsSinceEpoch,
   },
   room: room,
-  eventId: id,
-  senderId: sender,
+  eventId: EventId(id),
+  senderId: UserId(sender),
   originServerTs: now.add(Duration(seconds: seconds)),
 );
 
@@ -65,7 +67,7 @@ void setState(Event e) => room.setState(e);
 void main() {
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!room:example.org', client: client);
+    room = Room(id: RoomId('!room:example.org'), client: client);
   });
 
   setUp(() => clearState(room, BeaconNames.infoUnstable));
@@ -108,8 +110,8 @@ void main() {
           type: EventTypes.Message,
           content: {'msgtype': 'm.text', 'body': 'x'},
           room: room,
-          eventId: '\$m$i',
-          senderId: alice,
+          eventId: EventId('\$m$i'),
+          senderId: UserId(alice),
           originServerTs: now,
         ),
     ];

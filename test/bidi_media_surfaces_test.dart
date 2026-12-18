@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -48,8 +50,8 @@ void main() {
       'info': {'size': 100, 'mimetype': 'application/octet-stream'},
     },
     room: harness.room,
-    eventId: '\$media$type:example.org',
-    senderId: '@bob:example.org',
+    eventId: EventId('\$media$type:example.org'),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 
@@ -114,8 +116,8 @@ void main() {
               '<img src="https://example.org/a.png" alt="al${rlo}t">',
         },
         room: harness.room,
-        eventId: r'$alt:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$alt:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -147,8 +149,8 @@ void main() {
               'IBAN 1234</p><div data-mx-maths="blo&#x202E;ck">y</div>',
         },
         room: harness.room,
-        eventId: r'$maths:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$maths:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -177,8 +179,8 @@ void main() {
           'body': 'cu${rlo}te',
         },
         room: harness.room,
-        eventId: r'$cute:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$cute:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -202,8 +204,8 @@ void main() {
           'url': 'mxc://example.org/abc',
         },
         room: harness.room,
-        eventId: r'$same:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$same:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
       );
       expect(event.fileDescription, isNull);
@@ -215,7 +217,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomName,
         stateKey: '',
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         content: {'name': 'مرحبا\u200F فريق\u2067x\u2069${rlo}y'},
       ),
     );
@@ -266,7 +268,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomName,
         stateKey: '',
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         content: {'name': 'Team${rlo}room'},
       ),
     );
@@ -280,7 +282,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomName,
         stateKey: '',
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         content: {'name': 'Head${rlo}er'},
       ),
     );
@@ -298,7 +300,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomMember,
         stateKey: '@eve:example.org',
-        senderId: '@eve:example.org',
+        senderId: UserId('@eve:example.org'),
         content: {'membership': 'join', 'displayname': 'Eve${rlo}x'},
       ),
     );
@@ -313,8 +315,8 @@ void main() {
         stateKey: '@eve:example.org',
         content: {'membership': 'join', 'displayname': 'Eve${rlo}x'},
         room: harness.room,
-        eventId: r'$state:example.org',
-        senderId: '@eve:example.org',
+        eventId: EventId(r'$state:example.org'),
+        senderId: UserId('@eve:example.org'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -344,7 +346,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomPinnedEvents,
         stateKey: '',
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         content: {
           'pinned': [pinned],
         },

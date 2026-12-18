@@ -25,8 +25,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': body},
     room: harness.room,
-    eventId: '\$$id:example.org',
-    senderId: '@bob:example.org',
+    eventId: EventId('\$$id:example.org'),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 

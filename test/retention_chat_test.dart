@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_screenshot/golden_screenshot.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +44,7 @@ void main() {
       stateKey: '',
       content: content,
       room: harness.room,
-      eventId: r'$retention:example.org',
+      eventId: EventId(r'$retention:example.org'),
       senderId: harness.client.userID!,
       originServerTs: DateTime.now(),
     ),
@@ -52,8 +54,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': body},
     room: harness.room,
-    eventId: id,
-    senderId: '@bob:example.org',
+    eventId: EventId(id),
+    senderId: UserId('@bob:example.org'),
     originServerTs: at,
   );
 
@@ -152,8 +154,8 @@ void main() {
         stateKey: '',
         content: RetentionPolicy.contentFor(const Duration(days: 7)),
         room: harness.room,
-        eventId: r'$state:example.org',
-        senderId: '@alice:example.com',
+        eventId: EventId(r'$state:example.org'),
+        senderId: UserId('@alice:example.com'),
         originServerTs: DateTime.now(),
       ),
     );

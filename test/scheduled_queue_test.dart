@@ -557,7 +557,7 @@ void main() {
     test('a room the user left is never written to', () async {
       final client = await prepareTestClient(clientName: 'queue-left');
       client.rooms.add(
-        Room(id: roomId, client: client, membership: Membership.leave),
+        Room(id: RoomId(roomId), client: client, membership: Membership.leave),
       );
       final store = ScheduledStore.forTesting(
         () => client.database,

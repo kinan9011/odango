@@ -135,7 +135,7 @@ void main() {
     for (final body in bodies) {
       test(body, () async {
         final client = await prepareTestClient();
-        final room = Room(id: '!localpart:server.abc', client: client);
+        final room = Room(id: RoomId('!localpart:server.abc'), client: client);
         FakeMatrixApi.calledEndpoints.clear();
         try {
           await room.sendTextEvent(

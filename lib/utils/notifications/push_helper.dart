@@ -28,6 +28,7 @@ import 'package:odango/utils/matrix_sdk_extensions/room_notification_sound_exten
 import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
 import 'package:odango/utils/notifications/call_kit_params.dart';
+import 'package:odango/utils/notifications/cancel_notifications_on_sync.dart';
 import 'package:odango/utils/notifications/notification_avatar_extension.dart';
 import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:odango/utils/notifications/notification_channel.dart';

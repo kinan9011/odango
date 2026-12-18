@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 import 'dart:io';
 
@@ -259,7 +261,7 @@ void main() {
         stateKey: '',
         content: content,
         room: room,
-        eventId: '\$$type',
+        eventId: EventId('\$$type'),
         senderId: me,
         originServerTs: DateTime(2030),
       );

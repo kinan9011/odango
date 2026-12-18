@@ -43,8 +43,8 @@ void main() {
         },
       },
       room: harness.room,
-      eventId: '\$direction$counter:example.org',
-      senderId: outgoing ? harness.client.userID! : '@bob:example.org',
+      eventId: EventId('\$direction$counter:example.org'),
+      senderId: UserId(outgoing ? harness.client.userID! : '@bob:example.org'),
       originServerTs: DateTime.now(),
     );
   }

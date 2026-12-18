@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
@@ -124,7 +125,7 @@ class FolderEditorView extends StatelessWidget {
                   keyOf: (id) => id,
                   motion: RowListMotion.folders,
                   itemBuilder: (context, id) {
-                    final room = client.getRoomById(id);
+                    final room = client.getRoomById(RoomId(id));
                     final name =
                         room?.safeLocalizedDisplayname(locals) ??
                         AppTypography.ltr(visibleId(id));

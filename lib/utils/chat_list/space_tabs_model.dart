@@ -89,8 +89,8 @@ class SpaceTabsModel {
     void walk(Room root) {
       final members = roomsBySpace[root.id] = {};
       var visits = 0;
-      final seen = {root.id};
-      final stack = [(root.id, 0)];
+      final seen = <String>{root.id};
+      final stack = <(String, int)>[(root.id, 0)];
       while (stack.isNotEmpty) {
         final (space, depth) = stack.removeLast();
         for (final id in children[space]!) {

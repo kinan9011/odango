@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -106,7 +108,7 @@ void pinTwo(ChatPageHarness h) => h.room.setState(
   StrippedStateEvent(
     type: EventTypes.RoomPinnedEvents,
     stateKey: '',
-    senderId: _bob,
+    senderId: UserId(_bob),
     content: {
       'pinned': [r'$p1', r'$p2'],
     },

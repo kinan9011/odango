@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 // ignore_for_file: deprecated_member_use
 
 import 'dart:async';
@@ -84,15 +86,15 @@ void registerSpaceMessageGoldens(List<GoldenVariant> variants) {
       stateKey: key,
       content: content,
       room: room,
-      eventId: '\$$type${room.id}$key',
-      senderId: '@admin:example.org',
+      eventId: EventId('\$$type${room.id}$key'),
+      senderId: UserId('@admin:example.org'),
       originServerTs: DateTime(2030),
     ),
   );
 
   Room addSpace() {
     final room = Room(
-      id: _space,
+      id: RoomId(_space),
       client: harness.client,
       membership: Membership.join,
     );
@@ -122,7 +124,7 @@ void registerSpaceMessageGoldens(List<GoldenVariant> variants) {
     String? last,
   }) {
     final room = Room(
-      id: id,
+      id: RoomId(id),
       client: harness.client,
       membership: Membership.join,
     );
@@ -133,8 +135,8 @@ void registerSpaceMessageGoldens(List<GoldenVariant> variants) {
         type: EventTypes.Message,
         content: {'msgtype': 'm.text', 'body': last},
         room: room,
-        eventId: '\$last$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$last$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2031, 6, 15, 10, 2),
       );
     }
@@ -201,7 +203,11 @@ void registerSpaceMessageGoldens(List<GoldenVariant> variants) {
         ('!d1:example.org', '@mara:example.org', 'Mara Lindqvist'),
         ('!d2:example.org', '@kim:example.org', 'Kim Sato'),
       ]) {
-        final room = Room(id: id, client: client, membership: Membership.join);
+        final room = Room(
+          id: RoomId(id),
+          client: client,
+          membership: Membership.join,
+        );
         state(room, EventTypes.RoomName, {'name': name});
         client.rooms.add(room);
       }

@@ -35,8 +35,8 @@ void main() {
     type: type,
     content: {'msgtype': 'm.text', 'body': 'hi'},
     room: room,
-    eventId: id,
-    senderId: '@bob:example.org',
+    eventId: EventId(id),
+    senderId: UserId('@bob:example.org'),
     originServerTs: at,
     status: status,
   );

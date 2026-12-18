@@ -28,7 +28,7 @@ void main() {
   tearDown(h.tearDown);
 
   User user(String id, {String? name, String membership = 'join'}) =>
-      User(id, room: h.room, displayName: name, membership: membership);
+      User(UserId(id), room: h.room, displayName: name, membership: membership);
 
   Future<ChatMembersController> open(
     WidgetTester tester, {

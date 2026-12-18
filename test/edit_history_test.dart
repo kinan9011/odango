@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +22,7 @@ void main() {
 
   setUpAll(() async {
     client = await prepareTestClient();
-    room = Room(id: '!history:example.org', client: client);
+    room = Room(id: RoomId('!history:example.org'), client: client);
   });
 
   const alice = '@alice:example.org';
@@ -29,8 +31,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': 'first'},
     room: room,
-    eventId: r'$original:example.org',
-    senderId: sender,
+    eventId: EventId(r'$original:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime.fromMillisecondsSinceEpoch(1000),
   );
 
@@ -53,8 +55,8 @@ void main() {
         'm.new_content': newContent ?? {'msgtype': 'm.text', 'body': body},
     },
     room: room,
-    eventId: id ?? '\$edit${counter++}:example.org',
-    senderId: sender,
+    eventId: EventId(id ?? '\$edit${counter++}:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime.fromMillisecondsSinceEpoch(ts),
   );
 
@@ -112,8 +114,8 @@ void main() {
         type: EventTypes.Redaction,
         content: const {},
         room: room,
-        eventId: r'$redaction:example.org',
-        senderId: alice,
+        eventId: EventId(r'$redaction:example.org'),
+        senderId: UserId(alice),
         originServerTs: DateTime.now(),
         redacts: redacted.eventId,
       ),
@@ -158,7 +160,7 @@ void main() {
         clientName: 'relations-${counter++}',
         httpClient: http,
       );
-      return (Room(id: '!history:example.org', client: client), http);
+      return (Room(id: RoomId('!history:example.org'), client: client), http);
     }
 
     Map<String, Object?> raw(String id, {String type = 'm.room.message'}) => {

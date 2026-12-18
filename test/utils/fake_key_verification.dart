@@ -15,7 +15,7 @@ class FakeKeyVerification implements KeyVerification {
   @override
   KeyVerificationState state;
   @override
-  String userId = '@mara:example.org';
+  UserId userId = UserId('@mara:example.org');
   @override
   void Function()? onUpdate;
   @override

@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -31,19 +33,19 @@ void main() {
   Event text(String id, String body, {bool outgoing = false}) => Event(
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': body},
-    room: harness.client.getRoomById(roomId)!,
-    eventId: '\$$id:example.org',
-    senderId: outgoing ? harness.client.userID! : bob,
+    room: harness.client.getRoomById(RoomId(roomId))!,
+    eventId: EventId('\$$id:example.org'),
+    senderId: UserId(outgoing ? harness.client.userID! : bob),
     originServerTs: DateTime(2014, 12, 4, 23, 11),
   );
 
   testWidgets('right to left app: English stays left to right', (tester) async {
-    final room = harness.client.getRoomById(roomId)!;
+    final room = harness.client.getRoomById(RoomId(roomId))!;
     room.setState(
       StrippedStateEvent(
         type: EventTypes.RoomPowerLevels,
         stateKey: '',
-        senderId: bob,
+        senderId: UserId(bob),
         content: {
           'users': {harness.client.userID!: 50, bob: 50},
         },
@@ -53,7 +55,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomMember,
         stateKey: harness.client.userID ?? bob,
-        senderId: harness.client.userID ?? bob,
+        senderId: UserId(harness.client.userID ?? bob),
         content: {'membership': 'join', 'displayname': 'Tester'},
       ),
     );

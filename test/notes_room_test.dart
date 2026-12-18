@@ -40,7 +40,7 @@ void main() {
 
   void joinNewRoom(Client on) {
     on.rooms.removeWhere((room) => room.id == _newRoomId);
-    on.rooms.add(Room(id: _newRoomId, client: on, membership: .join));
+    on.rooms.add(Room(id: RoomId(_newRoomId), client: on, membership: .join));
   }
 
   Iterable<RecordedRequest> creations() =>
@@ -177,8 +177,8 @@ void main() {
           type: type ?? EventTypes.Message,
           content: content,
           room: room,
-          eventId: '\$e',
-          senderId: '@alice:x',
+          eventId: EventId('\$e'),
+          senderId: UserId('@alice:x'),
           originServerTs: DateTime(2030),
         );
 

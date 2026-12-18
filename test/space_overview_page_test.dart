@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -76,7 +78,7 @@ void main() {
     List<String> via = const ['example.org'],
   }) {
     final room = Room(
-      id: id,
+      id: RoomId(id),
       client: harness.client,
       membership: Membership.join,
     );
@@ -87,8 +89,8 @@ void main() {
         stateKey: '',
         content: {'type': RoomCreationTypes.mSpace},
         room: room,
-        eventId: '\$create$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$create$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -98,8 +100,8 @@ void main() {
         stateKey: '',
         content: {'name': name},
         room: room,
-        eventId: '\$name$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$name$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -112,8 +114,8 @@ void main() {
           'state_default': 50,
         },
         room: room,
-        eventId: '\$pl$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$pl$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -127,8 +129,8 @@ void main() {
             if (suggested.contains(child)) 'suggested': suggestedValue,
           },
           room: room,
-          eventId: '\$child$id$child',
-          senderId: '@admin:example.org',
+          eventId: EventId('\$child$id$child'),
+          senderId: UserId('@admin:example.org'),
           originServerTs: DateTime(2030),
         ),
       );
@@ -139,7 +141,7 @@ void main() {
 
   void joinRoom(String id, {bool space = false}) {
     final room = Room(
-      id: id,
+      id: RoomId(id),
       client: harness.client,
       membership: Membership.join,
     );
@@ -150,8 +152,8 @@ void main() {
           stateKey: '',
           content: {'type': RoomCreationTypes.mSpace},
           room: room,
-          eventId: '\$create$id',
-          senderId: '@admin:example.org',
+          eventId: EventId('\$create$id'),
+          senderId: UserId('@admin:example.org'),
           originServerTs: DateTime(2030),
         ),
       );
@@ -448,8 +450,8 @@ void main() {
                       content: {
                         'via': ['example.org'],
                       },
-                      senderId: '@admin:example.org',
-                      eventId: r'$new:example.org',
+                      senderId: UserId('@admin:example.org'),
+                      eventId: EventId(r'$new:example.org'),
                       originServerTs: DateTime(2031),
                     ),
                   ],

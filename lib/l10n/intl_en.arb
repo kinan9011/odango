@@ -1959,6 +1959,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "unknownDevice": "Unknown device",
+    "@unknownDevice": {
+        "type": "String",
+        "placeholders": {}
+    },
     "unknownEncryptionAlgorithm": "Unknown encryption algorithm",
     "@unknownEncryptionAlgorithm": {
         "type": "String",
@@ -2325,6 +2330,8 @@
     "searchChatsRooms": "Search for #chats, @users...",
     "nothingFound": "Nothing found...",
     "groupName": "Group name",
+    "createGroupAndInviteUsers": "Create a group and invite users",
+    "groupCanBeFoundViaSearch": "Group can be found via search",
     "wrongRecoveryKey": "Sorry... this does not seem to be the correct recovery key.",
     "commandHint_sendraw": "Send raw json",
     "databaseMigrationTitle": "Database is optimized",
@@ -2829,6 +2836,7 @@
     "signUpGreeting": "Odango is decentralized! Select a server where you want to create your account and let's go!",
     "signInGreeting": "You already have an account in Matrix? Welcome back! Select your homeserver and sign in.",
     "theProcessWasCanceled": "The process was canceled.",
+    "join": "Join",
     "searchOrEnterHomeserverAddress": "Search or enter homeserver address",
     "matrixId": "Matrix ID",
     "setPowerLevel": "Set power level",
@@ -5718,15 +5726,6 @@
                 "type": "String"
             },
             "message": {
-                "type": "String"
-            }
-        }
-    },
-    "add": "Add",
-    "willBeCreatedInSpace": "Will be created in space {space}.",
-    "@willBeCreatedInSpace": {
-        "placeholders": {
-            "space": {
                 "type": "String"
             }
         }

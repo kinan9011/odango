@@ -105,7 +105,7 @@ void main() {
           partner: ['!dm:example.org'],
         },
       );
-      return (Room(id: '!dm:example.org', client: client), server);
+      return (Room(id: RoomId('!dm:example.org'), client: client), server);
     }
 
     test('an unknown presence answers at once and asks no server', () async {
@@ -120,7 +120,7 @@ void main() {
     test('a cached offline presence with a last activity counts', () async {
       final (room, _) = await directRoom();
       await room.client.database.storePresence(
-        partner,
+        UserId(partner),
         CachedPresence.fromJson({
           'user_id': partner,
           'presence': 'offline',
@@ -133,7 +133,7 @@ void main() {
     test('a cached online presence does not', () async {
       final (room, _) = await directRoom();
       await room.client.database.storePresence(
-        partner,
+        UserId(partner),
         CachedPresence.fromJson({'user_id': partner, 'presence': 'online'}),
       );
       expect(await offlinePartnerOf(room), isNull);

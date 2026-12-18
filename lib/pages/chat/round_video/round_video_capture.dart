@@ -24,8 +24,8 @@ import '../../../utils/resize_video.dart';
 Future<void> recordRoundVideo(
   BuildContext context,
   Room room, {
-  String? threadRootEventId,
-  String? threadLastEventId,
+  EventId? threadRootEventId,
+  EventId? threadLastEventId,
 }) async {
   final l10n = L10n.of(context);
   final messenger = ScaffoldMessenger.of(context);

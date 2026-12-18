@@ -73,14 +73,14 @@ class PreparedMedia {
 }
 
 typedef SendFileEvent =
-    Future<String?> Function(
+    Future<EventId?> Function(
       MatrixFile file, {
       Event? inReplyTo,
       int? shrinkImageMaxDimension,
       MatrixImageFile? thumbnail,
       Map<String, dynamic>? extraContent,
-      String? threadRootEventId,
-      String? threadLastEventId,
+      EventId? threadRootEventId,
+      EventId? threadLastEventId,
     });
 
 /// The only place that hands a picture or video to `Room.sendFileEvent`:
@@ -186,8 +186,8 @@ class MediaSendPipeline {
     String? caption,
     MatrixImageFile? thumbnail,
     Event? inReplyTo,
-    String? threadRootEventId,
-    String? threadLastEventId,
+    EventId? threadRootEventId,
+    EventId? threadLastEventId,
   }) async {
     final prepared = prepare(
       await _cleanable(file, options),

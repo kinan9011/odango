@@ -15,7 +15,10 @@ void main() {
   late Room room;
 
   setUpAll(() async {
-    room = Room(id: '!r:example.org', client: await prepareTestClient());
+    room = Room(
+      id: RoomId('!r:example.org'),
+      client: await prepareTestClient(),
+    );
   });
 
   testWidgets('goldens: share sheet, live bubble and map server sheet, RTL', (

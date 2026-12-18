@@ -112,7 +112,9 @@ class ServerSearch {
           filter: SearchFilter(
             limit: pageSize,
             rooms: requested.toList(),
-            senders: filter.fromIds.isEmpty ? null : filter.fromIds.toList(),
+            senders: filter.fromIds.isEmpty
+                ? null
+                : filter.fromIds.map(UserId.new).toList(),
             containsUrl: _mediaOnly(filter.types) ? true : null,
           ),
         ),

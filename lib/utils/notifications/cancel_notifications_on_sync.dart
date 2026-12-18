@@ -3,12 +3,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import 'package:odango/l10n/l10n.dart';
-import 'package:odango/utils/notifications/push_helper.dart';
-import 'package:odango/utils/platform_infos.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:matrix/matrix_api_lite/model/sync_update.dart';
 import 'package:matrix/matrix_api_lite/utils/try_get_map_extension.dart';
+import 'package:odango/l10n/l10n.dart';
+import 'package:odango/utils/notifications/push_helper.dart';
+import 'package:odango/utils/platform_infos.dart';
 
 Future<void> cancelNotificationsOnSync(
   SyncUpdate syncUpdate,

@@ -70,14 +70,14 @@ class SpaceOverviewController extends State<SpaceOverview> {
 
   /// The space as a room of this account, null when it is not joined.
   Room? get space {
-    final room = _client.getRoomById(widget.spaceId);
+    final room = _client.getRoomById(RoomId(widget.spaceId));
     return room != null && room.membership == Membership.join && room.isSpace
         ? room
         : null;
   }
 
   Room? joinedRoom(String roomId) {
-    final room = _client.getRoomById(roomId);
+    final room = _client.getRoomById(RoomId(roomId));
     return room != null && room.membership == Membership.join ? room : null;
   }
 
@@ -354,17 +354,18 @@ class SpaceOverviewController extends State<SpaceOverview> {
     if (known.getState(EventTypes.RoomPowerLevels) != null) return;
     try {
       final content = await known.client.getRoomStateWithKey(
-        roomId,
+        RoomId(roomId),
         EventTypes.RoomPowerLevels,
         '',
       );
       final room = joinedRoom(roomId);
       if (room == null) return;
+      // ignore: invalid_use_of_internal_member
       room.setState(
         StrippedStateEvent(
           type: EventTypes.RoomPowerLevels,
           content: content,
-          senderId: room.client.userID ?? '',
+          senderId: UserId(room.client.userID ?? ''),
           stateKey: '',
         ),
       );
@@ -475,7 +476,10 @@ class SpaceOverviewController extends State<SpaceOverview> {
     final result = await showFutureLoadingDialog(
       context: context,
       future: () async {
-        final waitForRoom = client.waitForRoomInSync(child.roomId, join: true);
+        final waitForRoom = client.waitForRoomInSync(
+          RoomId(child.roomId),
+          join: true,
+        );
         await client.joinRoom(child.roomId, via: via.isEmpty ? null : via);
         await waitForRoom;
       },
@@ -499,7 +503,7 @@ class SpaceOverviewController extends State<SpaceOverview> {
     if (confirmed != OkCancelResult.ok || !mounted) return;
     final result = await showFutureLoadingDialog(
       context: context,
-      future: () => room.removeSpaceChild(child.roomId),
+      future: () => room.removeSpaceChild(RoomId(child.roomId)),
     );
     if (result.error == null && mounted) unawaited(load(reset: true));
   }

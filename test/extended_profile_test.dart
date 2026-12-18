@@ -323,7 +323,7 @@ void main() {
       unawaited(
         UserDialog.show(
           context: context,
-          profile: Profile(userId: peer, displayName: 'Alice'),
+          profile: Profile(userId: UserId(peer), displayName: 'Alice'),
         ),
       );
       await harness.settle(tester, rounds: 6);

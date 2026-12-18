@@ -24,10 +24,10 @@ void main() {
   tearDown(h.tearDown);
 
   Event message(String body) => Event(
-    eventId: r'$reply',
+    eventId: EventId(r'$reply'),
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': body},
-    senderId: '@bob:example.org',
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
     room: h.room,
   );

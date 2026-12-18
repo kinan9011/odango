@@ -53,7 +53,7 @@ class ChatListController extends State<ChatList>
   static final _roomId = RegExp(r'^![^:\s]{1,255}:[^\s]{1,255}$');
 
   Future<void> openSpaceOverview(String spaceId) async {
-    final space = Matrix.of(context).client.getRoomById(spaceId);
+    final space = Matrix.of(context).client.getRoomById(RoomId(spaceId));
     if (space == null || !space.isJoinedSpace) return;
     await space.postLoad();
     if (!mounted) return;
@@ -134,7 +134,7 @@ class ChatListController extends State<ChatList>
   void openSpaceFromLink(String raw) {
     if (!_roomId.hasMatch(raw)) return;
     final client = Matrix.of(context).client;
-    final space = client.getRoomById(raw);
+    final space = client.getRoomById(RoomId(raw));
     if (space == null || !space.isJoinedSpace) return;
     final topLevel = SpaceTabsModel.build(
       client.rooms,
@@ -191,7 +191,7 @@ class ChatListController extends State<ChatList>
   }
 
   Future<void> editSpace(BuildContext context, String spaceId) async {
-    await Matrix.of(context).client.getRoomById(spaceId)?.postLoad();
+    await Matrix.of(context).client.getRoomById(RoomId(spaceId))?.postLoad();
     if (!context.mounted) return;
     context.push('/rooms/$spaceId/details');
   }

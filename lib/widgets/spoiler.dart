@@ -3,9 +3,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:material_ui/material_ui.dart';
 import 'package:odango/config/app_config.dart';
 import 'package:odango/l10n/l10n.dart';
-import 'package:material_ui/material_ui.dart';
 
 class SpoilerWidget extends StatelessWidget {
   const SpoilerWidget({super.key});

@@ -17,6 +17,7 @@ import 'package:odango/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:odango/utils/matrix_sdk_extensions/room_notification_sound_extension.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_localized_body.dart';
 import 'package:odango/utils/matrix_sdk_extensions/safe_room_name.dart';
+import 'package:odango/utils/notifications/notification_avatar_extension.dart';
 import 'package:odango/utils/notifications/notification_background_handler.dart';
 import 'package:odango/utils/notifications/push_helper.dart';
 import 'package:odango/utils/platform_infos.dart';

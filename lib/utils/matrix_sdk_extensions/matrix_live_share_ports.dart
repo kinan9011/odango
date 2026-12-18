@@ -82,7 +82,7 @@ class MatrixLiveSharePorts implements LiveSharePorts {
     for (final client in _clients()) {
       if (client.userID != owner) continue;
       await client.roomsLoading;
-      final room = client.getRoomById(roomId);
+      final room = client.getRoomById(RoomId(roomId));
       if (room != null) return room;
     }
     throw StateError('room not found');
@@ -116,7 +116,7 @@ class MatrixLiveSharePorts implements LiveSharePorts {
   }) async {
     final room = await _room(owner, roomId);
     return room.client.setRoomStateWithKey(
-      roomId,
+      RoomId(roomId),
       BeaconNames.sendInfo,
       room.client.userID!,
       {

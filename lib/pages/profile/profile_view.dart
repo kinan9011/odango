@@ -44,7 +44,7 @@ class ProfileView extends StatelessWidget {
             future: controller.profileFuture,
             builder: (context, snapshot) {
               final displayName =
-                  snapshot.data?.displayName ?? userId.localpart ?? userId;
+                  snapshot.data?.displayName ?? userId.localpart;
               return Column(
                 children: [
                   Avatar(
@@ -187,8 +187,7 @@ class _AccountTileState extends State<_AccountTile> {
     return FutureBuilder<Profile>(
       future: _profile,
       builder: (context, snapshot) {
-        final displayName =
-            snapshot.data?.displayName ?? userId.localpart ?? userId;
+        final displayName = snapshot.data?.displayName ?? userId.localpart;
         return ListTile(
           selected: widget.selected,
           leading: Avatar(

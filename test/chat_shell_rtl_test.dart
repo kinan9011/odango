@@ -58,7 +58,7 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'hello there'},
         room: harness.room,
-        eventId: r'$rtl:example.org',
+        eventId: EventId(r'$rtl:example.org'),
         senderId: harness.client.userID!,
         originServerTs: DateTime(2030, 1, 1, 12, 41),
       ),

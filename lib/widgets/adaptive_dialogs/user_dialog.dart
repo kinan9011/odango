@@ -97,7 +97,7 @@ class UserDialog extends StatelessWidget {
     final cleanName = stripBidiOverrides(profile.displayName ?? '');
     final displayname = safeDisplayText(cleanName).isNotEmpty
         ? cleanName
-        : profile.userId.localpart ?? l10n.user;
+        : profile.userId.localpart;
     final avatar = profile.avatarUrl;
     return AppSheet(
       child: PresenceBuilder(

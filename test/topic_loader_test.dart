@@ -36,8 +36,8 @@ void main() {
   }) => MatrixEvent(
     type: type,
     content: content ?? {'msgtype': 'm.text', 'body': body},
-    senderId: '@bob:example.org',
-    eventId: id,
+    senderId: UserId('@bob:example.org'),
+    eventId: EventId(id),
     originServerTs: DateTime.utc(2026, 11, 1).add(Duration(minutes: minutes)),
     unsigned: unsigned,
   );
@@ -324,8 +324,8 @@ void main() {
         if (topic) topicContentKey: {'title': 'Fresh topic', 'icon': 'forum'},
       },
       room: room,
-      eventId: id,
-      senderId: '@bob:example.org',
+      eventId: EventId(id),
+      senderId: UserId('@bob:example.org'),
       originServerTs: DateTime.utc(2026, 11, 2).add(Duration(minutes: minutes)),
     );
 

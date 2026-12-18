@@ -13,8 +13,8 @@ Future<void> showSendFileSheet({
   required BuildContext context,
   required Room room,
   required List<XFile> files,
-  required String? threadRootEventId,
-  required String? threadLastEventId,
+  required EventId? threadRootEventId,
+  required EventId? threadLastEventId,
 }) => showAppSheet<void>(
   context: context,
   useRootNavigator: false,

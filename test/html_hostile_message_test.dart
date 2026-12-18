@@ -29,7 +29,7 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!room:example.org', client: client);
+    room = Room(id: RoomId('!room:example.org'), client: client);
   });
 
   group('capHtmlInput (W13 audit B-1)', () {

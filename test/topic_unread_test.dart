@@ -30,8 +30,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': id, ...extra},
     room: room,
-    eventId: id,
-    senderId: sender,
+    eventId: EventId(id),
+    senderId: UserId(sender),
     originServerTs: receipt.add(after),
   );
 

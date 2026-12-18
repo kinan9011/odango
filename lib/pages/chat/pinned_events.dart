@@ -48,7 +48,7 @@ class PinnedEventsState extends State<PinnedEvents>
 
   Future<Event?> _event(String id) => _events.putIfAbsent(id, () {
     final future = widget.controller.room
-        .getEventById(id)
+        .getEventById(EventId(id))
         .catchError((_) => null);
     unawaited(
       future.then((event) {

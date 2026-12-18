@@ -35,7 +35,7 @@ void main() {
       userId: _bob,
     );
     room = alice.rooms.firstWhere((r) => r.membership == Membership.join).id;
-    bob.rooms.add(Room(id: room, client: bob));
+    bob.rooms.add(Room(id: RoomId(room), client: bob));
   });
 
   tearDownAll(() async {

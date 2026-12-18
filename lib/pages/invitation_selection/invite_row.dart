@@ -116,7 +116,7 @@ class InviteRow extends StatelessWidget {
                                   onTap: () => UserDialog.show(
                                     context: context,
                                     profile: Profile(
-                                      userId: candidate.id,
+                                      userId: UserId(candidate.id),
                                       displayName: candidate.displayName,
                                       avatarUrl: candidate.avatarUrl,
                                     ),

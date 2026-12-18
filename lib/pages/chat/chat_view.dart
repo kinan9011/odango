@@ -184,7 +184,9 @@ class ChatView extends StatelessWidget {
                                                 name: stripBidiOverrides(
                                                   controller.room
                                                       .unsafeGetUserFromMemoryOrFallback(
-                                                        newDevice.userId,
+                                                        UserId(
+                                                          newDevice.userId,
+                                                        ),
                                                       )
                                                       .calcDisplayname(),
                                                 ),

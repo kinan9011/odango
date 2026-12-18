@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:matrix/matrix.dart';
 
 import 'chat_page_harness.dart';
@@ -20,8 +22,8 @@ void putState(
     stateKey: stateKey,
     content: content,
     room: room,
-    eventId: '\$${type}_$stateKey',
-    senderId: sender,
+    eventId: EventId('\$${type}_$stateKey'),
+    senderId: UserId(sender),
     originServerTs: DateTime(2030),
   ),
 );

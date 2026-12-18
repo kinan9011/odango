@@ -5,6 +5,9 @@
 
 import 'dart:math';
 
+import 'package:flutter_linkify/flutter_linkify.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_config.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/utils/file_description.dart';
@@ -15,17 +18,6 @@ import 'package:odango/utils/url_launcher.dart';
 import 'package:odango/widgets/blur_hash.dart';
 import 'package:odango/widgets/mxc_image.dart';
 import 'package:odango/widgets/spoiler.dart';
-import 'package:flutter_linkify/flutter_linkify.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:matrix/matrix.dart';
-import 'package:odango/config/app_config.dart';
-import 'package:odango/config/setting_keys.dart';
-import 'package:odango/utils/file_description.dart';
-import 'package:odango/utils/matrix_sdk_extensions/event_extension.dart';
-import 'package:odango/utils/platform_infos.dart';
-import 'package:odango/utils/url_launcher.dart';
-import 'package:odango/widgets/blur_hash.dart';
-import 'package:odango/widgets/mxc_image.dart';
 
 import '../../image_viewer/image_viewer.dart';
 

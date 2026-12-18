@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -34,15 +36,19 @@ void main() {
         url.path.endsWith('/hierarchy') ? {'rooms': <Object?>[]} : null;
     final client = harness.client;
     harness.resetRooms();
-    final space = Room(id: _space, client: client, membership: Membership.join);
+    final space = Room(
+      id: RoomId(_space),
+      client: client,
+      membership: Membership.join,
+    );
     void state(String type, Map<String, Object?> content) => space.setState(
       Event(
         type: type,
         stateKey: '',
         content: content,
         room: space,
-        eventId: '\$$type',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$$type'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -73,7 +79,11 @@ void main() {
       path: Uri(pathSegments: ['rooms', 'space', _space]).toString(),
     );
     harness.client.rooms.add(
-      Room(id: _newRoomId, client: harness.client, membership: Membership.join),
+      Room(
+        id: RoomId(_newRoomId),
+        client: harness.client,
+        membership: Membership.join,
+      ),
     );
     final l10n = L10n.of(tester.element(find.byType(SpaceOverview)));
     await tester.tap(find.byType(PopupMenuButton<void>));

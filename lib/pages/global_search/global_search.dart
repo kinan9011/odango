@@ -183,7 +183,7 @@ class GlobalSearchController extends State<GlobalSearch> {
   }
 
   RetentionPolicy? Function(String) _retentionOf(Client client) => (roomId) {
-    final room = client.getRoomById(roomId);
+    final room = client.getRoomById(RoomId(roomId));
     return room == null ? null : RetentionPolicy.forRoom(room);
   };
 
@@ -277,7 +277,7 @@ class GlobalSearchController extends State<GlobalSearch> {
       now: DateTime.now(),
       retentionOf: _retentionOf(client),
       roomVisible: (id) =>
-          client.getRoomById(id)?.membership == Membership.join,
+          client.getRoomById(RoomId(id))?.membership == Membership.join,
     );
   }
 
@@ -378,7 +378,7 @@ class GlobalSearchController extends State<GlobalSearch> {
       setState(() {
         people = [
           if (typedId && !found.any((profile) => profile.userId == text))
-            Profile(userId: text),
+            Profile(userId: UserId(text)),
           ...found,
         ];
         peopleStatus = SourceStatus.done;
@@ -416,7 +416,7 @@ class GlobalSearchController extends State<GlobalSearch> {
           !chunks.any((room) => room.canonicalAlias == text);
       if (aliasLookup) {
         try {
-          final resolved = await client.getRoomIdByAlias(text);
+          final resolved = await client.getRoomIdByAlias(RoomAlias(text));
           final roomId = resolved.roomId;
           if (roomId != null) {
             chunks.add(
@@ -426,7 +426,7 @@ class GlobalSearchController extends State<GlobalSearch> {
                 numJoinedMembers: 0,
                 roomId: roomId,
                 worldReadable: false,
-                canonicalAlias: text,
+                canonicalAlias: RoomAlias(text),
               ),
             );
           }
@@ -535,7 +535,7 @@ class GlobalSearchController extends State<GlobalSearch> {
     );
   }
 
-  Room? roomOf(String roomId) => _client.getRoomById(roomId);
+  Room? roomOf(String roomId) => _client.getRoomById(RoomId(roomId));
 
   String get serverLabel => searchServer ?? _client.homeserver?.host ?? '';
 
@@ -558,17 +558,17 @@ class GlobalSearchController extends State<GlobalSearch> {
   ];
 
   String senderName(SearchHit hit) {
-    final room = _client.getRoomById(hit.message.roomId);
+    final room = _client.getRoomById(RoomId(hit.message.roomId));
     return safeDisplayText(
       room
-              ?.unsafeGetUserFromMemoryOrFallback(hit.message.senderId)
+              ?.unsafeGetUserFromMemoryOrFallback(UserId(hit.message.senderId))
               .calcDisplayname() ??
           hit.message.senderId,
     );
   }
 
   String chatName(String roomId) {
-    final room = _client.getRoomById(roomId);
+    final room = _client.getRoomById(RoomId(roomId));
     if (room == null) return '';
     return safeDisplayText(
       room.safeLocalizedDisplayname(MatrixLocals(L10n.of(context))),

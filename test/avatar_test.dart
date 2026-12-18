@@ -77,8 +77,14 @@ void main() {
   ) async {
     await tester.runAsync(
       () => client.database.storePresence(
-        '@anna:example.org',
-        CachedPresence(PresenceType.online, 0, null, true, '@anna:example.org'),
+        UserId('@anna:example.org'),
+        CachedPresence(
+          PresenceType.online,
+          0,
+          null,
+          true,
+          UserId('@anna:example.org'),
+        ),
       ),
     );
     Future<Set<double>> dotSizes(Avatar avatar) async {

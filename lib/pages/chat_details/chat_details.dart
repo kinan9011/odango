@@ -51,7 +51,7 @@ class ChatDetailsController extends State<ChatDetails> {
   Future<({List<Event> events, String? nextBatch, DateTime? searchedUntil})>
   _searchPage({String? nextBatch, required bool Function(Event) match}) =>
       Matrix.of(context).client
-          .getRoomById(widget.roomId)!
+          .getRoomById(RoomId(widget.roomId))!
           .searchEvents(
             searchFunc: match,
             nextBatch: nextBatch,

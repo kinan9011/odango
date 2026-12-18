@@ -90,7 +90,7 @@ void main() {
   testWidgets('a link to a joined space opens its overview', (tester) async {
     final space =
         Room(
-          id: '!space:example.org',
+          id: RoomId('!space:example.org'),
           client: harness.client,
           membership: Membership.join,
         )..setState(
@@ -98,9 +98,12 @@ void main() {
             type: EventTypes.RoomCreate,
             stateKey: '',
             content: {'type': RoomCreationTypes.mSpace},
-            room: Room(id: '!space:example.org', client: harness.client),
-            eventId: r'$create',
-            senderId: '@admin:example.org',
+            room: Room(
+              id: RoomId('!space:example.org'),
+              client: harness.client,
+            ),
+            eventId: EventId(r'$create'),
+            senderId: UserId('@admin:example.org'),
             originServerTs: DateTime(2030),
           ),
         );

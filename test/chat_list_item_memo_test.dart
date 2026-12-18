@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -18,7 +20,8 @@ class _CountingRoom extends Room {
   int previewLoads = 0;
   Completer<void>? previewGate;
 
-  _CountingRoom(String id, Client client) : super(id: id, client: client);
+  _CountingRoom(String id, Client client)
+    : super(id: RoomId(id), client: client);
 
   @override
   Future<List<User>> loadHeroUsers() async {
@@ -33,8 +36,8 @@ class _CountingEvent extends Event {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'hello $eventId'},
         room: room,
-        eventId: eventId,
-        senderId: '@bob:example.org',
+        eventId: EventId(eventId),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime(2030),
       );
 

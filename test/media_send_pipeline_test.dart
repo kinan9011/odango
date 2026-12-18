@@ -159,7 +159,7 @@ void main() {
             'retry_after_ms': 50,
           });
         }
-        return r'$event';
+        return EventId(r'$event');
       }, sleep: (d) async => waits.add(d));
       final id = await pipeline.send(jpegFile(), const MediaSendOptions());
       expect(id, r'$event');

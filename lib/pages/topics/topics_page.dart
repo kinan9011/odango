@@ -30,7 +30,8 @@ class TopicsController extends State<TopicsPage> {
   Timeline? _timeline;
   var supported = true;
 
-  Room? get room => Matrix.of(context).client.getRoomById(widget.roomId);
+  Room? get room =>
+      Matrix.of(context).client.getRoomById(RoomId(widget.roomId));
 
   bool get canCreate => room?.canSendDefaultMessages ?? false;
 

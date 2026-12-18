@@ -258,7 +258,10 @@ class _Start extends StatelessWidget {
                   _ContactRow(
                     entry: entry,
                     onTap: () => controller.openUserModal(
-                      Profile(userId: entry.userId, displayName: entry.name),
+                      Profile(
+                        userId: UserId(entry.userId),
+                        displayName: entry.name,
+                      ),
                     ),
                   ),
               ],
@@ -490,7 +493,7 @@ class _DirectoryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(context);
     final name = safeDisplayText(
-      contact.displayName ?? contact.userId.localpart ?? contact.userId,
+      contact.displayName ?? contact.userId.localpart,
     );
     return Semantics(
       button: true,

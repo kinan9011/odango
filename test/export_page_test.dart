@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -109,8 +111,8 @@ void main() {
             type: 'm.room.message',
             content: {'msgtype': 'm.text', 'body': 'hello export'},
             room: room,
-            eventId: r'$1',
-            senderId: '@alice:example.org',
+            eventId: EventId(r'$1'),
+            senderId: UserId('@alice:example.org'),
             originServerTs: DateTime.utc(2030, 5, 10, 12),
           ),
         ]),
@@ -161,7 +163,7 @@ void main() {
     exportRoomId = '!plain:example.org';
     harness.client.rooms.add(
       Room(
-        id: exportRoomId,
+        id: RoomId(exportRoomId),
         client: harness.client,
         membership: Membership.join,
       ),
@@ -291,7 +293,7 @@ void main() {
     await openPage(tester);
     await tester.tap(find.byKey(const ValueKey('export_button')));
     await harness.settle(tester, rounds: 4);
-    final exported = harness.client.getRoomById(exportRoomId)!;
+    final exported = harness.client.getRoomById(RoomId(exportRoomId))!;
     exported.membership = Membership.leave;
     gate!.complete();
     await harness.settle(tester, rounds: 6);

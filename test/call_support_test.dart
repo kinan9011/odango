@@ -294,18 +294,18 @@ void main() {
         'sender_ts': DateTime.now().millisecondsSinceEpoch,
         'notification_type': ?type,
       },
-      room: Room(id: '!a:example.org', client: client),
-      eventId: r'$e:example.org',
-      senderId: '@bob:example.org',
+      room: Room(id: RoomId('!a:example.org'), client: client),
+      eventId: EventId(r'$e:example.org'),
+      senderId: UserId('@bob:example.org'),
       originServerTs: DateTime.now(),
     );
 
     Event text() => Event(
       type: EventTypes.Message,
       content: {'msgtype': 'm.text', 'body': 'hi'},
-      room: Room(id: '!a:example.org', client: client),
-      eventId: r'$m:example.org',
-      senderId: '@bob:example.org',
+      room: Room(id: RoomId('!a:example.org'), client: client),
+      eventId: EventId(r'$m:example.org'),
+      senderId: UserId('@bob:example.org'),
       originServerTs: DateTime.now(),
     );
 

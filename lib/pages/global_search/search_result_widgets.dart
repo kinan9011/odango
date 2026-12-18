@@ -506,7 +506,7 @@ class PersonTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(context);
     final name = safeDisplayText(
-      profile.displayName ?? profile.userId.localpart ?? profile.userId,
+      profile.displayName ?? profile.userId.localpart,
     );
     return Semantics(
       button: true,

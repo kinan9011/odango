@@ -25,8 +25,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': 'hi'},
     room: room,
-    eventId: r'$a:example.org',
-    senderId: '@bob:example.org',
+    eventId: EventId(r'$a:example.org'),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now().add(wait).subtract(policy.maxLifetime),
   );
 

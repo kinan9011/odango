@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/chat/mention_jump.dart';
@@ -22,8 +24,8 @@ Event _event(
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': 'hi $id', ...extra},
     room: room,
-    eventId: id,
-    senderId: sender,
+    eventId: EventId(id),
+    senderId: UserId(sender),
     originServerTs: DateTime(2030),
   );
   if (redacted) {
@@ -32,8 +34,8 @@ Event _event(
         type: EventTypes.Redaction,
         content: const {},
         room: room,
-        eventId: '\$r$id',
-        senderId: sender,
+        eventId: EventId('\$r$id'),
+        senderId: UserId(sender),
         originServerTs: DateTime(2030),
       ),
     );
@@ -48,7 +50,10 @@ Map<String, Object?> _mentions(List<String> ids) => {
 void main() {
   late Room room;
   setUpAll(() async {
-    room = Room(id: '!r:example.org', client: await prepareTestClient());
+    room = Room(
+      id: RoomId('!r:example.org'),
+      client: await prepareTestClient(),
+    );
   });
 
   List<String> pending(
@@ -396,7 +401,7 @@ void main() {
     });
 
     test('forRoom is one instance per room', () async {
-      final other = Room(id: '!other:example.org', client: room.client);
+      final other = Room(id: RoomId('!other:example.org'), client: room.client);
       expect(MentionJump.forRoom(room), same(MentionJump.forRoom(room)));
       expect(
         MentionJump.forRoom(room),

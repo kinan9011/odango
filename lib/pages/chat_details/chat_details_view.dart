@@ -6,6 +6,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
@@ -30,7 +31,9 @@ class ChatDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final tokens = AppTokens.of(context);
-    final room = Matrix.of(context).client.getRoomById(controller.roomId!);
+    final room = Matrix.of(
+      context,
+    ).client.getRoomById(RoomId(controller.roomId!));
     if (room == null) {
       return SettingsScaffold(
         title: l10n.oopsSomethingWentWrong,

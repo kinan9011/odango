@@ -118,7 +118,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
 
   String _roomName(String id) {
     final client = Matrix.of(context).client;
-    final room = client.getRoomById(id);
+    final room = client.getRoomById(RoomId(id));
     if (room == null) return id;
     return safeDisplayText(
       room.safeLocalizedDisplayname(MatrixLocals(L10n.of(context))),

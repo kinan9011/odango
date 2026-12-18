@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 // ignore_for_file: implementation_imports, depend_on_referenced_packages
 
 import 'dart:async';
@@ -61,7 +63,7 @@ class _SpyRoom extends Room {
   _SpyTimeline? last;
 
   _SpyRoom(Client client, this.fixture)
-    : super(id: '!peek:x', client: client, membership: Membership.join);
+    : super(id: RoomId('!peek:x'), client: client, membership: Membership.join);
 
   @override
   Future<Timeline> getTimeline({
@@ -124,8 +126,8 @@ void main() {
           type: EventTypes.Message,
           content: {'msgtype': MessageTypes.Text, 'body': 'm$i'},
           room: room,
-          eventId: '\$e$i',
-          senderId: '@anna:example.org',
+          eventId: EventId('\$e$i'),
+          senderId: UserId('@anna:example.org'),
           originServerTs: DateTime(2030, 1, 1, 0, 0, 30 - i),
         ),
     ];
@@ -139,8 +141,8 @@ void main() {
         },
       },
       room: room,
-      eventId: '\$hidden',
-      senderId: '@anna:example.org',
+      eventId: EventId('\$hidden'),
+      senderId: UserId('@anna:example.org'),
       originServerTs: DateTime(2030),
     );
     events[5] = Event(
@@ -153,8 +155,8 @@ void main() {
         'can_request_session': true,
       },
       room: room,
-      eventId: '\$enc',
-      senderId: '@anna:example.org',
+      eventId: EventId('\$enc'),
+      senderId: UserId('@anna:example.org'),
       originServerTs: DateTime(2030),
     );
     room.fixture.addAll(events);
@@ -183,8 +185,8 @@ void main() {
           stateKey: '',
           content: {'max_lifetime': 86400000, 'expire_on_clients': true},
           room: room,
-          eventId: r'$retention',
-          senderId: '@admin:example.org',
+          eventId: EventId(r'$retention'),
+          senderId: UserId('@admin:example.org'),
           originServerTs: DateTime(2020),
         ),
       );
@@ -195,16 +197,16 @@ void main() {
             type: EventTypes.Message,
             content: {'msgtype': MessageTypes.Text, 'body': 'fresh'},
             room: room,
-            eventId: r'$fresh',
-            senderId: '@anna:example.org',
+            eventId: EventId(r'$fresh'),
+            senderId: UserId('@anna:example.org'),
             originServerTs: DateTime.now(),
           ),
           Event(
             type: EventTypes.Message,
             content: {'msgtype': MessageTypes.Text, 'body': 'old'},
             room: room,
-            eventId: r'$old',
-            senderId: '@anna:example.org',
+            eventId: EventId(r'$old'),
+            senderId: UserId('@anna:example.org'),
             originServerTs: DateTime.now().subtract(const Duration(days: 3)),
           ),
         ]);
@@ -225,8 +227,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'new'},
         room: room,
-        eventId: '\$new',
-        senderId: '@anna:example.org',
+        eventId: EventId('\$new'),
+        senderId: UserId('@anna:example.org'),
         originServerTs: DateTime(2031),
       ),
     );
