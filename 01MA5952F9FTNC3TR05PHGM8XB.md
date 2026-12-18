@@ -32,7 +32,7 @@ commits:
   - 21172d986
   - 1041b8f90
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:29:57Z
+updated-at: 2026-12-18T23:30:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -95,3 +95,4 @@ review-check: "1. cd /home/rukawa/projects/.worktrees/odango-HGM8XB  2. git merg
 - **2026-12-18 22:45 · Kinan** — model rule (coordinator, 2026-12-18): strong=opus, cheap=sonnet, passed explicitly on every Agent call. Models used so far: brainstorm/todo/pre-process skipped (no worker). in-progress (tier cheap): worker was started BEFORE the rule with no explicit model param, so it inherited the dispatcher's model (not forced to sonnet). All later lanes (review tier strong = opus, plus any testing/bughunt agents) get model passed explicitly.
 - **2026-12-18 23:25 · Kinan** — CI findings: (1) upstream's hit-testable wait in the integration tester ran before odango's scroll-clear and timed out 5 flows; now only waits outside a Scrollable. (2) upstream appended Archive-screen steps to the odango archive chats flow; removed. (3) chat list store screenshots changed only in the status bar (golden_screenshot bump); refreshed on 3.50.3. (4) retry_network_errors workflow reruns failed pushes (log has Connection refused) and the stale rerun cancels newer runs through the concurrency group: rerun the newest run by hand. Temporary push trigger on integrate.yaml was added and reverted (222fe34b2, 1041b8f90); the reverted tree is what the PR will run. graphify-out not refreshed (a push would cancel CI).
 - **2026-12-18 23:26 · Kinan** — model used: review lane (tier strong) = opus, passed explicitly. in-progress lane: inherited, see earlier note.
+- **2026-12-18 23:30 · Kinan** — review: done at 1041b8f90
