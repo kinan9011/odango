@@ -16,6 +16,7 @@ import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/key_verification/verification_error_text.dart';
 import 'package:odango/utils/chat/display_text.dart';
+import 'package:odango/utils/matrix_sdk_extensions/user_id_extension.dart';
 import 'package:odango/utils/motion.dart';
 import 'package:odango/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:odango/widgets/adaptive_dialogs/dialog_text_field.dart';
@@ -151,7 +152,7 @@ class KeyVerificationPageState extends State<KeyVerificationDialog> {
           ?.unsafeGetUserFromMemoryOrFallback(request.userId);
     }
     final displayName = safeDisplayText(
-      user?.calcDisplayname() ?? request.userId.localpart,
+      user?.calcDisplayname() ?? request.userId.localpartOrId,
       maxGraphemes: 48,
     );
     var title = l10n.verifyTitle;

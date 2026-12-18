@@ -13,6 +13,7 @@ import 'package:odango/pages/new_private_chat/new_private_chat.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/date_time_extension.dart';
 import 'package:odango/utils/localized_exception_extension.dart';
+import 'package:odango/utils/matrix_sdk_extensions/user_id_extension.dart';
 import 'package:odango/utils/new_message/contact_list.dart';
 import 'package:odango/utils/platform_infos.dart';
 import 'package:odango/widgets/avatar.dart';
@@ -493,7 +494,7 @@ class _DirectoryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(context);
     final name = safeDisplayText(
-      contact.displayName ?? contact.userId.localpart,
+      contact.displayName ?? contact.userId.localpartOrId,
     );
     return Semantics(
       button: true,

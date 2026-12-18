@@ -10,6 +10,7 @@ import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/date_time_extension.dart';
+import 'package:odango/utils/matrix_sdk_extensions/user_id_extension.dart';
 import 'package:odango/utils/search/chat_matcher.dart';
 import 'package:odango/utils/search/local_search.dart';
 import 'package:odango/utils/search/search_sections.dart';
@@ -506,7 +507,7 @@ class PersonTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(context);
     final name = safeDisplayText(
-      profile.displayName ?? profile.userId.localpart,
+      profile.displayName ?? profile.userId.localpartOrId,
     );
     return Semantics(
       button: true,

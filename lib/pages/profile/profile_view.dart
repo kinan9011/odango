@@ -11,6 +11,7 @@ import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/profile/profile_page.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/extended_profile.dart';
+import 'package:odango/utils/matrix_sdk_extensions/user_id_extension.dart';
 import 'package:odango/widgets/avatar.dart';
 
 class ProfileView extends StatelessWidget {
@@ -44,7 +45,7 @@ class ProfileView extends StatelessWidget {
             future: controller.profileFuture,
             builder: (context, snapshot) {
               final displayName =
-                  snapshot.data?.displayName ?? userId.localpart;
+                  snapshot.data?.displayName ?? userId.localpartOrId;
               return Column(
                 children: [
                   Avatar(
@@ -187,7 +188,7 @@ class _AccountTileState extends State<_AccountTile> {
     return FutureBuilder<Profile>(
       future: _profile,
       builder: (context, snapshot) {
-        final displayName = snapshot.data?.displayName ?? userId.localpart;
+        final displayName = snapshot.data?.displayName ?? userId.localpartOrId;
         return ListTile(
           selected: widget.selected,
           leading: Avatar(
