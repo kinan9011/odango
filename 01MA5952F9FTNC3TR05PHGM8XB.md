@@ -32,7 +32,7 @@ commits:
   - 21172d986
   - 1041b8f90
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:29:53Z
+updated-at: 2026-12-18T23:29:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -41,6 +41,16 @@ outcome-why: odango was 117 upstream commits behind; keeps security and dependen
 outcome-resolves: "Branch upstream-sync/2026-12-18 pushed, local lint gate clean, full flutter test has no new failures vs main, CI run 50402892238 green on all jobs. PR, merge and release left to the user."
 review-summary: "Merges upstream FluffyChat 928081118 (117 commits) into odango as merge fcdbc01ec, then five follow-up commits. The merge took odango's side in every conflicted odango view (chat list, timeline, new group, send dialog, redesigned pickers/sheets) and pulled in upstream's notification work (iOS/macOS reply-markRead-mute categories, desktop avatars, web actions, launch-from-notification handling, cancel-on-sync moved to its own file and now also clearing left rooms), MSC4140 delayed leave for calls with Android Telecom speaker routing, spoiler image/video rendering, and a snap guard that turns off DB encryption instead of crashing when the password-manager plug is missing. Odango's silent per-room Android channel survives; only the unused per-room and group channels upstream dropped are gone (and are deleted on startup). ffb04645e adapts odango code to matrix SDK 20 typed ids (RoomId/UserId/EventId wraps, about 600 sites); the 73 'ignore_for_file: invalid_use_of_internal_member' lines are all in test/ fixtures that build Room/Event through SDK-20 @internal members, none in lib/. No package:fluffychat import is left except the guard test's literal. logout_cleanup, bidi helpers and live-share code are unchanged apart from id wraps. The only file deleted versus the branch point is ios/Gemfile.lock, which upstream deleted too. Version is 2.12.0+1. CI run 50402892238 on 21172d986 is green on all 11 jobs; HEAD 1041b8f90 differs from it only by reverting the 2-line temporary push trigger in integrate.yaml."
 review-gaps: |-
+  note: edge: fix-now: SDK 20 UserId.localpart is never null, so the 8 dropped `?? userId` / `?? l10n.user` fallbacks (search_result_widgets.dart, invitation_selection_view.dart x2, key_verification_dialog.dart, new_private_chat_view.dart, profile_view.dart x2, user_dialog.dart:100) now show an empty name for an id like `@:server`. Fall back when localpart is empty.
+  note: edge: upstream added integration_test/flows/chat_details.dart, chat_list_actions.dart, direct_chat.dart and message_actions.dart, but nothing imports them and they never run. Either register them in mobile_test.dart or delete them.
+  note: limit: the merge did not port these upstream UI changes, so odango keeps its own: sliver timeline/futureSplit, tree-view spaces, new-group invite-list UX, the send-dialog spoiler toggle, chat-list context menu at the pointer, reaction-count chip style. They are listed in the ticket notes as follow-up candidates.
+  note: limit: in a Linux snap without password-manager-service connected, the database is now stored unencrypted, with a warning (upstream cipher.dart/platform_infos.dart). Before this, the app crashed.
+  note: elsewhere: origin/main gained README.md and ACCOUNT_DELETION.md (f47a0e5f2) after the branch point. git merge-tree shows the branch merges with no conflict, but the PR has to merge or rebase on top of them.
+  note: elsewhere: Weblate-managed intl_tr.arb/intl_ru.arb carry 'FluffyChat' in signUpGreeting, possibleByYou and newPassphraseDescription, which odango uses. ru was like this on main already. Fix it in Weblate, not by hand.
+  note: elsewhere: push_helper.dart:381 iOS presentSound only follows notifySilently, not the per-room silent setting. This was so before the merge; Android honours it.
+review-verdict: "accept: DoD 1-6 hold (ancestor check, merge subject, only Gemfile.lock deleted and upstream deleted it too, version 2.12.0+1, CI 50402892238 green incl. flutter_tests and integration_test, brand guard 19/19 locally). No blocker. One fix-now edge: empty localpart fallback at 8 sites."
+review-round: 1
+review-verdict-gaps: |-
   note: edge: fix-now: SDK 20 UserId.localpart is never null, so the 8 dropped `?? userId` / `?? l10n.user` fallbacks (search_result_widgets.dart, invitation_selection_view.dart x2, key_verification_dialog.dart, new_private_chat_view.dart, profile_view.dart x2, user_dialog.dart:100) now show an empty name for an id like `@:server`. Fall back when localpart is empty.
   note: edge: upstream added integration_test/flows/chat_details.dart, chat_list_actions.dart, direct_chat.dart and message_actions.dart, but nothing imports them and they never run. Either register them in mobile_test.dart or delete them.
   note: limit: the merge did not port these upstream UI changes, so odango keeps its own: sliver timeline/futureSplit, tree-view spaces, new-group invite-list UX, the send-dialog spoiler toggle, chat-list context menu at the pointer, reaction-count chip style. They are listed in the ticket notes as follow-up candidates.
