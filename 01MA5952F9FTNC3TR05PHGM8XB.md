@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:48:16Z
+updated-at: 2026-12-18T23:48:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
@@ -113,3 +113,4 @@ back-count: 1
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/pages/new_group/new_group.dart:107,131,139-150 and lib/pages/space_overview/space_overview.dart:258-280 - class: room created, then a follow-up step (postLoad/setSpaceChild, or 'Space not found' throw) fails with no rollback and no memory of the created id; example: create a group in a space while setSpaceChild fails on a network drop - error shown, button re-enabled, retry creates a second room, first is orphaned outside the space; same for addAnnouncementsRoom, where the action stays offered and each retry adds a duplicate announcements room; blame: 9fd85a8b58, 0f8c4e9ffb (no HGM8XB); read
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/utils/scheduling/scheduled_queue.dart:56 - class: failure reported as success - return value of room.sendEvent ignored, but SDK 20 Room.sendEvent returns null (no throw) on any MatrixException except M_FORBIDDEN and on send timeout (matrix-20.0.0 room.dart:1443-1462); example: scheduled message due while server answers 500 M_UNKNOWN - entry removed at line 262 as sent instead of marked sendFailed; blame: e7cacda3fb (no HGM8XB); read
 - **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/utils/media/media_send_pipeline.dart:218-227 - class: retry of a non-idempotent send - SDK sendFileEvent already stored the pending event as EventStatus.error and rethrew (room.dart:1130-1142), and once() starts a new send with a fresh txid; example: photo upload hits 429 M_LIMIT_EXCEEDED - after retry the chat shows the sent photo plus a stale failed copy, and tapping retry on it sends the photo twice; blame: ac73542199 (no HGM8XB); read
+- **2026-12-18 23:48 · Kinan** — bughunt: pre-existing: lib/widgets/adaptive_dialogs/public_room_dialog.dart:130-136 - class: room alias passed where a room id is expected; example: matrix.to link to #room:server whose alias is not in the public directory - _search throws, resolved is null, reportRoom(RoomId('#room:server')) is rejected by the server so the room cannot be reported (alias never resolved via getRoomIdByAlias); HGM8XB ffb04645e only added the RoomId() wrap, same input reached it before; blame logic: d39e149a04; read
