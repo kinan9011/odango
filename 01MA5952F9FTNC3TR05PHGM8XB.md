@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:39:03Z
+updated-at: 2026-12-18T23:41:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
@@ -106,3 +106,4 @@ back-count: 1
 - **2026-12-18 23:36 · Kinan** — fix-now round: UserId is an extension type on String in SDK 20; localpart is '' (not null) for ids with no localpart, so the old '?? userId' cannot be restored literally. Added UserId.localpartOrId (lib/utils/matrix_sdk_extensions/user_id_extension.dart) used at 7 sites; user_dialog.dart:100 uses l10n.user inline. Sibling grep over 'git diff main...HEAD -- lib | grep localpart': input_bar.dart:187 and client_chooser_button.dart:130 were '!' before (no fallback lost), left alone. settings_view.dart:216/318 and search_filter_sheet.dart:117 still carry '?? userId' (untouched upstream-side, id there is not a UserId). Test: test/user_id_extension_test.dart (4 cases). Skipped the full suite; ran 10 test files touching the changed views, 137 pass.
 - **2026-12-18 23:36 · Kinan** — model used: review round 2 (delta) = opus, passed explicitly.
 - **2026-12-18 23:38 · Kinan** — review: done at 748aa61c1
+- **2026-12-18 23:41 · Kinan** — report: merged upstream FluffyChat 928081118 into upstream-sync/2026-12-18 (2.12.0+1), SDK 20 typed-id adaptation, empty-localpart fallback fix after review round 1; CI run 50402892238 green 11/11 | signoff (waiting for a person), dispatcher context large, cache unknown (cockpit workers tool not used) | open: person steps on acceptance page https://claude.ai/artifact/EbR8fYA5jGa2K8JxgbrxDq (silent notification, user dialog title, sign out with live share); PR, release left to the user; branch needs rebase/merge over origin/main f47a0e5f2 (README, ACCOUNT_DELETION); latest push (748aa61c1) not CI-run, PR run will cover it. Models: in-progress 1st round inherited, fix round sonnet, both reviews opus.
