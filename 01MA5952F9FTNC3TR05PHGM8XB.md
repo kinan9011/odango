@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:38:56Z
+updated-at: 2026-12-18T23:38:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
@@ -105,3 +105,4 @@ back-count: 1
 - **2026-12-18 23:30 · Kinan** — model used: in-progress fix-now round (review sent back, count 1) = sonnet, passed explicitly (tier cheap).
 - **2026-12-18 23:36 · Kinan** — fix-now round: UserId is an extension type on String in SDK 20; localpart is '' (not null) for ids with no localpart, so the old '?? userId' cannot be restored literally. Added UserId.localpartOrId (lib/utils/matrix_sdk_extensions/user_id_extension.dart) used at 7 sites; user_dialog.dart:100 uses l10n.user inline. Sibling grep over 'git diff main...HEAD -- lib | grep localpart': input_bar.dart:187 and client_chooser_button.dart:130 were '!' before (no fallback lost), left alone. settings_view.dart:216/318 and search_filter_sheet.dart:117 still carry '?? userId' (untouched upstream-side, id there is not a UserId). Test: test/user_id_extension_test.dart (4 cases). Skipped the full suite; ran 10 test files touching the changed views, 137 pass.
 - **2026-12-18 23:36 · Kinan** — model used: review round 2 (delta) = opus, passed explicitly.
+- **2026-12-18 23:38 · Kinan** — review: done at 748aa61c1
