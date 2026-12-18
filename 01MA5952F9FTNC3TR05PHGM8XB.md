@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:38:34Z
+updated-at: 2026-12-18T23:38:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
@@ -49,10 +49,10 @@ review-gaps: |-
   note: elsewhere: origin/main gained README.md and ACCOUNT_DELETION.md (f47a0e5f2) after the branch point. git merge-tree shows the branch merges with no conflict, but the PR has to merge or rebase on top of them.
   note: elsewhere: Weblate-managed intl_tr.arb/intl_ru.arb carry 'FluffyChat' in signUpGreeting, possibleByYou and newPassphraseDescription, which odango uses. ru was like this on main already. Fix it in Weblate, not by hand.
   note: elsewhere: push_helper.dart:381 iOS presentSound only follows notifySilently, not the per-room silent setting. This was so before the merge; Android honours it.
-review-verdict: "accept: DoD 1-6 hold (ancestor check, merge subject, only Gemfile.lock deleted and upstream deleted it too, version 2.12.0+1, CI 50402892238 green incl. flutter_tests and integration_test, brand guard 19/19 locally). No blocker. One fix-now edge: empty localpart fallback at 8 sites."
-review-round: 1
+review-verdict: "accept: the round-1 fix-now is closed. All 8 empty-localpart sites now fall back (UserId.localpartOrId, or l10n.user in user_dialog). The extension is correct for @alice:server, @:server, @ and '', and its test passes 4/4. DoD 1-6 hold as in round 1. No blocker. One plain edge note: the 2 redaction-name sites have the same empty-localpart gap."
+review-round: 2
 review-verdict-gaps: |-
-  note: edge: fix-now: SDK 20 UserId.localpart is never null, so the 8 dropped `?? userId` / `?? l10n.user` fallbacks (search_result_widgets.dart, invitation_selection_view.dart x2, key_verification_dialog.dart, new_private_chat_view.dart, profile_view.dart x2, user_dialog.dart:100) now show an empty name for an id like `@:server`. Fall back when localpart is empty.
+  note: edge: message.dart:671 and message_content.dart:363 (redaction 'by' name) still read senderId.localpart ?? l10n.user. senderId is a UserId in SDK 20, so an empty localpart now gives an empty redactor name instead of 'user'. These lines are unchanged in the diff, and the SDK bump changed their meaning. Fix: same guard as user_dialog.dart:100 (localpart.isEmpty ? l10n.user). The fix-now round is used up, so this is a plain note.
   note: edge: upstream added integration_test/flows/chat_details.dart, chat_list_actions.dart, direct_chat.dart and message_actions.dart, but nothing imports them and they never run. Either register them in mobile_test.dart or delete them.
   note: limit: the merge did not port these upstream UI changes, so odango keeps its own: sliver timeline/futureSplit, tree-view spaces, new-group invite-list UX, the send-dialog spoiler toggle, chat-list context menu at the pointer, reaction-count chip style. They are listed in the ticket notes as follow-up candidates.
   note: limit: in a Linux snap without password-manager-service connected, the database is now stored unencrypted, with a warning (upstream cipher.dart/platform_infos.dart). Before this, the app crashed.
