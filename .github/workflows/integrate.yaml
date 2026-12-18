@@ -3,8 +3,6 @@ name: Pull Request Workflow
 on:
   pull_request:
   merge_group:
-  push:
-    branches: ['upstream-sync/**']
 
 permissions:
   contents: read
