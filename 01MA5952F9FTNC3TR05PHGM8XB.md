@@ -1,7 +1,7 @@
 ---
 id: 01MA5952F9FTNC3TR05PHGM8XB
 title: Merge upstream FluffyChat 928081118 and release as 2.12.0
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -32,7 +32,7 @@ commits:
   - 21172d986
   - 1041b8f90
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:30:06Z
+updated-at: 2026-12-18T23:30:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -59,6 +59,10 @@ review-verdict-gaps: |-
   note: elsewhere: Weblate-managed intl_tr.arb/intl_ru.arb carry 'FluffyChat' in signUpGreeting, possibleByYou and newPassphraseDescription, which odango uses. ru was like this on main already. Fix it in Weblate, not by hand.
   note: elsewhere: push_helper.dart:381 iOS presentSound only follows notifySilently, not the per-room silent setting. This was so before the merge; Android honours it.
 review-check: "1. cd /home/rukawa/projects/.worktrees/odango-HGM8XB  2. git merge-base --is-ancestor 928081118 HEAD && echo ok   -> prints ok  3. grep -n '^version' pubspec.yaml   -> version: 2.12.0+1  4. git diff --diff-filter=D --name-only 0a9b86883 HEAD   -> only ios/Gemfile.lock  5. gh run view 50402892238 -R kinan9011/odango   -> all 11 jobs green (flutter_tests, integration_test included)  6. TZ=Europe/Berlin fvm flutter test test/odango_rename_guard_test.dart   -> All tests passed (19)  7. fvm flutter run -d linux, sign in, open a chat, set it to silent notifications (chat notification settings), then send a message to it from a second account   -> no sound plays. Send to a normal chat   -> the sound plays  8. In a chat, tap the user name of another member   -> the dialog title shows their display name, or their localpart if they have none (not empty)  9. Sign out while a live location share runs   -> the share stops and the account is wiped, as on main"
+round: 2
+back-from: review
+back-by: lane
+back-count: 1
 ---
 
 # Merge upstream FluffyChat 928081118 and release as 2.12.0
