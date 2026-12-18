@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T19:19:55Z
+updated-at: 2026-12-18T19:22:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-83620
 claimed-at: 2026-12-18T19:13:40Z
@@ -54,3 +54,4 @@ claimed-at: 2026-12-18T19:13:40Z
 ## Progress
 - **2026-12-18 19:13 · Kinan** — dispatcher: no open decisions. Assumption: build number stays +1 (2.12.0+1), per 'odango keeps its own build number' and current 1.0.0+1. Branch name by precedent PR #21: upstream-sync/2026-12-18. Transport: subagents (no Herdr).
 - **2026-12-18 19:19 · Kinan** — merge in progress in worktree (uncommitted, git merge --no-commit). Done: .github, fastlane, CHANGELOG, integration_test, pubspec.yaml (2.12.0+1, deps merged, lock not yet), test files, goldens png taken ours (to refresh). DU files navigation_rail/space_view/settings_style_view kept deleted (odango replaced them). Facts: package name is odango, so after merge sed package:fluffychat/ -> package:odango/ in upstream-added code; matrix SDK goes 18->20 (typed UserId etc) so expect compile fixes in odango code. Upstream-only integration flows (chat_details, chat_list_actions, direct_chat, message_actions, spaces) are not registered in odango mobile_test. Next: 39 lib conflicts.
+- **2026-12-18 19:22 · Kinan** — decisions so far: push_helper keeps odango silent-room Android channel but drops the per-room channel + channel group creation (upstream removed it; l10n directChats/unknownDevice/createGroupAndInviteUsers/groupCanBeFoundViaSearch/join keys went with it - if analyze says an odango widget uses one, re-add that key). homeserver.yaml keeps odango rc_login incl. failed_attempts + upstream rc_message/joins/invites. release.yaml/Fastfiles/dependabot/changelog text: odango side wins. Redesigned odango views (emoji picker, reactions, permissions, invite selection, new_private_chat, public_room_dialog) took odango side wholesale; upstream spoiler/reaction-count UI changes in them were not ported (only in image_bubble/video_player where upstream merged cleanly).
