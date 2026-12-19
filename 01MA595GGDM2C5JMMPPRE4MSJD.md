@@ -1,7 +1,7 @@
 ---
 id: 01MA595GGDM2C5JMMPPRE4MSJD
 title: In-app PDF viewer for PDF file messages
-status: in-progress
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,12 +21,19 @@ tags:
 blocked-by:
   - 01MA5952F9FTNC3TR05PHGM8XB
 related: []
-commits: []
+commits:
+  - 9ddce50fd0e5e0b87c9eb33ba85e43e61089a723
+  - a65cd3fb6facceead2fa813215409ad11ad23e06
+  - 966cb82523cc1ab34d27aa3e30105483484832f9
+  - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:04:09Z
+updated-at: 2026-12-19T12:04:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
+outcome-what: "PDF file messages open in an in-app full-screen viewer (pdfrx): new Event.isPdf, PdfViewerPage/PdfViewerPageController + PdfViewerPageView with close, file name, save, share, loading and error-with-try-again states; MessageDownloadContent opens it for PDFs that are not still sending, else saveFile as before; new l10n key pdfCouldNotBeOpened; pdfrx added with lock bumps"
+outcome-why: so a user can read a received PDF without saving it and opening another app; decision 2026-12-18
+outcome-resolves: "DoD 1-15 met with proof; 16-20 are 'seen by a person'. Four categories checked: concurrency (retry just swaps the future, FutureBuilder drops stale ones, close while loading tested); error paths (download failure, empty, corrupt, password-protected via banner, each with try again); unusual input (isPdf 9 classes incl. params/case/octet-stream/wrong mimetype); permissions/data (bytes in memory only, test asserts no new file in systemTemp or Pdfrx cache; SDK already caches files in its DB). Known: try again re-reads an SDK-cached bad file; full suite has 2 README guard failures that exist on origin/main"
 ---
 
 # In-app PDF viewer for PDF file messages
