@@ -13,7 +13,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T16:51:29Z
-updated-at: 2026-12-19T16:58:41Z
+updated-at: 2026-12-19T18:36:41Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-922491
@@ -41,3 +41,4 @@ claimed-at: 2026-12-19T16:51:43Z
 
 ## Progress
 - **2026-12-19 16:58 · Kinan** — PR #43 https://github.com/kinan9011/odango/pull/43. Kept Odango new_group switch UI and reactions cancel-pending behaviour; upstream radio list/ignore-while-sending not ported. DoD 2,3 as written (ignore taps while sending, CreateRoomPreset) do NOT match what was done, so they are not ticked: person decides whether to rewrite them or accept.
+- **2026-12-19 18:36 · Kinan** — PR #43 CI green after fix: first run failed 2 RTL goldens (new_group, new_space) because non-English arbs lost groupIsPublic/spaceIsPublic; restored all arbs to main state. Merge with 'Create a merge commit'.
