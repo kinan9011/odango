@@ -21,8 +21,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:32:25Z
+updated-at: 2026-12-19T10:32:26Z
 updated-by: Kinan
+claimed-by: DZQ75T-1434745
+claimed-at: 2026-12-19T10:32:26Z
 ---
 
 # Fix README so odango_rename_guard_test passes on main
