@@ -1,7 +1,7 @@
 ---
 id: 01MA595JG8ZNNJAEBRPJNK5MXX
 title: "Bug hunt over the whole app: find bugs and file one fix ticket each"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:25Z
-updated-at: 2026-12-19T11:00:27Z
+updated-at: 2026-12-19T11:00:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434850
 claimed-at: 2026-12-19T10:32:28Z
