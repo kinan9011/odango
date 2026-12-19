@@ -19,7 +19,9 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T13:21:13Z
-updated-at: 2026-12-19T13:21:13Z
+updated-at: 2026-12-19T15:34:30Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # Fix failing dependabot PRs 35-38
