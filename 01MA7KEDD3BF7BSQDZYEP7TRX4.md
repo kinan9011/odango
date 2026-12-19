@@ -13,9 +13,11 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T16:51:29Z
-updated-at: 2026-12-19T16:51:41Z
+updated-at: 2026-12-19T16:51:43Z
 assignee: Kinan
 updated-by: Kinan
+claimed-by: DZQ75T-922491
+claimed-at: 2026-12-19T16:51:43Z
 ---
 
 # Merge upstream FluffyChat 38b86d00a (issue #30)
