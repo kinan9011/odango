@@ -102,7 +102,7 @@ dependencies:
   window_manager: ^0.5.2
 
 dev_dependencies:
-  crypto: ^3.0.7
+  crypto: ^3.0.8
   dart_code_linter: ^4.4.5
   # flutter_launcher_icons 0.14.4 pins cli_util ^0.4.1 but pana (via license_checker) needs ^0.5.0 on Flutter 3.50.
   # https://github.com/fluttercommunity/flutter_launcher_icons/issues/675 (fix: PR #671)
