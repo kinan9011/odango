@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:38:49Z
+updated-at: 2026-12-19T10:39:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -64,3 +64,14 @@ Evidence:
 - dependency_validator: output byte-identical with and without pdfrx once lib imports it. dart_dependency_validator.yaml needs no change.
 - No temp file: openData on native reads through a callback over the Dart Uint8List (pdfrx_pdfium.dart _openData/openCustom; <=1MB malloc copy, bigger read on demand). PdfFileCache/cacheDirectoryPath is only used by openUri. Web posts bytes to the worker. So PdfViewer.data(bytes) leaves nothing on disk.
 Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app size growth (~pdfium .so per ABI, 5.2MB wasm fetched on demand).
+- **2026-12-19 10:39 · Kinan** — pre-process: DESIGN (why it looks like this).
+- One tap point: MessageDownloadContent (lib/pages/chat/events/message_download_content.dart) passes onTap: () => event.saveFile(context) to FileBubbleView. It renders m.file, every Filament gallery attachment (message_content.dart ~line 92) and the audio fallback branch (~line 171). Branch there once and all three get it: isPdf and not sending -> open viewer, else saveFile as today. FileBubbleView stays untouched.
+- PDF detection is a getter in lib/utils/matrix_sdk_extensions/event_extension.dart next to sizeString: mimetype (info.mimetype, lowercased, ';' params stripped) == application/pdf; when mimetype is missing or application/octet-stream, fall back to filename/body ending in .pdf (case-insensitive). A wrong guess only lands in the viewer's error state, which still has save/share, so guessing PDF is the lesser mistake.
+- While the file is still being sent (event.fileSendingStatus != null) keep saveFile: the upload placeholder path is not worth a new case.
+- Opening: showDialog like ImageViewer (message_content.dart ~line 147), full-screen Scaffold inside. No go_router route: the viewer belongs to a timeline event and a deep link to it has no meaning; this matches every other media viewer in the app.
+- Files: lib/pages/pdf_viewer/pdf_viewer_page.dart (PdfViewerPage + PdfViewerPageController State) and pdf_viewer_page_view.dart (PdfViewerPageView). Names carry 'Page' because pdfrx already exports PdfViewer and PdfViewerController.
+- Bytes: controller holds late Future<MatrixFile> = event.downloadAndDecryptAttachment() (decrypts for encrypted rooms; same call saveFile uses). View: FutureBuilder -> spinner / error (new string + tryAgain) / PdfViewer.data(file.bytes, sourceName: event.eventId) with PdfViewerParams.errorBannerBuilder showing the same error widget for a corrupt or password-protected PDF. Pinch zoom and scroll are pdfrx defaults. Nothing is written to disk (see package note).
+- App bar: close, filename (safeDisplayText), save -> event.saveFile(context), share -> event.shareFile(context). These re-call downloadAndDecryptAttachment; small files come from the SDK DB cache, big ones download again. Accepted: the user decided to reuse them (DoD 3), and it keeps the viewer free of file handling.
+- l10n: one new key pdfCouldNotBeOpened in intl_en.arb; reuse save, share, close, tryAgain.
+- Tests: pattern of test/message_content_media_test.dart (ChatPageHarness, filamentGalleryContent() already has two encrypted application/pdf attachments). FakeMatrixApi has no media, so download fails -> error state; that proves tap->viewer and the error path without pdfium. Rendering test: real PDFium works under flutter test on Linux (proved), so one test stores a tiny unencrypted PDF via client.database.storeFile(mxc, bytes) (downloadAndDecryptAttachment reads that cache first) and uses tester.runAsync to see PdfViewer get a document, and asserts no new file in Directory.systemTemp / Pdfrx.cacheDirectoryPath. If runAsync + FFI proves flaky, drop that one to a plain test() on PdfDocument.openData and say so in a note; do not fake pdfrx.
+- Out of scope, existing behaviour: shareFile/MatrixFile.share may write a temp file for the share sheet; that is the user's explicit share, not the viewer.
