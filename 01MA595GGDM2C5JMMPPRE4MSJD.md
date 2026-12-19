@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:40:29Z
+updated-at: 2026-12-19T10:40:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -103,3 +103,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - l10n: one new key pdfCouldNotBeOpened in intl_en.arb; reuse save, share, close, tryAgain.
 - Tests: pattern of test/message_content_media_test.dart (ChatPageHarness, filamentGalleryContent() already has two encrypted application/pdf attachments). FakeMatrixApi has no media, so download fails -> error state; that proves tap->viewer and the error path without pdfium. Rendering test: real PDFium works under flutter test on Linux (proved), so one test stores a tiny unencrypted PDF via client.database.storeFile(mxc, bytes) (downloadAndDecryptAttachment reads that cache first) and uses tester.runAsync to see PdfViewer get a document, and asserts no new file in Directory.systemTemp / Pdfrx.cacheDirectoryPath. If runAsync + FFI proves flaky, drop that one to a plain test() on PdfDocument.openData and say so in a note; do not fake pdfrx.
 - Out of scope, existing behaviour: shareFile/MatrixFile.share may write a temp file for the share sheet; that is the user's explicit share, not the viewer.
+- **2026-12-19 10:40 · Kinan** — pre-process: blocker-rule left at default (wrong result incl. unmet DoD, data loss, crash, security hole) - fits: a decrypted file left on disk counts as a security hole. stop-after-fix stays off (real code). Scratch copies /tmp/e4msjd-scratch, /tmp/e4msjd-full, /tmp/e4msjd-base can be deleted.
