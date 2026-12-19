@@ -318,7 +318,7 @@ jobs:
           FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: 120
         run: |
           if [[ $GITHUB_REF_NAME == rc* ]]; then
-            fastlane rc
+            fastlane rc internal_only:true
           else
             fastlane release
           fi
