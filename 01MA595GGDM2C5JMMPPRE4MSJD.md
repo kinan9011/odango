@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T11:29:50Z
+updated-at: 2026-12-19T11:29:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -106,3 +106,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - **2026-12-19 10:40 · Kinan** — pre-process: blocker-rule left at default (wrong result incl. unmet DoD, data loss, crash, security hole) - fits: a decrypted file left on disk counts as a security hole. stop-after-fix stays off (real code). Scratch copies /tmp/e4msjd-scratch, /tmp/e4msjd-full, /tmp/e4msjd-base can be deleted.
 - **2026-12-19 11:20 · Kinan** — in-progress: full 'flutter test' after the pdfrx bump (plan 3) hung: flutter_tester sat at 0% CPU for 34 min with output piped to tail, so the hanging test file is unknown. Killed it. Per dispatcher, not rerunning the full suite before feature code; run single files (database_builder_test passed in pre-process). Full suite to run once at the end with -r expanded to a log file (/tmp/e4_fulltest.log) so a hang can be located. Also: flutter pub add/get modifies tracked macos/Flutter/GeneratedPluginRegistrant.swift (adds pdfium_flutter); reverted via git checkout to honour DoD 15 (no macos/ change); CI regenerates it.
 - **2026-12-19 11:21 · Kinan** — test/vodozemac/ (gitignored) did not exist in this worktree; test/utils/set_up_vodozemac.dart then runs scripts/prepare_vodozemac.sh (needs yq + curl) and every client test fails with 'cannot open libvodozemac_bindings_dart.so'. Copied the .so from /home/rukawa/projects/odango/test/vodozemac. Likely cause of the earlier full-suite hang too (not proven).
+- **2026-12-19 11:29 · Kinan** — in-progress: single-file results: test/event_is_pdf_test.dart 9/9, test/pdf_viewer_test.dart 11/11 (real PDFium renders a hand-built 1-page PDF under flutter test on Linux; empty and corrupt bytes reach the error banner). Lint gate green: format, analyze, dart_code_linter analyze/unused-code/unused-files/unused-l10n, license_checker, dependency_validator (global activate, like CI), sweeper, empty-arb grep. Findings: (1) 'Try again' after a corrupt/empty file that was already cached in database re-reads the cached bad bytes (SDK stores files <= maxFileSize); so retry only helps for download failures; accepted. (2) password-protected PDF: no passwordProvider so pdfrx throws and the error banner shows; not covered by a test (no encrypted PDF fixture). (3) Full suite running now to /tmp/e4_fulltest.log. Next: web build.
