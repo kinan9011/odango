@@ -3098,6 +3098,7 @@
     "uploading": "Uploading",
     "edited": "(edited)",
     "couldNotBeSent": "Could not be sent",
+    "pdfCouldNotBeOpened": "This PDF could not be opened",
     "yesterday": "Yesterday",
     "resetRecoveryKey": "Reset recovery key",
     "pleaseEnter6Digits": "Please enter 6 digits to enable the app lock.",
