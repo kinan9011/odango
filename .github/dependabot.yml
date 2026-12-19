@@ -41,6 +41,9 @@ updates:
       # Major updates (AGP, Kotlin, Gradle) must match what Flutter supports
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # unifiedpush_android compiles with Kotlin language version 2.0, dropped in Kotlin 2.5
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">=2.5.0"]
     commit-message:
       prefix: "build: "
       include: "scope"
