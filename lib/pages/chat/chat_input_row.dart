@@ -279,7 +279,7 @@ class ChatInputRow extends StatelessWidget {
                                     ),
                                     onChanged: controller.onInputBarChanged,
                                     suggestionEmojis:
-                                        getDefaultEmojiLocale(
+                                        getEmojiSetFromAllLocales(
                                           AppSettings
                                                   .emojiSuggestionLocale
                                                   .value
