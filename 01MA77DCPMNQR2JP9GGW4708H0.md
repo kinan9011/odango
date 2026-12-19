@@ -1,7 +1,7 @@
 ---
 id: 01MA77DCPMNQR2JP9GGW4708H0
 title: Fix failing dependabot PRs 35-38
-status: backlog
+status: signoff
 ready: true
 creator: Kinan
 goal: "PRs 35, 36, 37 and 38 pass CI and can be merged"
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T13:21:13Z
-updated-at: 2026-12-19T15:34:37Z
+updated-at: 2026-12-19T15:36:16Z
 assignee: Kinan
 updated-by: Kinan
 ---
