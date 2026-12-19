@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:42Z
+updated-at: 2026-12-19T12:03:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: pdf_viewer_page_view.dart FutureBuilder spinner / _PdfError / PdfViewer.data (pdfrx scroll+zoom); tests 'loading state and survives being closed', error-state tests
 - [x] App bar has save and share actions that reuse Event.saveFile and Event.shareFile
   proof: pdf_viewer_page.dart save()/share() call event.saveFile/shareFile; test/pdf_viewer_test.dart 'the save/share app bar action fetches the file'
-- [ ] Works for encrypted rooms (PDF decrypted before display) and does not leave a decrypted temp file behind after the viewer closes
+- [x] Works for encrypted rooms (PDF decrypted before display) and does not leave a decrypted temp file behind after the viewer closes
+  proof: PdfViewer.data(file.bytes) in memory, downloadAndDecryptAttachment decrypts; test 'opening a PDF writes no file to disk' (systemTemp + Pdfrx.cacheDirectoryPath); encrypted gallery tap path = same MessageDownloadContent
 - [ ] Non-PDF files keep the current behaviour
 - [ ] Widget test covers: PDF tap opens the viewer, non-PDF does not
 - [ ] CI lint gate from CLAUDE.md passes (format, analyze, dart_code_linter x3, license_checker, dependency_validator); works on Android, iOS, web, Linux, macOS, Windows builds as far as CI builds them
