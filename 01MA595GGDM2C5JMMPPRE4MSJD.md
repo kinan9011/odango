@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T11:21:01Z
+updated-at: 2026-12-19T11:21:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -65,8 +65,8 @@ claimed-at: 2026-12-19T10:32:26Z
 
 - [x] confirm HGM8XB is merged into origin/main (32a33f18a merged PR #34) and the branch starts from it; else stack on its branch
 - [x] flutter pub add pdfrx (expect ^3.7.1 and the lock bumps listed in the package note); commit pubspec.yaml + pubspec.lock together
-- [~] run full flutter test once right after the bump, before any feature code, so a failure from the hooks/webcrypto bump is not mixed up with the feature
-- [ ] failing parametrised unit test for the isPdf getter over the DoD 9 input list
+- [ ] run full flutter test once right after the bump, before any feature code, so a failure from the hooks/webcrypto bump is not mixed up with the feature
+- [~] failing parametrised unit test for the isPdf getter over the DoD 9 input list
 - [ ] add isPdf getter to lib/utils/matrix_sdk_extensions/event_extension.dart; unit test green
 - [ ] add pdfCouldNotBeOpened to lib/l10n/intl_en.arb; flutter gen-l10n
 - [ ] write lib/pages/pdf_viewer/pdf_viewer_page.dart (PdfViewerPage + PdfViewerPageController: download future, retry, save, share; mounted checks)
@@ -105,3 +105,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - Out of scope, existing behaviour: shareFile/MatrixFile.share may write a temp file for the share sheet; that is the user's explicit share, not the viewer.
 - **2026-12-19 10:40 · Kinan** — pre-process: blocker-rule left at default (wrong result incl. unmet DoD, data loss, crash, security hole) - fits: a decrypted file left on disk counts as a security hole. stop-after-fix stays off (real code). Scratch copies /tmp/e4msjd-scratch, /tmp/e4msjd-full, /tmp/e4msjd-base can be deleted.
 - **2026-12-19 11:20 · Kinan** — in-progress: full 'flutter test' after the pdfrx bump (plan 3) hung: flutter_tester sat at 0% CPU for 34 min with output piped to tail, so the hanging test file is unknown. Killed it. Per dispatcher, not rerunning the full suite before feature code; run single files (database_builder_test passed in pre-process). Full suite to run once at the end with -r expanded to a log file (/tmp/e4_fulltest.log) so a hang can be located. Also: flutter pub add/get modifies tracked macos/Flutter/GeneratedPluginRegistrant.swift (adds pdfium_flutter); reverted via git checkout to honour DoD 15 (no macos/ change); CI regenerates it.
+- **2026-12-19 11:21 · Kinan** — test/vodozemac/ (gitignored) did not exist in this worktree; test/utils/set_up_vodozemac.dart then runs scripts/prepare_vodozemac.sh (needs yq + curl) and every client test fails with 'cannot open libvodozemac_bindings_dart.so'. Copied the .so from /home/rukawa/projects/odango/test/vodozemac. Likely cause of the earlier full-suite hang too (not proven).
