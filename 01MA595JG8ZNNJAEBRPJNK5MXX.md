@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:25Z
-updated-at: 2026-12-19T10:48:53Z
+updated-at: 2026-12-19T10:48:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434850
 claimed-at: 2026-12-19T10:32:28Z
@@ -29,6 +29,12 @@ outcome-what: "Ran a 5-hunter Opus bug hunt over lib/ at 32a33f18a (chat/send/sc
 outcome-why: User asked for a bug hunt after the upstream sync so verified bugs land on the board as workable tickets
 outcome-resolves: "Every verified finding is its own ticket with repro and file:line; rejected suspicions and coverage/skips recorded in notes. Checked concurrency, error paths, unusual input, permissions in each module."
 review-summary: "Review of a no-code bug-hunt ticket (diff empty; worktree only carries the pre-existing CLAUDE.md/AGENTS.md/graphify cache changes, none from this ticket). The hunt read lib/ at 32a33f18a in five module groups and filed 49 fix tickets, all follows=NK5MXX, all in backlog, each with goal, DoD and a context naming file:line and a severity. Coverage and skips are in the 'hunt coverage' note; rejected suspicions and seed dispositions in the 'rejected suspicions' note. I spot-checked 13 tickets against the code at HEAD and the matrix-20.0.0 SDK source: 2T20QP, 01RGVS, 3HAVJ5, WFF38E, 1GR534, 2XMCK4, 67JJB5, CJF4MS, Y6QM17 (reproduced the Uri FormatException with dart run), 46GAAV, C0PBHH, PAZ2KR, KMCCMQ. Every one of the 13 core claims holds at the cited lines. No duplicates found; 2T20QP and VARNYD touch the same connect() cleanup in call_view_model.dart but have different triggers."
+review-gaps: |-
+  note: edge: DoD 3 asks for a repro in every context, but 23 of 49 have no repro step. Most state the trigger in prose (D2ZKZP, 75KJY4, CJF4MS, Y6QM17). GF0GM3, TTK30A, FTVFG1, GR1RJX, ZMJ0DH, 197YQ0 have no reproducible steps; GF0GM3 and ZMJ0DH also say part of the claim is unverified. Fix: add a repro note to each of those six.
+  note: edge: the 10 seeds S1-S10 are not described anywhere on the board, so a reader cannot check them. S2-S10 map to tickets in the rejected-suspicions note. S1 only says 'RV12 id has 43 not 44 chars; helper matrix_room_id.dart is right'; the note does not say whether S1 was rejected or filed (likely 67JJB5). Fix: one note listing S1-S10 with their text and outcome.
+  note: limit: tags push and settings are new on this board. No existing tag (bughunt, chat, ci, media, upstream-sync) fits notifications or settings, so they are acceptable. Call tickets went under chat, as no calls tag exists.
+  note: elsewhere: 2XMCK4 repro says to tap the video on Android or Linux. On Linux, video_player.dart:41 opens saveFile and never plays, so only voice messages trigger the bug there. Fix the repro on 2XMCK4.
+  note: elsewhere: 2T20QP and VARNYD both fix leftover delayed-leave and subscription state in connect() at call_view_model.dart:335-372. They are not duplicates, but fix them in one change.
 ---
 
 # Bug hunt over the whole app: find bugs and file one fix ticket each
