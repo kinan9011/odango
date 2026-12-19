@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:39:34Z
+updated-at: 2026-12-19T10:39:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -44,6 +44,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] isPdf input classes covered by one parametrised unit test: 'application/pdf', 'Application/PDF', 'application/pdf; charset=binary', missing mimetype + 'a.pdf', octet-stream + 'A.PDF', missing mimetype + 'a.txt', 'image/png' + 'x.pdf' (not PDF: a real mimetype wins), empty filename and body
 - [ ] acceptance rule: sending a non-PDF to the viewer (it then shows the error state with save/share) is the lesser mistake than sending a real PDF to save
 - [ ] an outgoing PDF still being sent (fileSendingStatus != null) keeps the save behaviour
+- [ ] error state with a 'try again' action for: download/decrypt failure, empty (0 byte) file, corrupt bytes, password-protected PDF (no password prompt in this ticket); closing the viewer while it loads throws nothing (no setState after dispose)
 
 ## Options
 
