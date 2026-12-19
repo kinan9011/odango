@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:40:11Z
+updated-at: 2026-12-19T10:40:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -67,6 +67,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] flutter pub add pdfrx (expect ^3.7.1 and the lock bumps listed in the package note); commit pubspec.yaml + pubspec.lock together
 - [ ] run full flutter test once right after the bump, before any feature code, so a failure from the hooks/webcrypto bump is not mixed up with the feature
 - [ ] failing parametrised unit test for the isPdf getter over the DoD 9 input list
+- [ ] add isPdf getter to lib/utils/matrix_sdk_extensions/event_extension.dart; unit test green
 
 ## Progress
 - **2026-12-19 10:32 · Kinan** — dispatcher: no open decisions (user decided viewer shape 2026-12-18). Transport: subagents (no herdr), die with dispatcher. Worktree /home/rukawa/projects/.worktrees/odango-E4MSJD on branch feat/E4MSJD from origin/main 32a33f18a. Never open PR/merge; push branch and stop.
