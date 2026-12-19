@@ -1,7 +1,7 @@
 ---
 id: 01MA595GGDM2C5JMMPPRE4MSJD
 title: In-app PDF viewer for PDF file messages
-status: backlog
+status: todo
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:32:36Z
+updated-at: 2026-12-19T10:32:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
