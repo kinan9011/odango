@@ -477,6 +477,8 @@ final c = visibleId(user.displayName!);
           'screen reader label, safeDisplayText',
       'lib/pages/chat/events/message_download_content.dart':
           'file name through safeDisplayText',
+      'lib/pages/pdf_viewer/pdf_viewer_page_view.dart':
+          'file name through safeDisplayText',
       'lib/utils/matrix_sdk_extensions/filament_gallery.dart':
           'validates the item name, never drawn here',
       'lib/utils/matrix_sdk_extensions/safe_localized_body.dart':
