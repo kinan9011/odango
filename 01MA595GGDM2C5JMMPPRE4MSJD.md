@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:07:22Z
+updated-at: 2026-12-19T12:07:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -163,3 +163,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - **2026-12-19 12:07 · Kinan** — bughunt: change: lib/pages/pdf_viewer/pdf_viewer_page_view.dart:63 - class: Try again after a PDF parse failure (corrupt bytes, wrong bytes under application/pdf, password-protected PDF) re-downloads the file and changes nothing: the new PdfViewer.data has the same PdfDocumentRefKey(eventId), so PdfViewer keeps the cached listenable with its stored error (pdfrx pdf_viewer.dart:510, error cleared only on release when the last listener goes); example: open a password-protected PDF -> 'This PDF could not be opened' -> Try again -> network refetch, same error; also no passwordProvider is passed, so encrypted PDFs can never open in-app (save/share still work); confirmed: read
 - **2026-12-19 12:07 · Kinan** — hunt report: 2 findings, both change (1 blocker), notes on E4MSJD; 0 pre-existing | read whole: lib/pages/pdf_viewer/pdf_viewer_page.dart, pdf_viewer_page_view.dart, message_download_content.dart, event_extension.dart isPdf, tests, pubspec/lock diff plus pdfrx 3.7.1 / pdfrx_engine 0.10.7 / pdfium_dart / boring hooks | not run: the gallery race (needs a real pdfium in widget tests); checked and clean: dispose during download (FutureBuilder, no setState), save/share/close tooltips, no temp file for openData (native in-memory, ownership not transferred so save after view keeps bytes), web assets bundled by pdfrx, mimetype params/casing/octet-stream fallback, sqlite3 3.5.0 unchanged and accepts hooks <3, Dart 3.14 matches local SDK 3.14.2; note: pdfium_dart and boring hooks download prebuilt binaries at build time (hash-verified) so builds need network
 - **2026-12-19 12:07 · Kinan** — bughunt: done at 9ddce50fd - 2 findings (2 change, 0 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: lib/l10n/intl_en.arb lib/pages/chat/events/message_download_content.dart lib/pages/pdf_viewer/pdf_viewer_page.dart lib/pages/pdf_viewer/pdf_viewer_page_view.dart lib/utils/matrix_sdk_extensions/event_extension.dart pubspec.lock pubspec.yaml test/bidi_surfaces_test.dart test/event_is_pdf_test.dart test/pdf_viewer_test.dart
+- **2026-12-19 12:07 · Kinan** — review: done at 9ddce50fd
