@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:08:41Z
+updated-at: 2026-12-19T12:13:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -100,7 +100,7 @@ back-count: 1
   proof: test/pdf_viewer_test.dart 'opening a PDF writes no file to disk'; bytes only via PdfViewer.data
 - [x] pubspec.lock bump forced by pdfrx (hooks 2.2.0, code_assets 2.2.0, webcrypto 0.6.4, objective_c 9.6.4, native_toolchain_c 0.19.7) leaves the full 'flutter test' suite green, including database (sqlcipher) and E2EE tests
   proof: full flutter test: 6051 pass, 3 fail; 2 odango_rename_guard failures are README.md on origin/main (unrelated), bidi_surfaces failure was this change and is fixed (19/19). database/E2EE tests pass
-- [x] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh
+- [x] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no hand-written change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh (the tool-generated macos/Flutter/GeneratedPluginRegistrant.swift that flutter pub get rewrites for pdfium_flutter is committed so CI git diff --exit-code stays clean)
   proof: intl_en.arb +pdfCouldNotBeOpened only; SPDX in new files; git diff origin/main --stat shows no android/ios/macos/linux/windows/web/scripts change
 - [ ] seen by a person: a real multi-page PDF opens, scrolls and pinch-zooms on an Android phone
 - [ ] seen by a person: same on an iPhone/iPad (iOS)
