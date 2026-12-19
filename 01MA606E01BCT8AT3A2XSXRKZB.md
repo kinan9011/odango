@@ -1,7 +1,7 @@
 ---
 id: 01MA606E01BCT8AT3A2XSXRKZB
 title: Fix README so odango_rename_guard_test passes on main
-status: backlog
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:32:39Z
+updated-at: 2026-12-19T10:32:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
