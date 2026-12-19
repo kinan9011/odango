@@ -22,7 +22,7 @@ related: []
 commits:
   - 993fa83622ed098aaaac63cce60e7de2a9a4ef0a
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:36:57Z
+updated-at: 2026-12-19T10:36:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
@@ -40,6 +40,7 @@ review-verdict-gaps: |-
   note: limit: DoD 3 (CI flutter_tests on the PR) is open: no PR and no CI run exist yet for fix/sxrkzb-readme-guard, so it can only be ticked after a person or the pr role opens the PR
   note: limit: the guard is a phrase allow-list (_docCredit, contains('fork of'), contains('no migration')), so prose has to bend to it; the new line 307 wording is stiff but truthful
   note: elsewhere: the heading anchor changed from #coming-from-fluffychat; no file in the repo links to it, but outside links would break
+review-check: "1. cd /home/rukawa/projects/.worktrees/odango-SXRKZB  2. TZ=Europe/Berlin fvm flutter test test/odango_rename_guard_test.dart  3. see 'All tests passed!' (19 tests)  4. open README.md at the section '## 🤝 Built on FluffyChat, made with love' (line 296) and read it to line 336: it says Odango is a fork of FluffyChat with the krille-chan/fluffychat link, keeps the AGPL-3.0-or-later lines, and says there is no migration of FluffyChat data  5. after a PR exists: its flutter_tests check is green or fails only the known chat_list_test baseline (DoD 3). Nothing to try in the app."
 ---
 
 # Fix README so odango_rename_guard_test passes on main
