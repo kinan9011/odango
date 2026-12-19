@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:24Z
+updated-at: 2026-12-19T12:03:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-19T10:32:26Z
 
 ## Definition of Done
 
-- [ ] Tapping a file message with mimetype application/pdf opens an in-app full-screen viewer; no external app is needed (decision user 2026-12-18)
+- [x] Tapping a file message with mimetype application/pdf opens an in-app full-screen viewer; no external app is needed (decision user 2026-12-18)
+  proof: lib/pages/chat/events/message_download_content.dart onTap -> showDialog(PdfViewerPage); test/pdf_viewer_test.dart 'a PDF opens in the viewer...'
 - [ ] Viewer supports page scrolling and pinch/zoom, and shows a loading state and an error state for a PDF that fails to open
 - [ ] App bar has save and share actions that reuse Event.saveFile and Event.shareFile
 - [ ] Works for encrypted rooms (PDF decrypted before display) and does not leave a decrypted temp file behind after the viewer closes
