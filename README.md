@@ -295,16 +295,16 @@ The native client uses the configured `website` as its OIDC `client_uri` and `de
 
 ## 🤝 Built on FluffyChat, made with love
 
-Odango is an independent derivative of [FluffyChat](https://github.com/krille-chan/fluffychat), created by Christian Kußowski and its contributors. Their work is the foundation of this project, and we are grateful to the people who made it possible.
+Odango is a fork of [FluffyChat](https://github.com/krille-chan/fluffychat), created by Christian Kußowski and its contributors. Their work is the foundation of this project, and we are grateful to the people who made it possible.
 
 - Odango retains the upstream AGPL-3.0-or-later license and copyright notices; see [NOTICE.md](NOTICE.md).
 - Although the repository is no longer a GitHub fork, upstream changes are monitored daily and integrated after review. See the [upstream maintenance process](docs/UPSTREAM.md).
 - Odango is not affiliated with, endorsed by, or supported by the FluffyChat project.
-- Please consider [supporting FluffyChat directly on Ko-fi](https://ko-fi.com/C1C86VN53). The in-app **Support Odango** dialog also explains the project's commitment to supporting its upstream foundation.
+- Please consider [supporting the FluffyChat project directly on Ko-fi](https://ko-fi.com/C1C86VN53). The in-app **Support Odango** dialog also explains the project's commitment to supporting its upstream foundation.
 
-### Coming from FluffyChat?
+### Coming from a FluffyChat installation?
 
-Odango is installed as a separate application (`de.swovo.odango`) and does not migrate local FluffyChat data. Sign in with your existing Matrix account to access your server-side conversations. To recover encrypted history, verify your new session or restore your encryption keys using your recovery key or another supported verification method. Local-only preferences and data are not automatically transferred.
+Odango is installed as a separate application (`de.swovo.odango`) with no migration of the data of a FluffyChat installation. Sign in with your existing Matrix account to access your server-side conversations. To recover encrypted history, verify your new session or restore your encryption keys using your recovery key or another supported verification method. Local-only preferences and data are not automatically transferred.
 
 ## 💖 Contributing
 
@@ -332,7 +332,7 @@ Odango is open source, and contributions are welcome. Bug reports, feature sugge
 
 Odango is licensed under the **GNU Affero General Public License, version 3 or later**. See [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) and [LICENSES](LICENSES/) for copyright, attribution and third-party licensing details.
 
-Special thanks to Christian Kußowski, the FluffyChat community and translators, the Matrix Foundation for its Apache-2.0-licensed [SAS emoji data](https://github.com/matrix-org/matrix-spec/blob/main/data-definitions/sas-emoji.json), and everyone contributing to the open Matrix ecosystem.
+Special thanks to Christian Kußowski, the FluffyChat contributors and translators, the Matrix Foundation for its Apache-2.0-licensed [SAS emoji data](https://github.com/matrix-org/matrix-spec/blob/main/data-definitions/sas-emoji.json), and everyone contributing to the open Matrix ecosystem.
 
 ---
 
