@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:39:45Z
+updated-at: 2026-12-19T10:39:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -50,6 +50,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh
 - [ ] seen by a person: a real multi-page PDF opens, scrolls and pinch-zooms on an Android phone
 - [ ] seen by a person: same on an iPhone/iPad (iOS)
+- [ ] seen by a person: same in a browser on the web build (pdfium.wasm loads; check devtools network for packages/pdfrx/assets/pdfium.wasm, no console CSP/wasm errors)
 
 ## Options
 
