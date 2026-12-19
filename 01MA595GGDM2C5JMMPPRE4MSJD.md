@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:55Z
+updated-at: 2026-12-19T12:03:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -51,7 +51,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: only message_download_content.dart touched in chat/events; file_bubble_view.dart unchanged (git diff origin/main --stat)
 - [x] isPdf input classes covered by one parametrised unit test: 'application/pdf', 'Application/PDF', 'application/pdf; charset=binary', missing mimetype + 'a.pdf', octet-stream + 'A.PDF', missing mimetype + 'a.txt', 'image/png' + 'x.pdf' (not PDF: a real mimetype wins), empty filename and body
   proof: test/event_is_pdf_test.dart: 9 parametrised cases, 9/9 pass
-- [ ] acceptance rule: sending a non-PDF to the viewer (it then shows the error state with save/share) is the lesser mistake than sending a real PDF to save
+- [x] acceptance rule: sending a non-PDF to the viewer (it then shows the error state with save/share) is the lesser mistake than sending a real PDF to save
+  proof: event_extension.dart isPdf: real mimetype wins, extension only as fallback; viewer error state keeps save/share (test 'corrupt bytes shows the error state')
 - [ ] an outgoing PDF still being sent (fileSendingStatus != null) keeps the save behaviour
 - [ ] error state with a 'try again' action for: download/decrypt failure, empty (0 byte) file, corrupt bytes, password-protected PDF (no password prompt in this ticket); closing the viewer while it loads throws nothing (no setState after dispose)
 - [ ] no decrypted file on disk: bytes go to PdfViewer.data in memory; a test opens a PDF and asserts no new file under Directory.systemTemp or Pdfrx.cacheDirectoryPath
