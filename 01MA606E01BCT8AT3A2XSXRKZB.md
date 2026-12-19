@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:32:47Z
+updated-at: 2026-12-19T10:35:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-19T10:32:26Z
 
 ## Definition of Done
 
-- [ ] test/odango_rename_guard_test.dart passes (both tests) with TZ=Europe/Berlin on the Flutter version in .fvmrc
+- [x] test/odango_rename_guard_test.dart passes (both tests) with TZ=Europe/Berlin on the Flutter version in .fvmrc
+  proof: TZ=Europe/Berlin fvm flutter test test/odango_rename_guard_test.dart: 19/19 pass (README.md lines 298,303,305,307,335 reworded)
 - [ ] README still credits FluffyChat and keeps the AGPL licence statement
 - [ ] CI flutter_tests on the PR for this ticket is green or only fails the known chat_list_test baseline
 
