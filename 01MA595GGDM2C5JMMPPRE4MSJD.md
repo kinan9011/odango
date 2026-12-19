@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:04:05Z
+updated-at: 2026-12-19T12:04:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -61,7 +61,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: test/pdf_viewer_test.dart 'opening a PDF writes no file to disk'; bytes only via PdfViewer.data
 - [x] pubspec.lock bump forced by pdfrx (hooks 2.2.0, code_assets 2.2.0, webcrypto 0.6.4, objective_c 9.6.4, native_toolchain_c 0.19.7) leaves the full 'flutter test' suite green, including database (sqlcipher) and E2EE tests
   proof: full flutter test: 6051 pass, 3 fail; 2 odango_rename_guard failures are README.md on origin/main (unrelated), bidi_surfaces failure was this change and is fixed (19/19). database/E2EE tests pass
-- [ ] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh
+- [x] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh
+  proof: intl_en.arb +pdfCouldNotBeOpened only; SPDX in new files; git diff origin/main --stat shows no android/ios/macos/linux/windows/web/scripts change
 - [ ] seen by a person: a real multi-page PDF opens, scrolls and pinch-zooms on an Android phone
 - [ ] seen by a person: same on an iPhone/iPad (iOS)
 - [ ] seen by a person: same in a browser on the web build (pdfium.wasm loads; check devtools network for packages/pdfrx/assets/pdfium.wasm, no console CSP/wasm errors)
