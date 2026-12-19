@@ -41,8 +41,9 @@ def prepare_flutter()
 end
 
 platform :mac do
-  desc "Push a new release candidate to TestFlight"
-  lane :rc do
+  desc "Push a new release candidate to TestFlight. Pass internal_only:true to skip external testers"
+  lane :rc do |options|
+    internal_only = options[:internal_only]
     app_store_connect_api_key(
       key_id: "WKJ29KTTVG",
       issuer_id: "45baf3e5-c238-4604-b0ab-fdaf18e75796",
@@ -64,8 +65,8 @@ platform :mac do
     begin
       upload_to_testflight(
         app_platform: "osx",
-        distribute_external: true,
-        groups: "Beta",
+        distribute_external: !internal_only,
+        groups: internal_only ? nil : "Beta",
         changelog: "Please search for regressions and report them on: https://github.com/kinan9011/odango/issues"
       )
     rescue => e
