@@ -22,7 +22,7 @@ related: []
 commits:
   - 993fa83622ed098aaaac63cce60e7de2a9a4ef0a
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:36:59Z
+updated-at: 2026-12-19T10:37:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
@@ -64,3 +64,6 @@ review-check: "1. cd /home/rukawa/projects/.worktrees/odango-SXRKZB  2. TZ=Europ
 
 ## Progress
 - **2026-12-19 10:35 · Kinan** — Fixed README (option a), guard untouched. Guard credit regex _docCredit needs phrases like 'FluffyChat project/contributors/installation'; 'fork of' and lowercase 'no migration' are literal contains() checks. Rejected relaxing guard: it protects trademark/credit rule.
+- **2026-12-19 10:37 · Kinan** — bughunt: pre-existing: NOTICE.md:24 - class: docs claim fewer upstream links than the app and README actually carry; example: NOTICE says 'the only link to the FluffyChat project is its source repository', but the About dialog row aboutSupportFluffyChat (lib/utils/platform_infos.dart:104) opens AppConfig.upstreamSupportUrl = ko-fi.com/post/How-can-I-support-FluffyChat-J2G325WE6I (lib/config/app_config.dart:38), and README.md:303 links a third target, ko-fi.com/C1C86VN53 (URL unchanged by 993fa83, only the link text changed); blame: NOTICE line 5b0cd65 (2026-11-19, before the ticket); read
+- **2026-12-19 10:37 · Kinan** — review: done at 993fa8362
+- **2026-12-19 10:37 · Kinan** — hunt report: 1 finding, 0 change, 1 pre-existing, as a note on SXRKZB | read whole: README.md; cross-read NOTICE.md, PRIVACY.md, CHANGELOG.md, CONTRIBUTING.md, docs/UPSTREAM.md, lib/l10n/intl_en.arb credit keys, About dialog, test/odango_rename_guard_test.dart; ran TZ=Europe/Berlin fvm flutter test test/odango_rename_guard_test.dart: 19/19 pass | not checked: whether ko-fi.com/C1C86VN53 is still the upstream author's page (no network check); the guard's per-line credit regex exempts any line holding a credit phrase anywhere, but every README line 296-335 is real credit or the factual no-migration note, so no loophole is exploited
