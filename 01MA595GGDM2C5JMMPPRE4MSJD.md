@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:41:41Z
+updated-at: 2026-12-19T11:20:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -104,3 +104,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - Tests: pattern of test/message_content_media_test.dart (ChatPageHarness, filamentGalleryContent() already has two encrypted application/pdf attachments). FakeMatrixApi has no media, so download fails -> error state; that proves tap->viewer and the error path without pdfium. Rendering test: real PDFium works under flutter test on Linux (proved), so one test stores a tiny unencrypted PDF via client.database.storeFile(mxc, bytes) (downloadAndDecryptAttachment reads that cache first) and uses tester.runAsync to see PdfViewer get a document, and asserts no new file in Directory.systemTemp / Pdfrx.cacheDirectoryPath. If runAsync + FFI proves flaky, drop that one to a plain test() on PdfDocument.openData and say so in a note; do not fake pdfrx.
 - Out of scope, existing behaviour: shareFile/MatrixFile.share may write a temp file for the share sheet; that is the user's explicit share, not the viewer.
 - **2026-12-19 10:40 · Kinan** — pre-process: blocker-rule left at default (wrong result incl. unmet DoD, data loss, crash, security hole) - fits: a decrypted file left on disk counts as a security hole. stop-after-fix stays off (real code). Scratch copies /tmp/e4msjd-scratch, /tmp/e4msjd-full, /tmp/e4msjd-base can be deleted.
+- **2026-12-19 11:20 · Kinan** — in-progress: full 'flutter test' after the pdfrx bump (plan 3) hung: flutter_tester sat at 0% CPU for 34 min with output piped to tail, so the hanging test file is unknown. Killed it. Per dispatcher, not rerunning the full suite before feature code; run single files (database_builder_test passed in pre-process). Full suite to run once at the end with -r expanded to a log file (/tmp/e4_fulltest.log) so a hang can be located. Also: flutter pub add/get modifies tracked macos/Flutter/GeneratedPluginRegistrant.swift (adds pdfium_flutter); reverted via git checkout to honour DoD 15 (no macos/ change); CI regenerates it.
