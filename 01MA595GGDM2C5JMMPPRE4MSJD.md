@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:40:27Z
+updated-at: 2026-12-19T10:40:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -76,6 +76,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] render test: storeFile a tiny PDF in client.database, open viewer under tester.runAsync, document loads; assert no new file in systemTemp / Pdfrx.cacheDirectoryPath
 - [ ] run the CI lint gate from CLAUDE.md on the changed files (format, analyze, dart_code_linter metrics/unused-code/unused-files/unused-l10n, license_checker, dependency_validator, empty-arb grep, commented-code grep)
 - [ ] flutter build web locally as a smoke check (prepare-web.sh first) and note result; graphify update .
+- [ ] jaira note what the person must look at (DoD 16-20) and how to get a test PDF into an encrypted room
 
 ## Progress
 - **2026-12-19 10:32 · Kinan** — dispatcher: no open decisions (user decided viewer shape 2026-12-18). Transport: subagents (no herdr), die with dispatcher. Worktree /home/rukawa/projects/.worktrees/odango-E4MSJD on branch feat/E4MSJD from origin/main 32a33f18a. Never open PR/merge; push branch and stop.
