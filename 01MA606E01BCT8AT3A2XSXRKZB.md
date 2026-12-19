@@ -1,0 +1,45 @@
+---
+id: 01MA606E01BCT8AT3A2XSXRKZB
+title: Fix README so odango_rename_guard_test passes on main
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "flutter_tests is green on main again: the README satisfies test/odango_rename_guard_test.dart, so PR #34 and later PRs stop failing on it."
+context: |-
+  flutter_tests fails on main and on PR #34 (run 50416778796, rerun job 155577231429). 6032 tests pass, 2 fail, both in test/odango_rename_guard_test.dart.
+  Failing test 1: 'visible name documents mention FluffyChat only as credit' - README.md lines 303, 305, 307, 335 mention FluffyChat outside a credit.
+  Failing test 2: 'identity the fork keeps its licence and credit' - expects the text 'fork of' in README.md; main's README says 'independent derivative' instead.
+  Cause: README rewrite in PR #32 (b3fb1b0f6, on main as f47a0e5f2). PR #32's own CI (run 47565045787, 2026-12-05) failed the same two tests and was merged anyway.
+  Two ways to fix: (a) edit README.md so it passes the guard, (b) change the guard test. Look at what the guard protects (trademark/credit rule) before relaxing it; (a) is preferred.
+  Work on a branch from main, not on upstream-sync/2026-12-18: that branch does not have the README and editing it there would conflict.
+  Found by the HGM8XB fixer 2026-12-19. Not caused by the upstream merge.
+definition-of-done: test/odango_rename_guard_test.dart passes (both tests) with TZ=Europe/Berlin on the Flutter version in .fvmrc
+tags:
+  - ci
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-19T01:55:50Z
+updated-at: 2026-12-19T01:55:50Z
+---
+
+# Fix README so odango_rename_guard_test passes on main
+
+## Definition of Done
+
+- [ ] test/odango_rename_guard_test.dart passes (both tests) with TZ=Europe/Berlin on the Flutter version in .fvmrc
+- [ ] README still credits FluffyChat and keeps the AGPL licence statement
+- [ ] CI flutter_tests on the PR for this ticket is green or only fails the known chat_list_test baseline
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
