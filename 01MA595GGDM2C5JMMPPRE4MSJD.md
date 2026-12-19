@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:57Z
+updated-at: 2026-12-19T12:03:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -53,7 +53,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: test/event_is_pdf_test.dart: 9 parametrised cases, 9/9 pass
 - [x] acceptance rule: sending a non-PDF to the viewer (it then shows the error state with save/share) is the lesser mistake than sending a real PDF to save
   proof: event_extension.dart isPdf: real mimetype wins, extension only as fallback; viewer error state keeps save/share (test 'corrupt bytes shows the error state')
-- [ ] an outgoing PDF still being sent (fileSendingStatus != null) keeps the save behaviour
+- [x] an outgoing PDF still being sent (fileSendingStatus != null) keeps the save behaviour
+  proof: message_download_content.dart fileSendingStatus == null guard; test 'a PDF that is still being sent keeps the save behaviour'
 - [ ] error state with a 'try again' action for: download/decrypt failure, empty (0 byte) file, corrupt bytes, password-protected PDF (no password prompt in this ticket); closing the viewer while it loads throws nothing (no setState after dispose)
 - [ ] no decrypted file on disk: bytes go to PdfViewer.data in memory; a test opens a PDF and asserts no new file under Directory.systemTemp or Pdfrx.cacheDirectoryPath
 - [ ] pubspec.lock bump forced by pdfrx (hooks 2.2.0, code_assets 2.2.0, webcrypto 0.6.4, objective_c 9.6.4, native_toolchain_c 0.19.7) leaves the full 'flutter test' suite green, including database (sqlcipher) and E2EE tests
