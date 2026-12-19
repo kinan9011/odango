@@ -23,7 +23,8 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-18T19:13:23Z
+updated-at: 2026-12-19T10:32:24Z
+updated-by: Kinan
 ---
 
 # In-app PDF viewer for PDF file messages
