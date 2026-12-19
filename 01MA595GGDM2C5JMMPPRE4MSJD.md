@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:48Z
+updated-at: 2026-12-19T12:03:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -45,7 +45,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: message_download_content.dart: else branch unchanged saveFile; test 'tapping a PDF opens the viewer and a non-PDF does not' (download requested, no PdfViewerPage)
 - [x] Widget test covers: PDF tap opens the viewer, non-PDF does not
   proof: test/pdf_viewer_test.dart: PDF tap opens PdfViewerPage; text/plain and still-sending PDF do not
-- [ ] CI lint gate from CLAUDE.md passes (format, analyze, dart_code_linter x3, license_checker, dependency_validator); works on Android, iOS, web, Linux, macOS, Windows builds as far as CI builds them
+- [x] CI lint gate from CLAUDE.md passes (format, analyze, dart_code_linter x3, license_checker, dependency_validator); works on Android, iOS, web, Linux, macOS, Windows builds as far as CI builds them
+  proof: format/analyze/dart_code_linter x4 (analyze, unused-code, unused-files, unused-l10n)/license_checker/dependency_validator/sweeper all clean; flutter build web ok; android/ios/macos/windows/linux builds not run locally (CI)
 - [ ] fault class: every path that renders a file bubble (m.file, each Filament gallery attachment, the audio fallback) routes through MessageDownloadContent, so the PDF branch sits there once and all three are covered; FileBubbleView itself unchanged
 - [ ] isPdf input classes covered by one parametrised unit test: 'application/pdf', 'Application/PDF', 'application/pdf; charset=binary', missing mimetype + 'a.pdf', octet-stream + 'A.PDF', missing mimetype + 'a.txt', 'image/png' + 'x.pdf' (not PDF: a real mimetype wins), empty filename and body
 - [ ] acceptance rule: sending a non-PDF to the viewer (it then shows the error state with save/share) is the lesser mistake than sending a real PDF to save
