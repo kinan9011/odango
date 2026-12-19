@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:43:01Z
+updated-at: 2026-12-19T12:46:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -171,3 +171,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - **2026-12-19 12:07 · Kinan** — review: fix-now: (1) pdf_viewer_page_view.dart: show the spinner while snapshot.connectionState != done, before the hasError check, so Try again after a failed download gives feedback. (2) test/pdf_viewer_test.dart 'opening a PDF writes no file to disk': wait until the PdfViewer documentRef listenable has a document and assert 'This PDF could not be opened' is absent before checking the disk (reviewer probe saw document=null at the assert).
 - **2026-12-19 12:07 · Kinan** — review: blocker DoD 7: CI build_debug_web (.github/workflows/integrate.yaml:151-153) runs flutter pub get then git diff --exit-code. pub get on Linux regenerates macos/Flutter/GeneratedPluginRegistrant.swift (+import pdfium_flutter, +PDFiumFlutterPlugin.register), which in-progress reverted to keep DoD 15. Reproduced in the worktree. Fix: commit the regenerated file and reword DoD 15 to exempt generated plugin registrants (no hand-written platform code). Reviewer restored the file after the probe; worktree clean except untracked graphify-out/cache/.
 - **2026-12-19 12:13 · Kinan** — round 2: documentKey = eventId|attachmentMxcUrl|attempt (PdfViewer.data has no PdfDocumentRefKey param, only sourceName; pdfrx caches by it, pdf_document_ref.dart:87). Spinner now shown while connectionState != done, which also unmounts the old PdfViewer on retry so its cached error is released. Ablation: dropping attempt from the key fails 'corrupt bytes' under --plain-name (stale cached error shared across tests), so it is kept. Password-protected PDFs: still error banner, no prompt (out of scope). Registrant file committed; flutter pub get then git diff --exit-code clean. Full flutter test running.
+- **2026-12-19 12:46 · Kinan** — bughunt: change: lib/pages/pdf_viewer/pdf_viewer_page_view.dart:100 - class: PDFs with a user (open) password can never be viewed in-app, because PdfViewer.data gets no passwordProvider and pdfrx only tries the empty password; carried over from round 1 (second half of the Try again finding), not addressed by 8f9dfee4f; example: open a password-protected PDF -> 'This PDF could not be opened' -> Try again now re-downloads under key ...|1, parses again and fails the same way, every tap; save/share still work, so not a blocker; confirmed: read (no passwordProvider in PdfViewerParams or PdfViewer.data call)
