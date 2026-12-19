@@ -114,6 +114,7 @@ class _ChatEmojiPickerState extends State<ChatEmojiPicker>
                         onBackspacePressed: controller.emojiPickerBackspace,
                         config: Config(
                           locale: Localizations.localeOf(context),
+                          emojiSet: getEmojiSetFromAllLocales,
                           emojiViewConfig: EmojiViewConfig(
                             columns: AppInChat.emojiColumns,
                             emojiSizeMax: AppInChat.emojiSize,

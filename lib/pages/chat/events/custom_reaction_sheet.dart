@@ -44,6 +44,7 @@ Future<String?> showCustomReactionSheet(BuildContext context, Room room) {
                           Navigator.of(context).pop(emoji.emoji),
                       config: Config(
                         locale: Localizations.localeOf(context),
+                        emojiSet: getEmojiSetFromAllLocales,
                         emojiViewConfig: const EmojiViewConfig(
                           backgroundColor: Colors.transparent,
                         ),
