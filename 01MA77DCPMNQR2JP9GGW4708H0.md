@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T13:21:13Z
-updated-at: 2026-12-19T15:34:33Z
+updated-at: 2026-12-19T15:34:35Z
 assignee: Kinan
 updated-by: Kinan
 ---
@@ -32,7 +32,8 @@ updated-by: Kinan
   proof: PR 35 merged as 01e507b0b, CI green
 - [x] PR 36 CI green: lockfile current and native build deps installed in CI
   proof: PR 36 merged as d9587aeb7, CI green
-- [ ] PR 37 CI green: deprecated emoji API migrated, 3 goldens regenerated
+- [x] PR 37 CI green: deprecated emoji API migrated, 3 goldens regenerated
+  proof: PR 37 merged as 7b98bc0ea, 11/11 checks green (run 50500194422)
 - [ ] PR 38 CI green after rebase on main
 
 ## Options
