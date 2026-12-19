@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:25Z
-updated-at: 2026-12-19T10:49:20Z
+updated-at: 2026-12-19T11:00:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434850
 claimed-at: 2026-12-19T10:32:28Z
@@ -76,3 +76,4 @@ review-check: "1. Run: jaira list --json and count the tickets whose follows end
 - **2026-12-19 10:45 · Kinan** — bughunt: done at 32a33f18a - 49 findings (tickets) in 5 module groups, first hunt; concurrency, error paths, input, permissions checked; tickets: 2T20QP VARNYD 9JME5J RC3DKE 0AYZXA 83YV7W GF0GM3 TTK30A TBHEEJ FE384Q WFF38E PAZ2KR 3KZ4KA 7MV9QG KMCCMQ HMXMC6 STPGFX 3E5TZZ Y7T3SZ 75KJY4 1GR534 2XMCK4 NH0VYA JPZBSR QWTWVT C8R52R 9TC9KA Y5CSRX 35Q20W 01RGVS 3HAVJ5 7K25MN 46GAAV C0PBHH 197YQ0 ZMJ0DH XJG7CW WVDBTZ F898XC FTVFG1 67JJB5 CJF4MS YJPH6H Y6QM17 D2ZKZP PB34MW EHNZTA PWHPQD GR1RJX; files: see hunt coverage note
 - **2026-12-19 10:49 · Kinan** — review: done at 32a33f18a
 - **2026-12-19 10:49 · Kinan** — report: bug hunt of 5 module groups at 32a33f18a filed 49 fix tickets (all follow NK5MXX, all in backlog, new tags push and settings); review spot-checked 13 of 49, all hold, verdict accept; no source changed | signoff, context unknown (subagent transport, workers do not outlive me) | person must accept in signoff; 23 contexts lack a repro step (GF0GM3 TTK30A FTVFG1 GR1RJX ZMJ0DH 197YQ0 have none), thin coverage in events/* bubbles, beacon_parser/geo_uri/live_locations, round_video, iOS share extension, widgets/app_lock.dart; 36 tickets not independently re-verified
+- **2026-12-19 11:00 · Kinan** — accepted by Kinan in chat 2026-12-19 ("i accept the tickets"); moved to done by teamlead with --force to carry out that decision; no seen-by-a-person items were open.
