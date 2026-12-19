@@ -553,6 +553,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "הקבוצה ציבורית",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groupWith": "קבוצה עם {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1366,6 +1371,10 @@
         "placeholders": {}
     },
     "@reportMessage": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

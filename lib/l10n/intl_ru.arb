@@ -702,6 +702,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Публичная группа",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Группы",
     "@groups": {
         "type": "String",
@@ -1380,6 +1385,11 @@
     },
     "sourceCode": "Исходный код",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Публичное пространство",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

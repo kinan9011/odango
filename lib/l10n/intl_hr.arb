@@ -688,6 +688,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Grupa je javna",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Grupe",
     "@groups": {
         "type": "String",
@@ -1333,6 +1338,11 @@
     },
     "sourceCode": "Izvorni kȏd",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Prostor je javan",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

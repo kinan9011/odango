@@ -649,6 +649,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "O grupo é público",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Grupos",
     "@groups": {
         "type": "String",
@@ -1525,6 +1530,11 @@
     "reopenChat": "Reabrir chat",
     "unpin": "Desfixar",
     "@unpin": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "O espaço é público",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

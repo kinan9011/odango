@@ -703,6 +703,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Le groupe est public",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Groupes",
     "@groups": {
         "type": "String",
@@ -1390,6 +1395,11 @@
     },
     "sourceCode": "Code source",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "L'espace est public",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

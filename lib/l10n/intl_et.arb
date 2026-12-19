@@ -702,6 +702,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Jututuba on avalik",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Jututoad",
     "@groups": {
         "type": "String",
@@ -1389,6 +1394,11 @@
     },
     "sourceCode": "Lähtekood",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Kogukond on avalik",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

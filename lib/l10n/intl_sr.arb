@@ -654,6 +654,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Група је јавна",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Групе",
     "@groups": {
         "type": "String",
@@ -1658,6 +1663,10 @@
                 "type": "int"
             }
         }
+    },
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
     },
     "@userLevel": {
         "type": "String",

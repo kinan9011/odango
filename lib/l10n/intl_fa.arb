@@ -856,6 +856,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "گروه عمومی است",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groupWith": "گروه با {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1722,6 +1727,11 @@
     },
     "sourceCode": "کد منبع",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "فضا عمومی است",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

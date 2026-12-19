@@ -814,6 +814,11 @@
     },
     "chatDescription": "Апісанне чату",
     "chatDescriptionHasBeenChanged": "Апісанне чату зменена",
+    "groupIsPublic": "Група публічная",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Групы",
     "@groups": {
         "type": "String",
@@ -1185,6 +1190,11 @@
     },
     "sourceCode": "Зыходны код",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Прастора публічна",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

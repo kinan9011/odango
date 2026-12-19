@@ -703,6 +703,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Grup herkese açık",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Gruplar",
     "@groups": {
         "type": "String",
@@ -1390,6 +1395,11 @@
     },
     "sourceCode": "Kaynak kodları",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Alan herkese açık",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

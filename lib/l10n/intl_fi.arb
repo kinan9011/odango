@@ -545,6 +545,11 @@
         "type": "String",
         "placeholders": {}
     },
+    "groupIsPublic": "Ryhmä on julkinen",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "groups": "Ryhmät",
     "@groups": {
         "type": "String",
@@ -1263,6 +1268,11 @@
     },
     "sourceCode": "Lähdekoodi",
     "@sourceCode": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Tila on julkinen",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
