@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:07:20Z
+updated-at: 2026-12-19T12:07:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -53,6 +53,15 @@ review-verdict-gaps: |-
   note: limit: password-protected PDF shows the error state, no password prompt and no test fixture (DoD 12 says so)
   note: limit: save/share in the app bar fetch the file again via saveFile/shareFile (DoD 3 asks for that reuse)
   note: elsewhere: full suite: 2 odango_rename_guard_test failures on README.md exist on origin/main (branch fix/sxrkzb-readme-guard)
+review-check: |-
+  1. cd /home/rukawa/projects/.worktrees/odango-E4MSJD && flutter pub get && git diff --exit-code  -> must print nothing (today it shows macos/Flutter/GeneratedPluginRegistrant.swift)
+  2. TZ=Europe/Berlin flutter test test/event_is_pdf_test.dart test/pdf_viewer_test.dart  -> All tests passed (20)
+  3. flutter run -d linux (or android), open a chat, tap a PDF file bubble  -> full-screen page with close, file name, save and share icons; spinner, then pages
+  4. Scroll a multi-page PDF and pinch-zoom (ctrl+wheel/trackpad on desktop)  -> pages scroll and zoom (DoD 16 Android, 17 iOS, 19 Linux/macOS/Windows)
+  5. Tap a .txt file  -> it is saved as before, no viewer
+  6. Web: ./scripts/prepare-web.sh && flutter run -d chrome, open a PDF  -> devtools Network loads packages/pdfrx/assets/pdfium.wasm, no CSP/wasm errors in console (DoD 18)
+  7. In an E2EE room, send a PDF from Element, open it here  -> it renders; press save and share in the app bar  -> save dialog and share sheet work (DoD 20)
+  8. Send a renamed non-PDF called x.pdf with no mimetype  -> viewer shows 'This PDF could not be opened' with Try again, save and share still in the app bar
 ---
 
 # In-app PDF viewer for PDF file messages
