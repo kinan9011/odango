@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:41:23Z
+updated-at: 2026-12-19T10:41:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -64,7 +64,7 @@ claimed-at: 2026-12-19T10:32:26Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] confirm HGM8XB is merged into origin/main (32a33f18a merged PR #34) and the branch starts from it; else stack on its branch
-- [ ] flutter pub add pdfrx (expect ^3.7.1 and the lock bumps listed in the package note); commit pubspec.yaml + pubspec.lock together
+- [~] flutter pub add pdfrx (expect ^3.7.1 and the lock bumps listed in the package note); commit pubspec.yaml + pubspec.lock together
 - [ ] run full flutter test once right after the bump, before any feature code, so a failure from the hooks/webcrypto bump is not mixed up with the feature
 - [ ] failing parametrised unit test for the isPdf getter over the DoD 9 input list
 - [ ] add isPdf getter to lib/utils/matrix_sdk_extensions/event_extension.dart; unit test green
