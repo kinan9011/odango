@@ -13,7 +13,9 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T16:51:29Z
-updated-at: 2026-12-19T16:51:29Z
+updated-at: 2026-12-19T16:51:41Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # Merge upstream FluffyChat 38b86d00a (issue #30)
