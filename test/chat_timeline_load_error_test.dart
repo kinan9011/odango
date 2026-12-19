@@ -21,7 +21,7 @@ class _FlakyRoom extends Room {
   Completer<void>? gate;
 
   _FlakyRoom(String id, Client client)
-    : super(id: id, client: client, membership: Membership.join);
+    : super(id: RoomId(id), client: client, membership: Membership.join);
 
   @override
   Future<Timeline> getTimeline({
@@ -30,7 +30,7 @@ class _FlakyRoom extends Room {
     void Function(int insertID)? onInsert,
     void Function()? onNewEvent,
     void Function()? onUpdate,
-    String? eventContextId,
+    EventId? eventContextId,
     int? limit = Room.defaultHistoryCount,
   }) async {
     attempts++;

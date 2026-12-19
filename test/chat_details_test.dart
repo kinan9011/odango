@@ -414,8 +414,8 @@ void main() {
         'info': {'size': 2048},
       },
       room: room,
-      eventId: '\$f${counter++}',
-      senderId: '@p1:example.org',
+      eventId: EventId('\$f${counter++}'),
+      senderId: UserId('@p1:example.org'),
       originServerTs: DateTime(2030, 3, 4),
     );
 

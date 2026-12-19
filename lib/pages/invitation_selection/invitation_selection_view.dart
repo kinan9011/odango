@@ -13,6 +13,7 @@ import 'package:odango/pages/invitation_selection/selection_chips.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/chat/text_direction.dart';
 import 'package:odango/utils/invite_selection.dart';
+import 'package:odango/utils/matrix_sdk_extensions/user_id_extension.dart';
 import 'package:odango/widgets/adaptive_dialogs/dialog_text_field.dart';
 import 'package:odango/widgets/matrix.dart';
 import 'package:odango/widgets/settings/settings_field_row.dart';
@@ -29,8 +30,7 @@ class InvitationSelectionView extends StatelessWidget {
     for (final profile in controller.foundProfiles)
       InviteCandidate(
         id: profile.userId,
-        displayName:
-            profile.displayName ?? profile.userId.localpart ?? profile.userId,
+        displayName: profile.displayName ?? profile.userId.localpartOrId,
         avatarUrl: profile.avatarUrl,
       ),
   ];
@@ -40,7 +40,7 @@ class InvitationSelectionView extends StatelessWidget {
     final l10n = L10n.of(context);
     final room = Matrix.of(
       context,
-    ).client.getRoomById(controller.widget.roomId);
+    ).client.getRoomById(RoomId(controller.widget.roomId));
     if (room == null) {
       return SettingsScaffold(
         title: l10n.oopsSomethingWentWrong,
@@ -143,9 +143,7 @@ class InvitationSelectionView extends StatelessWidget {
                         InviteCandidate(
                           id: user.id,
                           displayName:
-                              user.displayName ??
-                              user.id.localpart ??
-                              l10n.user,
+                              user.displayName ?? user.id.localpartOrId,
                           avatarUrl: user.avatarUrl,
                         ),
                     ],

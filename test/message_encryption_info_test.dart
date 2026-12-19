@@ -36,14 +36,14 @@ void main() {
     Map<String, Object?>? original,
     String sender = alice,
   }) => Event(
-    eventId: r'$msg',
+    eventId: EventId(r'$msg'),
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': 'hi'},
-    senderId: sender,
+    senderId: UserId(sender),
     originServerTs: DateTime(2026),
     room: h.room,
     originalSource: MatrixEvent(
-      eventId: r'$msg',
+      eventId: EventId(r'$msg'),
       type: type,
       content:
           original ??
@@ -52,7 +52,7 @@ void main() {
             'session_id': 'S1',
             'device_id': 'CLAIMED',
           },
-      senderId: sender,
+      senderId: UserId(sender),
       originServerTs: DateTime(2026),
     ),
   );
@@ -98,10 +98,10 @@ void main() {
     () async {
       final info = await MessageEncryptionInfo.of(
         Event(
-          eventId: r'$plain',
+          eventId: EventId(r'$plain'),
           type: EventTypes.Message,
           content: {'msgtype': 'm.text', 'body': 'hi'},
-          senderId: alice,
+          senderId: UserId(alice),
           originServerTs: DateTime(2026),
           room: h.room,
         ),

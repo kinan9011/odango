@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -38,8 +40,8 @@ void main() {
           },
         },
         room: powers,
-        eventId: r'$pl',
-        senderId: '@owner:example.org',
+        eventId: EventId(r'$pl'),
+        senderId: UserId('@owner:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -53,7 +55,7 @@ void main() {
   tearDown(h.tearDown);
 
   User user(String id, {String? name, String membership = 'join'}) =>
-      User(id, room: powers, displayName: name, membership: membership);
+      User(UserId(id), room: powers, displayName: name, membership: membership);
 
   Future<void> show(
     WidgetTester tester,

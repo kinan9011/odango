@@ -51,8 +51,8 @@ void main() {
       type: EventTypes.Message,
       content: {'msgtype': 'm.image', 'body': '$id.jpg', ...extra},
       room: harness.fixtureRoom,
-      eventId: id,
-      senderId: '@alice:example.org',
+      eventId: EventId(id),
+      senderId: UserId('@alice:example.org'),
       originServerTs: DateTime.utc(2026, 11, 24, 12, 0, seconds),
     );
 
@@ -120,8 +120,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': 'm.video', 'body': 'v.mp4'},
         room: harness.fixtureRoom,
-        eventId: 'v',
-        senderId: '@alice:example.org',
+        eventId: EventId('v'),
+        senderId: UserId('@alice:example.org'),
         originServerTs: DateTime.utc(2026, 11, 24, 12, 0, 0),
       );
       final events = [video, photo('p1', 1), photo('p2', 2)];

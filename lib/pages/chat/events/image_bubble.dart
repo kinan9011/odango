@@ -9,8 +9,10 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_config.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/utils/file_description.dart';
+import 'package:odango/utils/spoiler_extension.dart';
 import 'package:odango/utils/url_launcher.dart';
 import 'package:odango/widgets/mxc_image.dart';
+import 'package:odango/widgets/spoiler.dart';
 
 import '../../../widgets/blur_hash.dart';
 
@@ -53,6 +55,7 @@ class ImageBubble extends StatelessWidget {
     var borderRadius =
         this.borderRadius ?? BorderRadius.circular(AppConfig.borderRadius);
 
+    final isSpoiler = event.isMsc4193Spoiler;
     final fileDescription = event.fileDescription;
     final textColor = this.textColor;
 
@@ -86,7 +89,8 @@ class ImageBubble extends StatelessWidget {
               children: [
                 Hero(
                   tag: event.eventId,
-                  child: AppSettings.showThumbnailsInTimeline.value
+                  child:
+                      AppSettings.showThumbnailsInTimeline.value && !isSpoiler
                       ? MxcImage(
                           cacheKey: event.transactionId ?? event.eventId,
                           cacheName: event.room.id,
@@ -112,6 +116,7 @@ class ImageBubble extends StatelessWidget {
                           fit: fit,
                         ),
                 ),
+                if (isSpoiler) SpoilerWidget(),
               ],
             ),
           ),

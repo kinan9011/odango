@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -355,9 +357,9 @@ void main() {
     }) => Event(
       type: EventTypes.Message,
       content: {'msgtype': 'm.text', 'body': 'x'},
-      room: room ?? Room(id: '!r:x', client: client),
-      eventId: '\$e',
-      senderId: sender ?? own,
+      room: room ?? Room(id: RoomId('!r:x'), client: client),
+      eventId: EventId('\$e'),
+      senderId: UserId(sender ?? own),
       originServerTs: DateTime(2030),
       status: status,
     );
@@ -368,15 +370,15 @@ void main() {
     expect(tickFor(event(status: EventStatus.sending), own), RowTick.sending);
     expect(tickFor(event(status: EventStatus.sent), own), RowTick.sending);
     expect(tickFor(event(status: EventStatus.error), own), RowTick.error);
-    final room = Room(id: '!r:x', client: client);
+    final room = Room(id: RoomId('!r:x'), client: client);
     room.receiptState.global.otherUsers['@bob:x'] = LatestReceiptStateData(
-      '\$e',
+      EventId('\$e'),
       1,
     );
     expect(tickFor(event(room: room), own), RowTick.read);
-    final ownOnly = Room(id: '!r:x', client: client);
+    final ownOnly = Room(id: RoomId('!r:x'), client: client);
     ownOnly.receiptState.global.latestOwnReceipt = LatestReceiptStateData(
-      '\$e',
+      EventId('\$e'),
       1,
     );
     expect(tickFor(event(room: ownOnly), own), RowTick.sent);
@@ -407,8 +409,14 @@ void main() {
     );
     await tester.runAsync(
       () => client.database.storePresence(
-        '@pia:example.org',
-        CachedPresence(PresenceType.online, 0, null, true, '@pia:example.org'),
+        UserId('@pia:example.org'),
+        CachedPresence(
+          PresenceType.online,
+          0,
+          null,
+          true,
+          UserId('@pia:example.org'),
+        ),
       ),
     );
     await pumpRow(
@@ -482,8 +490,8 @@ void main() {
     Event event(String type) => Event(
       type: type,
       content: {'msgtype': 'm.text', 'body': 'x'},
-      room: Room(id: '!r:x', client: client),
-      eventId: '\$e',
+      room: Room(id: RoomId('!r:x'), client: client),
+      eventId: EventId('\$e'),
       senderId: own,
       originServerTs: DateTime(2030),
     );
@@ -520,8 +528,8 @@ void main() {
           stateKey: '',
           content: {'max_lifetime': 86400000, 'expire_on_clients': true},
           room: room,
-          eventId: r'$retention',
-          senderId: '@admin:example.org',
+          eventId: EventId(r'$retention'),
+          senderId: UserId('@admin:example.org'),
           originServerTs: DateTime(2020),
         ),
       );
@@ -529,8 +537,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'old secret'},
         room: room,
-        eventId: r'$old',
-        senderId: '@anna:example.org',
+        eventId: EventId(r'$old'),
+        senderId: UserId('@anna:example.org'),
         originServerTs: DateTime.now().subtract(const Duration(days: 3)),
       );
       await pumpRow(tester, room);
@@ -539,8 +547,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'new one'},
         room: room,
-        eventId: r'$new',
-        senderId: '@anna:example.org',
+        eventId: EventId(r'$new'),
+        senderId: UserId('@anna:example.org'),
         originServerTs: DateTime.now(),
       );
       await pumpRow(tester, room);

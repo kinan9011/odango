@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -76,7 +78,7 @@ void main() {
   Future<void> open({bool encrypted = false}) async {
     server = _Server((r) => handler(r));
     client = await prepareTestClient(httpClient: server);
-    room = Room(id: roomId, client: client);
+    room = Room(id: RoomId(roomId), client: client);
     if (encrypted) {
       room.setState(
         Event(
@@ -84,8 +86,8 @@ void main() {
           stateKey: '',
           content: {'algorithm': AlgorithmTypes.megolmV1AesSha2},
           room: room,
-          eventId: r'$enc:example.org',
-          senderId: '@test:fakeServer.notExisting',
+          eventId: EventId(r'$enc:example.org'),
+          senderId: UserId('@test:fakeServer.notExisting'),
           originServerTs: DateTime(2025),
         ),
       );

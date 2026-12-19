@@ -47,7 +47,7 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!room:example.org', client: client);
+    room = Room(id: RoomId('!room:example.org'), client: client);
   });
 
   testWidgets('maths renders its attribute in mono, not its children', (

@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 import 'package:odango/pages/chat/chat.dart';
 import 'package:odango/pages/chat/poll_composer/poll_composer.dart';
 
@@ -31,7 +32,7 @@ void main() {
     unawaited(
       showPollComposer(
         tester.element(find.byType(ChatPageWithRoom)),
-        harness.client.getRoomById('!calls:example.com')!,
+        harness.client.getRoomById(RoomId('!calls:example.com'))!,
       ),
     );
     await harness.settle(tester, rounds: 3);

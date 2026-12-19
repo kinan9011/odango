@@ -29,7 +29,7 @@ void main() {
   late Room room;
   setUpAll(() async {
     client = await prepareTestClient();
-    room = Room(id: '!r:example.org', client: client);
+    room = Room(id: RoomId('!r:example.org'), client: client);
   });
 
   Event event({
@@ -41,8 +41,8 @@ void main() {
     type: type,
     content: content ?? {'msgtype': MessageTypes.Text, 'body': 'x'},
     room: room,
-    eventId: r'$e:example.org',
-    senderId: sender,
+    eventId: EventId(r'$e:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime(2030),
     status: status,
   );
@@ -69,8 +69,8 @@ void main() {
         type: EventTypes.Encrypted,
         content: {'msgtype': MessageTypes.BadEncrypted},
         room: room,
-        eventId: r'$u:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$u:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime(2030),
         unsigned: {
           'redacted_because': {

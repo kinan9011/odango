@@ -133,8 +133,8 @@ void main() {
           PollEventContent.startType: {'question': 5, 'answers': 'x'},
         },
         room: room,
-        eventId: r'$bad:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$bad:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
       );
       await pumpGoldenWidget(
@@ -155,7 +155,7 @@ void main() {
     setUp(() async {
       api = RecordingApi();
       client = await prepareTestClient(httpClient: api);
-      room = client.getRoomById('!calls:example.com')!;
+      room = client.getRoomById(RoomId('!calls:example.com'))!;
       timeline = await room.getTimeline();
     });
     tearDown(() => client.dispose(closeDatabase: true));
@@ -171,8 +171,8 @@ void main() {
         correct: quiz ? const {0} : const {},
       ).toStartContent(),
       room: room,
-      eventId: r'$poll:example.org',
-      senderId: '@bob:example.org',
+      eventId: EventId(r'$poll:example.org'),
+      senderId: UserId('@bob:example.org'),
       originServerTs: DateTime.now().subtract(const Duration(minutes: 5)),
     );
 
@@ -193,7 +193,7 @@ void main() {
                   },
                 },
                 room: room,
-                eventId: r'$vote:example.org',
+                eventId: EventId(r'$vote:example.org'),
                 senderId: client.userID!,
                 originServerTs: DateTime.now(),
               ),

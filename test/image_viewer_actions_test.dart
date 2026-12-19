@@ -40,8 +40,8 @@ void main() {
       ...extra,
     },
     room: harness.fixtureRoom,
-    eventId: r'$viewer:example.org',
-    senderId: sender,
+    eventId: EventId(r'$viewer:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime.now(),
     status: EventStatus.synced,
   );

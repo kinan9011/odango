@@ -24,8 +24,8 @@ Event media(
   type: eventType,
   content: {'msgtype': type, 'body': '$id.jpg', ...extra},
   room: room,
-  eventId: id,
-  senderId: sender,
+  eventId: EventId(id),
+  senderId: UserId(sender),
   originServerTs: t0.add(Duration(seconds: seconds)),
 );
 
@@ -33,8 +33,8 @@ Event text(String id, {String sender = '@a:x', int seconds = 0}) => Event(
   type: EventTypes.Message,
   content: {'msgtype': 'm.text', 'body': 'hi'},
   room: room,
-  eventId: id,
-  senderId: sender,
+  eventId: EventId(id),
+  senderId: UserId(sender),
   originServerTs: t0.add(Duration(seconds: seconds)),
 );
 
@@ -48,7 +48,7 @@ AlbumGrouping grouped(List<Event> chronological) =>
 
 void main() {
   setUpAll(() async {
-    room = Room(id: '!r:x', client: await prepareTestClient());
+    room = Room(id: RoomId('!r:x'), client: await prepareTestClient());
   });
 
   test('three photos in a row from one sender are one album', () {
@@ -134,8 +134,8 @@ void main() {
           type: EventTypes.Redaction,
           content: const {},
           room: room,
-          eventId: 'r',
-          senderId: '@a:x',
+          eventId: EventId('r'),
+          senderId: UserId('@a:x'),
           originServerTs: t0,
         ),
       );

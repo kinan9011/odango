@@ -165,7 +165,7 @@ void main() {
       Future<Color> waiting(String userId) async {
         final request = KeyVerification(
           encryption: client.encryption!,
-          userId: userId,
+          userId: UserId(userId),
         );
         unawaited(KeyVerificationDialog(request: request).show(context));
         await harness.settle(tester, rounds: 3);

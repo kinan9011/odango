@@ -734,11 +734,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "directChats": "Direct Chats",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "displaynameHasBeenChanged": "Displayname has been changed",
     "@displaynameHasBeenChanged": {
         "type": "String",
@@ -2762,6 +2757,24 @@
     "answerOption": "Answer option",
     "addAnswerOption": "Add answer option",
     "pollHasBeenEnded": "Poll has been ended",
+    "startedAPoll": "{username} started a poll",
+    "@startedAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "votedInAPoll": "{username} voted in a poll",
+    "@votedInAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
     "countVotes": "{count, plural, =1{One vote} other{{count} votes}}",
     "@countVotes": {
         "type": "int",

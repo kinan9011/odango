@@ -73,7 +73,7 @@ void main() {
   }
 
   Room newRoom() =>
-      Room(id: '!sound${counter++}:example.org', client: h.client);
+      Room(id: RoomId('!sound${counter++}:example.org'), client: h.client);
 
   String rulePath(Room room) =>
       '/pushrules/global/room/${Uri.encodeComponent(room.id)}';

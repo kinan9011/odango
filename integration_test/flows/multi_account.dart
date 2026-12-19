@@ -20,10 +20,7 @@ extension on FluffyChatTester {
     await ensureLoggedIn();
 
     // Login user 2
-    await tapOn(Key('accounts_and_settings_buttons'));
-    await tapOn('Add account');
-    await login(username: user2Name, password: user2Pw);
-    await initCryptoIdentity(username: user2Name);
+    await addAccount(username: user2Name, password: user2Pw);
 
     // Logout user 2
     await tapOn(Key('accounts_and_settings_buttons'));

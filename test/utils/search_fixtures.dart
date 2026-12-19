@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:matrix/matrix.dart';
 
 Room searchRoom(
@@ -11,7 +13,7 @@ Room searchRoom(
   bool encrypted = true,
   Membership membership = Membership.join,
 }) {
-  final room = Room(id: id, client: client, membership: membership);
+  final room = Room(id: RoomId(id), client: client, membership: membership);
   if (encrypted) {
     room.setState(
       Event(
@@ -19,8 +21,8 @@ Room searchRoom(
         stateKey: '',
         content: {'algorithm': AlgorithmTypes.megolmV1AesSha2},
         room: room,
-        eventId: r'$enc:example.org',
-        senderId: '@alice:example.org',
+        eventId: EventId(r'$enc:example.org'),
+        senderId: UserId('@alice:example.org'),
         originServerTs: DateTime(2025),
       ),
     );
@@ -42,8 +44,8 @@ Event searchEvent(
   type: type,
   content: {'msgtype': msgtype, 'body': ?body, ...extra},
   room: room,
-  eventId: eventId,
-  senderId: senderId,
+  eventId: EventId(eventId),
+  senderId: UserId(senderId),
   originServerTs: at ?? DateTime.now().subtract(const Duration(hours: 1)),
   status: status,
 );

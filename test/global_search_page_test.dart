@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -100,8 +102,8 @@ void main() {
         stateKey: '',
         content: {'name': name},
         room: room,
-        eventId: '\$name$id',
-        senderId: '@alice:example.org',
+        eventId: EventId('\$name$id'),
+        senderId: UserId('@alice:example.org'),
         originServerTs: DateTime(2025),
       ),
     );
@@ -286,8 +288,8 @@ void main() {
             'expire_on_clients': true,
           },
           room: room,
-          eventId: r'$ret:example.org',
-          senderId: '@alice:example.org',
+          eventId: EventId(r'$ret:example.org'),
+          senderId: UserId('@alice:example.org'),
           originServerTs: DateTime(2025),
         ),
       );
@@ -332,8 +334,8 @@ void main() {
               'expire_on_clients': true,
             },
             room: room,
-            eventId: r'$ret2:example.org',
-            senderId: '@alice:example.org',
+            eventId: EventId(r'$ret2:example.org'),
+            senderId: UserId('@alice:example.org'),
             originServerTs: DateTime(2025),
           ),
         );

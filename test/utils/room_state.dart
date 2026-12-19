@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:matrix/matrix.dart';
 
 /// The SDK keeps `Room.states` read-only and has no way to drop a state, so a
@@ -14,7 +16,7 @@ void clearState(Room room, String type) {
         stateKey: entry.key,
         content: const {},
         room: room,
-        eventId: '\$cleared_${type}_${entry.key}',
+        eventId: EventId('\$cleared_${type}_${entry.key}'),
         senderId: entry.value.senderId,
         originServerTs: DateTime(2030),
       ),

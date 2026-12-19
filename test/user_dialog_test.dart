@@ -71,7 +71,10 @@ void main() {
     });
   }
 
-  final carol = Profile(userId: '@carol:example.org', displayName: 'Carol');
+  final carol = Profile(
+    userId: UserId('@carol:example.org'),
+    displayName: 'Carol',
+  );
 
   testWidgets('shows header, tiles, pill and the id card', (tester) async {
     presence(carol.userId, active: true, status: 'Shipping');
@@ -112,7 +115,7 @@ void main() {
           .setMockMethodCallHandler(SystemChannels.platform, null),
     );
     final evil = Profile(
-      userId: '@evil:example.org',
+      userId: UserId('@evil:example.org'),
       displayName: '\u202Eevil',
     );
     await show(tester, evil);

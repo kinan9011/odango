@@ -46,7 +46,7 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!room:example.org', client: client);
+    room = Room(id: RoomId('!room:example.org'), client: client);
     highlight.registerLanguage(
       'broken',
       Mode(

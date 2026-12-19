@@ -68,7 +68,7 @@ class MessageIndex {
       _defaultCanPersist,
       defaultPersistDelay,
       retentionOf: (roomId) {
-        final room = client.getRoomById(roomId);
+        final room = client.getRoomById(RoomId(roomId));
         return room == null ? null : RetentionPolicy.forRoom(room);
       },
     );

@@ -36,8 +36,8 @@ void main() {
           'formatted_body': formatted,
         },
         room: harness.room,
-        eventId: id,
-        senderId: '@someone:example.org',
+        eventId: EventId(id),
+        senderId: UserId('@someone:example.org'),
         originServerTs: DateTime.now(),
       ),
     );

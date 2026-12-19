@@ -216,9 +216,11 @@ class HtmlMessage extends StatelessWidget {
 
     // This is a text node or not permitted node, so we render it as text:
     if (node is! dom.Element || !allowedHtmlTags.contains(node.localName)) {
-      var text = stripBidiOverrides(node.text ?? '');
-      // Single linebreak nodes between Elements are ignored:
-      if (text == '\n') text = '';
+      final raw = stripBidiOverrides(node.text ?? '');
+      // Collapse whitespace like HTML and ignore linebreak nodes between Elements:
+      final text = raw.trim().isEmpty && raw.contains('\n')
+          ? ''
+          : raw.replaceAll(RegExp(r'\s+'), ' ');
 
       if (roomMention && _mayHoldRoomMention(node, text)) {
         return TextSpan(
@@ -268,7 +270,9 @@ class HtmlMessage extends StatelessWidget {
             ?.primaryIdentifier;
         if (matrixId != null) {
           if (matrixId.sigil == '@') {
-            final user = room.unsafeGetUserFromMemoryOrFallback(matrixId);
+            final user = room.unsafeGetUserFromMemoryOrFallback(
+              UserId(matrixId),
+            );
             return WidgetSpan(
               child: MatrixPill(
                 key: Key('user_pill_$matrixId'),
@@ -284,8 +288,8 @@ class HtmlMessage extends StatelessWidget {
           }
           if (matrixId.sigil == '#' || matrixId.sigil == '!') {
             final room = matrixId.sigil == '!'
-                ? this.room.client.getRoomById(matrixId)
-                : this.room.client.getRoomByAlias(matrixId);
+                ? this.room.client.getRoomById(RoomId(matrixId))
+                : this.room.client.getRoomByAlias(RoomAlias(matrixId));
             return WidgetSpan(
               child: MatrixPill(
                 name: room?.safeLocalizedDisplayname() ?? visibleId(matrixId),

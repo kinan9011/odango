@@ -17,7 +17,7 @@ void main() {
   setUpAll(() async => client = await prepareTestClient());
 
   Room roomWith(Map<String, String> receipts) => Room(
-    id: '!r:example.org',
+    id: RoomId('!r:example.org'),
     client: client,
     receiptState: LatestReceiptState(
       global: LatestReceiptStateForTimeline(
@@ -26,7 +26,7 @@ void main() {
         latestOwnReceipt: null,
         otherUsers: {
           for (final e in receipts.entries)
-            e.key: LatestReceiptStateData(e.value, 1),
+            e.key: LatestReceiptStateData(EventId(e.value), 1),
         },
       ),
     ),
@@ -42,8 +42,8 @@ void main() {
     type: EventTypes.Message,
     content: const {'msgtype': MessageTypes.Text, 'body': 'x'},
     room: room,
-    eventId: id,
-    senderId: sender,
+    eventId: EventId(id),
+    senderId: UserId(sender),
     originServerTs: DateTime(2030),
     status: status,
     unsigned: transactionId == null ? null : {'transaction_id': transactionId},
@@ -83,13 +83,13 @@ void main() {
 
   test('the own receipt does not count as seen', () {
     final room = Room(
-      id: '!r:example.org',
+      id: RoomId('!r:example.org'),
       client: client,
       receiptState: LatestReceiptState(
         global: LatestReceiptStateForTimeline(
           ownPrivate: null,
           ownPublic: null,
-          latestOwnReceipt: LatestReceiptStateData(r'$1', 1),
+          latestOwnReceipt: LatestReceiptStateData(EventId(r'$1'), 1),
           otherUsers: {},
         ),
       ),

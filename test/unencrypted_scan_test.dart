@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/search/search_filter.dart';
@@ -107,8 +109,8 @@ void main() {
           'expire_on_clients': true,
         },
         room: open,
-        eventId: r'$ret:example.org',
-        senderId: '@alice:example.org',
+        eventId: EventId(r'$ret:example.org'),
+        senderId: UserId('@alice:example.org'),
         originServerTs: DateTime(2025),
       ),
     );
@@ -149,8 +151,8 @@ void main() {
             stateKey: '',
             content: {'algorithm': AlgorithmTypes.megolmV1AesSha2},
             room: open,
-            eventId: r'$enc:example.org',
-            senderId: '@alice:example.org',
+            eventId: EventId(r'$enc:example.org'),
+            senderId: UserId('@alice:example.org'),
             originServerTs: DateTime(2025),
           ),
         );

@@ -151,7 +151,7 @@ void main() {
     ) async {
       await tester.runAsync(
         () => harness.client.database.storePresence(
-          partner,
+          UserId(partner),
           CachedPresence.fromJson({
             'user_id': partner,
             'presence': 'offline',

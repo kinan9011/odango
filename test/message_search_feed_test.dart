@@ -23,14 +23,14 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!feed:example.org', client: client);
+    room = Room(id: RoomId('!feed:example.org'), client: client);
   });
 
   Event event(int i) => Event(
-    eventId: '\$e$i',
+    eventId: EventId('\$e$i'),
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': 'hello $i'},
-    senderId: '@a:example.org',
+    senderId: UserId('@a:example.org'),
     originServerTs: DateTime.fromMillisecondsSinceEpoch(1000 + i),
     room: room,
   );

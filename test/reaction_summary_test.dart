@@ -14,7 +14,10 @@ const _me = '@test:fakeServer.notExisting';
 void main() {
   late Room room;
   setUpAll(() async {
-    room = Room(id: '!r:example.org', client: await prepareTestClient());
+    room = Room(
+      id: RoomId('!r:example.org'),
+      client: await prepareTestClient(),
+    );
   });
 
   var counter = 0;
@@ -28,8 +31,8 @@ void main() {
       },
     },
     room: room,
-    eventId: '\$r${counter++}',
-    senderId: sender,
+    eventId: EventId('\$r${counter++}'),
+    senderId: UserId(sender),
     originServerTs: DateTime(2030),
   );
 
@@ -90,8 +93,8 @@ void main() {
       type: 'm.reaction',
       content: const {'m.relates_to': <String, Object?>{}},
       room: room,
-      eventId: r'$none',
-      senderId: '@a:x',
+      eventId: EventId(r'$none'),
+      senderId: UserId('@a:x'),
       originServerTs: DateTime(2030),
     );
     expect(summarizeReactions([reaction(''), missing], _me).entries, isEmpty);

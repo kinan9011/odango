@@ -28,8 +28,8 @@ void main() {
     type: type,
     content: content,
     room: room,
-    eventId: '\$e${counter++}',
-    senderId: '@a:example.org',
+    eventId: EventId('\$e${counter++}'),
+    senderId: UserId('@a:example.org'),
     originServerTs: DateTime(2030),
   );
 

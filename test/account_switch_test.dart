@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -859,8 +861,8 @@ void main() {
                   'via': ['example.org'],
                 },
                 room: first.rooms.firstWhere((r) => r.id == spaceId),
-                eventId: '\$sub',
-                senderId: '@admin:example.org',
+                eventId: EventId('\$sub'),
+                senderId: UserId('@admin:example.org'),
                 originServerTs: DateTime(2030),
               ),
             );
@@ -913,8 +915,8 @@ void main() {
               'via': ['example.org'],
             },
             room: space,
-            eventId: '\$sub',
-            senderId: '@admin:example.org',
+            eventId: EventId('\$sub'),
+            senderId: UserId('@admin:example.org'),
             originServerTs: DateTime(2030),
           ),
         );
@@ -1052,8 +1054,8 @@ void main() {
                       MatrixEvent(
                         type: EventTypes.Message,
                         content: {'msgtype': MessageTypes.Text, 'body': 'm$n'},
-                        eventId: '\$hidden$n',
-                        senderId: '@anna:example.org',
+                        eventId: EventId('\$hidden$n'),
+                        senderId: UserId('@anna:example.org'),
                         originServerTs: DateTime.now(),
                       ),
                     ],

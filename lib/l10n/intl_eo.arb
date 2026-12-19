@@ -558,11 +558,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "directChats": "Rektaj babiloj",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "displaynameHasBeenChanged": "Prezenta nomo ŝanĝiĝis",
     "@displaynameHasBeenChanged": {
         "type": "String",
@@ -1441,11 +1436,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "unknownDevice": "Nekonata aparato",
-    "@unknownDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "unknownEncryptionAlgorithm": "Nekonata ĉifra algoritmo",
     "@unknownEncryptionAlgorithm": {
         "type": "String",
@@ -2113,5 +2103,6 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Nekonata aparato"
 }

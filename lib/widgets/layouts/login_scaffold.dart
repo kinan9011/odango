@@ -55,9 +55,11 @@ class LoginScaffold extends StatelessWidget {
             children: [
               if (!MediaQuery.disableAnimationsOf(context))
                 ParticleNetwork(
-                  maxSpeed: 0.25,
-                  particleColor: tokens.acc.withAlpha(90),
-                  lineColor: tokens.line,
+                  network: NetworkFeatures(color: tokens.line),
+                  particles: ParticleFeatures(
+                    maxSpeed: 0.25,
+                    color: tokens.acc.withAlpha(90),
+                  ),
                 ),
               Column(
                 children: [

@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -67,8 +69,8 @@ void main() {
         Event(
           type: EventTypes.RoomPowerLevels,
           stateKey: '',
-          senderId: '@bob:example.org',
-          eventId: r'$levels:example.org',
+          senderId: UserId('@bob:example.org'),
+          eventId: EventId(r'$levels:example.org'),
           originServerTs: DateTime.now(),
           room: room,
           content: content,

@@ -35,10 +35,10 @@ void main() {
     String sender = alice,
     Map<String, Object?>? content,
   }) => Event(
-    eventId: r'$info',
+    eventId: EventId(r'$info'),
     type: EventTypes.Message,
     content: content ?? {'msgtype': 'm.text', 'body': body},
-    senderId: sender,
+    senderId: UserId(sender),
     originServerTs: DateTime(2026, 1, 2, 3, 4),
     room: h.room,
     status: status,
@@ -129,13 +129,13 @@ void main() {
       tester,
       event(
         original: MatrixEvent(
-          eventId: r'$info',
+          eventId: EventId(r'$info'),
           type: EventTypes.Encrypted,
           content: {
             'algorithm': AlgorithmTypes.megolmV1AesSha2,
             'session_id': group.sessionId,
           },
-          senderId: alice,
+          senderId: UserId(alice),
           originServerTs: DateTime(2026),
         ),
       ),
@@ -156,13 +156,13 @@ void main() {
       tester,
       event(
         original: MatrixEvent(
-          eventId: r'$info',
+          eventId: EventId(r'$info'),
           type: EventTypes.Encrypted,
           content: {
             'algorithm': AlgorithmTypes.megolmV1AesSha2,
             'session_id': 'unknown-session',
           },
-          senderId: alice,
+          senderId: UserId(alice),
           originServerTs: DateTime(2026),
         ),
       ),
@@ -181,10 +181,10 @@ void main() {
       event(
         content: {'msgtype': MessageTypes.BadEncrypted, 'body': 'x'},
         original: MatrixEvent(
-          eventId: r'$info',
+          eventId: EventId(r'$info'),
           type: EventTypes.Encrypted,
           content: {'algorithm': AlgorithmTypes.megolmV1AesSha2},
-          senderId: alice,
+          senderId: UserId(alice),
           originServerTs: DateTime(2026),
         ),
       ),

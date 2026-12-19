@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:ui' show SemanticsAction;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -51,7 +53,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomPinnedEvents,
         stateKey: '',
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         content: {'pinned': ids},
       ),
     );
@@ -215,7 +217,7 @@ void main() {
         StrippedStateEvent(
           type: EventTypes.RoomPowerLevels,
           stateKey: '',
-          senderId: '@bob:example.org',
+          senderId: UserId('@bob:example.org'),
           content: {
             'users': {h.client.userID!: 0},
             'events': {EventTypes.RoomPinnedEvents: 100},
@@ -281,7 +283,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomPinnedEvents,
         stateKey: '',
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         content: {
           'pinned': [r'$p1', r'$p2', r'$p3', r'$p4'],
         },
@@ -322,7 +324,7 @@ void main() {
         StrippedStateEvent(
           type: EventTypes.RoomPowerLevels,
           stateKey: '',
-          senderId: '@bob:example.org',
+          senderId: UserId('@bob:example.org'),
           content: {
             'users': {h.client.userID!: 100},
           },

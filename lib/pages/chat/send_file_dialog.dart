@@ -43,7 +43,7 @@ class SendFileDialog extends StatefulWidget {
   final Room room;
   final List<XFile> files;
   final BuildContext outerContext;
-  final String? threadLastEventId, threadRootEventId;
+  final EventId? threadLastEventId, threadRootEventId;
 
   static const previewsKey = ValueKey('send_previews');
   static const captionKey = ValueKey('send_caption');

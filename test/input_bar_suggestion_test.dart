@@ -20,7 +20,7 @@ void main() {
   testWidgets('an emote with a malformed mxc uri is skipped, not a crash '
       '(SEC L6)', (tester) async {
     final bar = InputBar(
-      room: Room(id: '!r:example.org', client: client),
+      room: Room(id: RoomId('!r:example.org'), client: client),
       decoration: const InputDecoration(),
       suggestionEmojis: const [],
     );

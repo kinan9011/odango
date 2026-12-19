@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -150,7 +152,7 @@ void main() {
     await harness.open(tester);
     final context = tester.element(find.byType(ChatPageWithRoom));
     final user = harness.room.unsafeGetUserFromMemoryOrFallback(
-      '@evil:example.org',
+      UserId('@evil:example.org'),
     );
     unawaited(showMemberActionsPopupMenu(context: context, user: user));
     await harness.settle(tester, rounds: 3);
@@ -166,7 +168,7 @@ void main() {
       UserDialog.show(
         context: context,
         profile: Profile(
-          userId: '@evil:example.org',
+          userId: UserId('@evil:example.org'),
           displayName: '${rlo}evil${lre}x',
         ),
       ),
@@ -246,8 +248,8 @@ void main() {
           'body': 'x',
         },
         room: harness.room,
-        eventId: r'$cutelabel:example.org',
-        senderId: '@evil:example.org',
+        eventId: EventId(r'$cutelabel:example.org'),
+        senderId: UserId('@evil:example.org'),
         originServerTs: DateTime.now(),
       ),
     );
@@ -265,7 +267,7 @@ void main() {
     await harness.open(tester);
     final context = tester.element(find.byType(ChatPageWithRoom));
     final user = harness.room.unsafeGetUserFromMemoryOrFallback(
-      '@evil:example.org',
+      UserId('@evil:example.org'),
     );
     unawaited(showMemberActionsPopupMenu(context: context, user: user));
     await harness.settle(tester, rounds: 3);
@@ -390,8 +392,8 @@ void main() {
       type: EventTypes.Message,
       content: const {},
       room: harness.fixtureRoom,
-      eventId: r'$redacted:example.org',
-      senderId: '@bob:example.org',
+      eventId: EventId(r'$redacted:example.org'),
+      senderId: UserId('@bob:example.org'),
       originServerTs: DateTime.now(),
       unsigned: {
         'redacted_because': {
@@ -439,8 +441,8 @@ void main() {
                 type: 'com.${rlo}evil',
                 content: const {},
                 room: harness.fixtureRoom,
-                eventId: r'$unknown:example.org',
-                senderId: '@evil:example.org',
+                eventId: EventId(r'$unknown:example.org'),
+                senderId: UserId('@evil:example.org'),
                 originServerTs: DateTime.now(),
               ),
               timeline: controller.timeline!,
@@ -475,7 +477,10 @@ void main() {
     unawaited(
       UserDialog.show(
         context: context,
-        profile: Profile(userId: '@evil:example.org', displayName: '$rlo$lre'),
+        profile: Profile(
+          userId: UserId('@evil:example.org'),
+          displayName: '$rlo$lre',
+        ),
       ),
     );
     await harness.settle(tester, rounds: 3);

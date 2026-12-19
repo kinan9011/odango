@@ -74,7 +74,9 @@ extension SendOptionsFlow on ChatController {
     final partnerName = partner == null
         ? null
         : inlineName(
-            room.unsafeGetUserFromMemoryOrFallback(partner).calcDisplayname(),
+            room
+                .unsafeGetUserFromMemoryOrFallback(UserId(partner))
+                .calcDisplayname(),
           );
     final choice = await showSendOptionsMenu(
       context,

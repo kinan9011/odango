@@ -126,7 +126,7 @@ class LiveLocationController extends State<LiveLocationPage> {
           ),
           name: safeDisplayText(
             widget.room
-                .unsafeGetUserFromMemoryOrFallback(s.info.senderId)
+                .unsafeGetUserFromMemoryOrFallback(UserId(s.info.senderId))
                 .calcDisplayname(),
             maxGraphemes: AppProfile.nameCap,
           ),
@@ -206,7 +206,7 @@ class SharerAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = room.unsafeGetUserFromMemoryOrFallback(userId);
+    final user = room.unsafeGetUserFromMemoryOrFallback(UserId(userId));
     return Avatar(
       mxContent: user.avatarUrl,
       name: safeDisplayText(

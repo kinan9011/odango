@@ -32,8 +32,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': 'm.text', 'body': 'A message in the thread'},
         room: harness.room,
-        eventId: rootId,
-        senderId: '@bob:example.org',
+        eventId: EventId(rootId),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime(2014, 12, 4, 23, 11),
       ),
     );

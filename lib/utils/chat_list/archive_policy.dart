@@ -32,7 +32,7 @@ class UnarchiveOnMention {
           count <= previous) {
         continue;
       }
-      if (client.getRoomById(entry.key)?.isArchivedChat ?? false) {
+      if (client.getRoomById(RoomId(entry.key))?.isArchivedChat ?? false) {
         result.add(entry.key);
       }
     }
@@ -42,7 +42,7 @@ class UnarchiveOnMention {
   Future<void> handle(SyncUpdate sync) async {
     for (final id in roomsToUnarchive(sync)) {
       try {
-        await client.getRoomById(id)?.setArchivedChat(false);
+        await client.getRoomById(RoomId(id))?.setArchivedChat(false);
       } catch (_) {
         Logs().w('[Unarchive] failed');
       }

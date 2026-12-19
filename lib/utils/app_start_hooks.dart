@@ -62,7 +62,7 @@ Future<bool> roomHasOtherActiveCall(Client client, String roomId) async {
     Logs().w('[CallKit] no fresh sync for rejoin', e);
     return false;
   }
-  final room = client.getRoomById(roomId);
+  final room = client.getRoomById(RoomId(roomId));
   if (room == null) return false;
   return hasOtherActiveRtcMember(
     room.getActiveMatrixRtcMembers(),

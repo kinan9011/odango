@@ -53,7 +53,7 @@ class TopicLoader {
 
   static ThreadRootsFetch _defaultFetch(Room room) =>
       (roomId, {from}) => room.client.getThreadRoots(
-        roomId,
+        RoomId(roomId),
         include: Include.all,
         limit: 50,
         from: from,
@@ -135,7 +135,9 @@ class TopicLoader {
         timestamp: raw.originServerTs,
         unsigned: raw.unsigned,
         displayName: (userId) => stripBidiOverrides(
-          room.unsafeGetUserFromMemoryOrFallback(userId).calcDisplayname(),
+          room
+              .unsafeGetUserFromMemoryOrFallback(UserId(userId))
+              .calcDisplayname(),
         ),
       );
     } catch (_) {

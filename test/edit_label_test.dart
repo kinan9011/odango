@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -116,8 +118,8 @@ void main() {
           type: EventTypes.Message,
           content: content ?? {'msgtype': MessageTypes.Text, 'body': body},
           room: harness.room,
-          eventId: '\$h${counter++}:example.org',
-          senderId: sender ?? harness.client.userID!,
+          eventId: EventId('\$h${counter++}:example.org'),
+          senderId: UserId(sender ?? harness.client.userID!),
           originServerTs: DateTime(2030, 1, 1, 12, 41),
         );
 
@@ -138,7 +140,7 @@ void main() {
           },
         },
         room: harness.room,
-        eventId: '\$edit${counter++}:example.org',
+        eventId: EventId('\$edit${counter++}:example.org'),
         senderId: original.senderId,
         originServerTs: DateTime(2030, 1, 1, 12, 43),
       );
@@ -223,7 +225,7 @@ void main() {
           'body': 'unable to decrypt',
         },
         room: harness.room,
-        eventId: '\$utd${counter++}:example.org',
+        eventId: EventId('\$utd${counter++}:example.org'),
         senderId: harness.client.userID!,
         originServerTs: DateTime(2030, 1, 1, 12, 41),
       );
@@ -240,7 +242,7 @@ void main() {
           type: EventTypes.Redaction,
           content: const {},
           room: harness.room,
-          eventId: '\$red${counter++}:example.org',
+          eventId: EventId('\$red${counter++}:example.org'),
           senderId: deleted.senderId,
           originServerTs: DateTime.now(),
           redacts: deleted.eventId,
@@ -269,7 +271,7 @@ void main() {
           },
         },
         room: harness.room,
-        eventId: '\$edit${counter++}:example.org',
+        eventId: EventId('\$edit${counter++}:example.org'),
         senderId: original.senderId,
         originServerTs: DateTime(2030, 1, 1, 12, 43),
       );
@@ -278,7 +280,7 @@ void main() {
           type: EventTypes.Redaction,
           content: const {},
           room: harness.room,
-          eventId: '\$red${counter++}:example.org',
+          eventId: EventId('\$red${counter++}:example.org'),
           senderId: original.senderId,
           originServerTs: DateTime.now(),
           redacts: original.eventId,
@@ -329,7 +331,7 @@ void main() {
           type: EventTypes.Redaction,
           content: const {},
           room: harness.room,
-          eventId: '\$red${counter++}:example.org',
+          eventId: EventId('\$red${counter++}:example.org'),
           senderId: original.senderId,
           originServerTs: DateTime.now(),
           redacts: original.eventId,

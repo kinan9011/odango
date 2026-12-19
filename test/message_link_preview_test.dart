@@ -49,8 +49,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': body, ...?extra},
     room: room,
-    eventId: '\$m${counter++}:example.org',
-    senderId: '@alice:example.org',
+    eventId: EventId('\$m${counter++}:example.org'),
+    senderId: UserId('@alice:example.org'),
     originServerTs: DateTime.now(),
   );
 

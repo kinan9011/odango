@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -28,15 +30,15 @@ void main() {
 
   setUpAll(() async {
     client = await prepareTestClient(clientName: 'sched-page');
-    room = Room(id: '!design:example.org', client: client);
+    room = Room(id: RoomId('!design:example.org'), client: client);
     room.setState(
       Event(
         type: EventTypes.RoomName,
         stateKey: '',
         content: {'name': 'Design crew'},
         room: room,
-        eventId: r'$name:example.org',
-        senderId: '@test:fakeServer.notExisting',
+        eventId: EventId(r'$name:example.org'),
+        senderId: UserId('@test:fakeServer.notExisting'),
         originServerTs: DateTime(2025),
       ),
     );
@@ -566,15 +568,15 @@ void main() {
     testWidgets('a plain record in a room that is encrypted by now is marked', (
       tester,
     ) async {
-      final encrypted = Room(id: '!crypt:example.org', client: client);
+      final encrypted = Room(id: RoomId('!crypt:example.org'), client: client);
       encrypted.setState(
         Event(
           type: EventTypes.Encryption,
           stateKey: '',
           content: {'algorithm': AlgorithmTypes.megolmV1AesSha2},
           room: encrypted,
-          eventId: r'$enc:example.org',
-          senderId: '@test:fakeServer.notExisting',
+          eventId: EventId(r'$enc:example.org'),
+          senderId: UserId('@test:fakeServer.notExisting'),
           originServerTs: DateTime(2025),
         ),
       );

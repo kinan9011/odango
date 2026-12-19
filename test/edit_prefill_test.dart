@@ -19,7 +19,7 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!room:example.org', client: client);
+    room = Room(id: RoomId('!room:example.org'), client: client);
     locals = MatrixLocals(await L10n.delegate.load(const Locale('en')));
   });
 
@@ -27,8 +27,8 @@ void main() {
     type: EventTypes.Message,
     content: content,
     room: room,
-    eventId: r'$e:example.org',
-    senderId: '@bob:example.org',
+    eventId: EventId(r'$e:example.org'),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 

@@ -19,24 +19,24 @@ void main() {
 
   setUpAll(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!pill:example.org', client: client);
+    room = Room(id: RoomId('!pill:example.org'), client: client);
   });
 
   Event state({String name = 'Plan', String type = 'm.room.name'}) => Event(
-    eventId: r'$state',
+    eventId: EventId(r'$state'),
     type: type,
     stateKey: '',
     content: {'name': name},
-    senderId: '@alice:example.org',
+    senderId: UserId('@alice:example.org'),
     originServerTs: DateTime(2026, 1, 1),
     room: room,
   );
 
   Event encrypted({bool redacted = false}) => Event(
-    eventId: r'$utd',
+    eventId: EventId(r'$utd'),
     type: EventTypes.Encrypted,
     content: {'algorithm': 'm.megolm.v1.aes-sha2', 'ciphertext': 'x'},
-    senderId: '@alice:example.org',
+    senderId: UserId('@alice:example.org'),
     originServerTs: DateTime(2026, 1, 1),
     room: room,
     status: EventStatus.synced,
@@ -92,10 +92,10 @@ void main() {
       tester,
       StateMessage(
         Event(
-          eventId: r'$msg',
+          eventId: EventId(r'$msg'),
           type: EventTypes.Message,
           content: {'msgtype': 'm.text', 'body': 'pin\u202Ened'},
-          senderId: '@alice:example.org',
+          senderId: UserId('@alice:example.org'),
           originServerTs: DateTime(2026, 1, 1),
           room: room,
         ),

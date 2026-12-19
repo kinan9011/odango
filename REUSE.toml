@@ -11,6 +11,7 @@ path = [
     ".fvmrc",
     ".claude/**",
     "CLAUDE.md",
+    "ACCOUNT_DELETION.md",
     "graphify-out/**",
     "pubspec.lock",
     "*.json",

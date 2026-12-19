@@ -109,6 +109,14 @@ Future<String?> getDatabaseCipher(
 }) async {
   String? password;
 
+  if (!PlatformInfos.canUseSecureStorage) {
+    Logs().w('Secure storage not available. Database encryption disabled.');
+    _sendNoEncryptionWarning(
+      'Run `snap connect odango:password-manager-service` to enable it.',
+    );
+    return null;
+  }
+
   try {
     final storage = createSecureStorage(iOptions: iosOptions);
     password = await storage.read(

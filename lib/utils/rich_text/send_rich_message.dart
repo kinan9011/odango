@@ -35,8 +35,8 @@ Future<String?> sendRichMessage(
   Room room,
   RichOutgoing outgoing, {
   Event? inReplyTo,
-  String? editEventId,
-  String? threadRootEventId,
+  EventId? editEventId,
+  EventId? threadRootEventId,
 }) => room.sendEvent(
   richMessageContent(room, outgoing, repliedToSender: inReplyTo?.senderId),
   inReplyTo: inReplyTo,

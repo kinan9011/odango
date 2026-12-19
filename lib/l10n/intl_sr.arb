@@ -530,11 +530,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "directChats": "Директна ћаскања",
-    "@directChats": {
-        "type": "String",
-        "placeholders": {}
-    },
     "displaynameHasBeenChanged": "Име за приказ је измењено",
     "@displaynameHasBeenChanged": {
         "type": "String",
@@ -1374,11 +1369,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "unknownDevice": "Непознат уређај",
-    "@unknownDevice": {
-        "type": "String",
-        "placeholders": {}
-    },
     "unknownEncryptionAlgorithm": "Непознат алгоритам шифровања",
     "@unknownEncryptionAlgorithm": {
         "type": "String",
@@ -2098,5 +2088,6 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "unknownDevice": "Непознат уређај"
 }

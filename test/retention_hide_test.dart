@@ -31,8 +31,8 @@ void main() {
         'm.relates_to': {'rel_type': 'm.thread', 'event_id': thread},
     },
     room: room,
-    eventId: id,
-    senderId: '@bob:example.org',
+    eventId: EventId(id),
+    senderId: UserId('@bob:example.org'),
     originServerTs: now.subtract(age),
   );
 
@@ -46,8 +46,8 @@ void main() {
         stateKey: '',
         content: {'name': 'x'},
         room: room,
-        eventId: r'$name',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$name'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: now.subtract(const Duration(days: 40)),
       ),
       message(r'$old', const Duration(days: 3)),

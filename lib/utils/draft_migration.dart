@@ -86,7 +86,8 @@ Future<int> _movePass(
       continue;
     }
     final owner = logged.firstWhereOrNull(
-      (client) => client.getRoomById(roomId)?.membership == Membership.join,
+      (client) =>
+          client.getRoomById(RoomId(roomId))?.membership == Membership.join,
     );
     if (owner == null) {
       if (dropOwnerless) await prefs.remove(key);

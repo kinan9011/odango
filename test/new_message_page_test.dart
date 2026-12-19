@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter_test/flutter_test.dart';
@@ -48,7 +50,7 @@ void main() {
     harness.resetRooms();
     for (final entry in userToRoom.entries) {
       final room = Room(
-        id: entry.value,
+        id: RoomId(entry.value),
         client: client,
         membership: Membership.join,
       );
@@ -58,8 +60,8 @@ void main() {
           stateKey: '',
           content: {'name': 'Chat with ${entry.key}'},
           room: room,
-          eventId: '\$name${entry.value}',
-          senderId: '@admin:example.org',
+          eventId: EventId('\$name${entry.value}'),
+          senderId: UserId('@admin:example.org'),
           originServerTs: DateTime(2030),
         ),
       );

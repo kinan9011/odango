@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -138,7 +140,11 @@ void main() {
       clientName: 'facade-$supported',
     );
     client.rooms.removeWhere((r) => r.id == roomId);
-    room = Room(id: roomId, client: client, membership: Membership.join);
+    room = Room(
+      id: RoomId(roomId),
+      client: client,
+      membership: Membership.join,
+    );
     client.rooms.add(room);
     database = _Database();
     store = ScheduledStore.forTesting(() => database, now: () => now);
@@ -493,8 +499,8 @@ void main() {
         stateKey: '',
         content: {'algorithm': AlgorithmTypes.megolmV1AesSha2},
         room: room,
-        eventId: r'$enc:example.org',
-        senderId: '@test:fakeServer.notExisting',
+        eventId: EventId(r'$enc:example.org'),
+        senderId: UserId('@test:fakeServer.notExisting'),
         originServerTs: DateTime(2025),
       ),
     );

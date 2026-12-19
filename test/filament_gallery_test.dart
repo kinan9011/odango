@@ -34,8 +34,8 @@ void main() {
     type: EventTypes.Message,
     content: content,
     room: room,
-    eventId: r'$gallery:example.org',
-    senderId: '@alice:example.org',
+    eventId: EventId(r'$gallery:example.org'),
+    senderId: UserId('@alice:example.org'),
     originServerTs: DateTime(2026),
     unsigned: unsigned,
   );

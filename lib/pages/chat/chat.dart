@@ -103,7 +103,7 @@ class ChatPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final room =
-        timeline?.room ?? Matrix.of(context).client.getRoomById(roomId);
+        timeline?.room ?? Matrix.of(context).client.getRoomById(RoomId(roomId));
     if (room == null) {
       return Scaffold(
         appBar: AppBar(title: Text(L10n.of(context).oopsSomethingWentWrong)),
@@ -154,13 +154,13 @@ class ChatPageWithRoom extends StatefulWidget {
 
 class ChatController extends State<ChatPageWithRoom>
     with WidgetsBindingObserver {
-  Room get room => sendingClient.getRoomById(roomId) ?? widget.room;
+  Room get room => sendingClient.getRoomById(RoomId(roomId)) ?? widget.room;
 
   late Client sendingClient;
 
   Timeline? timeline;
 
-  String? activeThreadId;
+  EventId? activeThreadId;
 
   RetentionPolicy? get retention => RetentionPolicy.fromContent(
     room.getState(RetentionPolicy.eventType)?.content,
@@ -360,7 +360,7 @@ class ChatController extends State<ChatPageWithRoom>
 
   bool showEmojiPicker = false;
 
-  String? get threadLastEventId {
+  EventId? get threadLastEventId {
     final threadId = activeThreadId;
     if (threadId == null) return null;
     return timeline?.events
@@ -387,7 +387,7 @@ class ChatController extends State<ChatPageWithRoom>
     if (id == null || !TopicParser.isEventId(id)) return;
     Event? root;
     try {
-      root = await room.getEventById(id);
+      root = await room.getEventById(EventId(id));
     } catch (_) {
       Logs().w('Unable to check the requested thread');
     }
@@ -407,7 +407,7 @@ class ChatController extends State<ChatPageWithRoom>
 
   void enterThread(String eventId) {
     setState(() {
-      activeThreadId = eventId;
+      activeThreadId = EventId(eventId);
       selectedEvents.clear();
     });
     unawaited(_loadThreadRoot(eventId));
@@ -880,7 +880,7 @@ class ChatController extends State<ChatPageWithRoom>
     unawaited(_tryLoadTimeline());
   }
 
-  Future<void> _getTimeline({String? eventContextId}) async {
+  Future<void> _getTimeline({EventId? eventContextId}) async {
     final matrix = Matrix.of(context);
     await matrix.client.roomsLoading;
     await matrix.client.accountDataLoading;
@@ -1686,7 +1686,7 @@ class ChatController extends State<ChatPageWithRoom>
               if (client == null) {
                 return;
               }
-              final room = client.getRoomById(roomId)!;
+              final room = client.getRoomById(RoomId(roomId))!;
               await Event.fromJson(
                 event.toJson(),
                 room,
@@ -1708,7 +1708,7 @@ class ChatController extends State<ChatPageWithRoom>
 
   List<Client?> get currentRoomBundle {
     final clients = Matrix.of(context).currentBundle!;
-    clients.removeWhere((c) => c!.getRoomById(roomId) == null);
+    clients.removeWhere((c) => c!.getRoomById(RoomId(roomId)) == null);
     return clients;
   }
 
@@ -1845,12 +1845,13 @@ class ChatController extends State<ChatPageWithRoom>
       setState(() {
         timeline = null;
         _scrolledUp = false;
-        loadTimelineFuture = _getTimeline(eventContextId: eventId).onError(
-          ErrorReporter(
-            context,
-            'Unable to load timeline after scroll to ID',
-          ).onErrorCallback,
-        );
+        loadTimelineFuture = _getTimeline(eventContextId: EventId(eventId))
+            .onError(
+              ErrorReporter(
+                context,
+                'Unable to load timeline after scroll to ID',
+              ).onErrorCallback,
+            );
       });
       await loadTimelineFuture;
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {

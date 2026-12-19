@@ -70,10 +70,10 @@ Future<Client> prepareTestClient({
   await client.init(
     waitForFirstSync: waitForFirstSync,
     newHomeserver: Uri.parse('https://fakeServer.notExisting'),
-    newDeviceID: 'ABCD1234',
+    newDeviceID: DeviceId('ABCD1234'),
     newDeviceName: 'Screenshot Tester',
     newToken: '1234',
-    newUserID: userId,
+    newUserID: UserId(userId),
     newOlmAccount: userId == '@test:fakeServer.notExisting'
         ? pickledOlmAccount
         : null,

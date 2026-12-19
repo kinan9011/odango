@@ -56,21 +56,21 @@ class InvitationSelectionController extends State<InvitationSelection> {
 
   Future<void> _invite(Room room, String id) async {
     try {
-      await room.invite(id);
+      await room.invite(UserId(id));
     } on MatrixException catch (e) {
       final retryAfterMs = e.retryAfterMs;
       if (e.error != MatrixError.M_LIMIT_EXCEEDED || retryAfterMs == null) {
         rethrow;
       }
       await Future.delayed(Duration(milliseconds: retryAfterMs));
-      await room.invite(id);
+      await room.invite(UserId(id));
     }
   }
 
   Future<void> inviteSelected() async {
     final l10n = L10n.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId!))!;
     final ids = [for (final pick in selection.selected) pick.id];
     if (ids.isEmpty) return;
     final done = <String>[];
@@ -169,7 +169,7 @@ class InvitationSelectionController extends State<InvitationSelection> {
   Future<void> loadMembers() async {
     try {
       final users = await Matrix.of(context).client
-          .getRoomById(widget.roomId)
+          .getRoomById(RoomId(widget.roomId))
           ?.requestParticipants(
             const [Membership.join, Membership.invite, Membership.knock],
             true,

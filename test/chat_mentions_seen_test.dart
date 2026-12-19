@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
@@ -44,8 +46,8 @@ void main() {
       ...extra,
     },
     room: harness.room,
-    eventId: id,
-    senderId: '@bob:example.org',
+    eventId: EventId(id),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 
@@ -53,8 +55,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': 'filler $i'},
     room: harness.room,
-    eventId: '\$filler$i:example.org',
-    senderId: '@bob:example.org',
+    eventId: EventId('\$filler$i:example.org'),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 

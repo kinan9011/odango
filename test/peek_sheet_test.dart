@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -79,8 +81,8 @@ void main() {
   MatrixEvent message(String id, String body, {String? sender}) => MatrixEvent(
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': body},
-    eventId: '\$$id',
-    senderId: sender ?? '@anna:example.org',
+    eventId: EventId('\$$id'),
+    senderId: UserId(sender ?? '@anna:example.org'),
     originServerTs: DateTime.now(),
   );
 
@@ -103,8 +105,8 @@ void main() {
                       type: EventTypes.RoomName,
                       stateKey: '',
                       content: {'name': 'Anna'},
-                      eventId: '\$name',
-                      senderId: '@anna:example.org',
+                      eventId: EventId('\$name'),
+                      senderId: UserId('@anna:example.org'),
                       originServerTs: DateTime.now(),
                     ),
                   ...events,
@@ -201,7 +203,7 @@ void main() {
   ) async {
     await pumpApp(tester);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    final room = client.getRoomById(_roomId)!;
+    final room = client.getRoomById(RoomId(_roomId))!;
     expect(room.markedUnread, isTrue);
     FakeMatrixApi.calledEndpoints.clear();
 
@@ -344,7 +346,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    final room = client.getRoomById(_roomId)!;
+    final room = client.getRoomById(RoomId(_roomId))!;
     await tester.longPress(row);
     await settle(tester);
     expect(find.text('Mark as read'), findsOneWidget);
@@ -509,7 +511,7 @@ void main() {
       first: true,
       roomId: '!peekgold:x',
     );
-    final room = client.getRoomById('!peekgold:x')!;
+    final room = client.getRoomById(RoomId('!peekgold:x'))!;
     for (final variant in goldenVariants) {
       await pumpGoldenWidget(
         tester,

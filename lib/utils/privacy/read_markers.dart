@@ -21,22 +21,22 @@ Future<void> sendReadMarker(
   final sendPublic = public ?? AppSettings.sendPublicReadReceipts.value;
   if (threadId == null) {
     return room.setReadMarker(
-      moveFullyRead ? eventId : null,
-      mRead: eventId,
+      moveFullyRead ? EventId(eventId) : null,
+      mRead: EventId(eventId),
       public: sendPublic,
     );
   }
   await room.client.postReceipt(
     room.id,
     ReceiptType.mReadPrivate,
-    eventId,
+    EventId(eventId),
     threadId: threadId,
   );
   if (!sendPublic) return;
   await room.client.postReceipt(
     room.id,
     ReceiptType.mRead,
-    eventId,
+    EventId(eventId),
     threadId: threadId,
   );
 }

@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -75,8 +77,8 @@ Future<void> expectW08Goldens(
       BeaconNames.sendTs: _shareStart.millisecondsSinceEpoch,
     },
     room: room,
-    eventId: r'$info',
-    senderId: '@alice:example.org',
+    eventId: EventId(r'$info'),
+    senderId: UserId('@alice:example.org'),
     stateKey: '@alice:example.org',
     originServerTs: _shareStart,
   );

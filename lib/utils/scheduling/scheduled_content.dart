@@ -26,7 +26,7 @@ abstract class ScheduledContent {
     Room room,
     OutgoingText outgoing, {
     Event? inReplyTo,
-    String? threadRootEventId,
+    EventId? threadRootEventId,
     bool silent = false,
   }) {
     final content = switch (outgoing) {

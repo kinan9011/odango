@@ -338,7 +338,7 @@ class ScheduledMessages {
       e.mode == ScheduledMode.server &&
       e.state != ScheduledState.failed &&
       !e.encrypted &&
-      client.getRoomById(e.roomId)?.encrypted == true;
+      client.getRoomById(RoomId(e.roomId))?.encrypted == true;
 
   bool _gone(Object error) =>
       error is MatrixException && error.errcode == 'M_NOT_FOUND';
@@ -410,7 +410,7 @@ class ScheduledMessages {
         }
         current = held;
       }
-      final room = client.getRoomById(local.roomId);
+      final room = client.getRoomById(RoomId(local.roomId));
       if (room == null) throw const ScheduleException(ScheduleError.failed);
       final mode = await modeFor();
       if (mode == ScheduledMode.device) {

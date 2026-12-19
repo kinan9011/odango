@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -48,8 +50,8 @@ void main() {
           'expire_on_clients': true,
         },
         room: room,
-        eventId: r'$retention:example.org',
-        senderId: '@alice:example.org',
+        eventId: EventId(r'$retention:example.org'),
+        senderId: UserId('@alice:example.org'),
         originServerTs: DateTime(2025),
       ),
     );

@@ -51,7 +51,7 @@ class ChatDetailsController extends State<ChatDetails> {
   Future<({List<Event> events, String? nextBatch, DateTime? searchedUntil})>
   _searchPage({String? nextBatch, required bool Function(Event) match}) =>
       Matrix.of(context).client
-          .getRoomById(widget.roomId)!
+          .getRoomById(RoomId(widget.roomId))!
           .searchEvents(
             searchFunc: match,
             nextBatch: nextBatch,
@@ -110,7 +110,7 @@ class ChatDetailsController extends State<ChatDetails> {
   Future<void> setDisplaynameAction() async {
     final l10n = L10n.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId!))!;
     final input = await showTextInputDialog(
       context: context,
       title: l10n.changeTheNameOfTheGroup,
@@ -135,7 +135,7 @@ class ChatDetailsController extends State<ChatDetails> {
   Future<void> setTopicAction() async {
     final l10n = L10n.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId!))!;
     final input = await showTextInputDialog(
       context: context,
       title: l10n.setChatDescription,
@@ -161,7 +161,7 @@ class ChatDetailsController extends State<ChatDetails> {
   }
 
   Future<void> setAvatarAction(AvatarAction action) async {
-    final room = Matrix.of(context).client.getRoomById(roomId!);
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId!));
     if (action == AvatarAction.remove) {
       await showFutureLoadingDialog(
         context: context,

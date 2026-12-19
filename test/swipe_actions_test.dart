@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -262,7 +264,7 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'pending'},
         room: room,
-        eventId: 'transaction-id',
+        eventId: EventId('transaction-id'),
         senderId: client.userID!,
         originServerTs: DateTime.now(),
         status: EventStatus.sending,
@@ -364,8 +366,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'newer'},
         room: beta,
-        eventId: '\$newer',
-        senderId: '@anna:example.org',
+        eventId: EventId('\$newer'),
+        senderId: UserId('@anna:example.org'),
         originServerTs: now.add(const Duration(hours: 1)),
       );
       await tester.runAsync(

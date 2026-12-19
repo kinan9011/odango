@@ -15,10 +15,10 @@ late Client _client;
 Event _event(Map<String, Object?> content) => Event(
   type: EventTypes.Message,
   content: content,
-  eventId: r'$e',
-  senderId: '@a:example.org',
+  eventId: EventId(r'$e'),
+  senderId: UserId('@a:example.org'),
   originServerTs: DateTime(2030),
-  room: Room(id: '!r:example.org', client: _client),
+  room: Room(id: RoomId('!r:example.org'), client: _client),
 );
 
 void main() {

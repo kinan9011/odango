@@ -58,7 +58,7 @@ class DelayedEventsApi {
            encrypt ??
            ((roomId, content) async => Map<String, Object?>.from(
              await client.encryption!.encryptGroupMessagePayload(
-               roomId,
+               RoomId(roomId),
                content,
              ),
            ));

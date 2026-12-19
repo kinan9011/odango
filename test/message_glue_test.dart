@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -48,8 +50,8 @@ void main() {
     type: type,
     content: content ?? {'msgtype': MessageTypes.Text, 'body': 'plain text'},
     room: room,
-    eventId: '\$g${counter++}:example.org',
-    senderId: sender,
+    eventId: EventId('\$g${counter++}:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime.now(),
   );
 
@@ -303,8 +305,8 @@ void main() {
         stateKey: '@evil:example.org',
         content: {'membership': 'join', 'displayname': 'W' * 5000},
         room: room,
-        eventId: r'$member:example.org',
-        senderId: '@evil:example.org',
+        eventId: EventId(r'$member:example.org'),
+        senderId: UserId('@evil:example.org'),
         originServerTs: DateTime.now(),
       ),
     );

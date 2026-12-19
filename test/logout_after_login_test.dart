@@ -68,10 +68,10 @@ void main() {
         () => client.init(
           waitForFirstSync: false,
           newHomeserver: Uri.parse('https://fakeServer.notExisting'),
-          newDeviceID: 'LOGINDEV',
+          newDeviceID: DeviceId('LOGINDEV'),
           newDeviceName: 'Login Tester',
           newToken: 'login-token',
-          newUserID: _userId,
+          newUserID: UserId(_userId),
         ),
       );
       await tester.pump(const Duration(milliseconds: 300));

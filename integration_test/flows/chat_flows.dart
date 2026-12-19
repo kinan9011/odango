@@ -28,6 +28,15 @@ extension ChatFlows on FluffyChatTester {
     await goBack();
   }
 
+  Future<void> sendMessage(String text, {bool confirmTrust = false}) async {
+    await enterText(Key('chat_input_field'), text);
+    await tapOn(Key('send_button'));
+    // Trust the crypto identity of a new contact:
+    if (confirmTrust) await tapOn('Continue');
+    await waitUntilGone(Key('send_button'));
+    await waitFor(text);
+  }
+
   Future<void> _archiveChats() async {
     await ensureLoggedIn();
     await ensureGroupChatCreated();

@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:matrix/matrix.dart';
 
 Room testChat(
@@ -19,7 +21,7 @@ Room testChat(
   Map<String, double?> tags = const {},
 }) {
   final room = Room(
-    id: id,
+    id: RoomId(id),
     client: client,
     membership: membership,
     notificationCount: unread,
@@ -44,8 +46,8 @@ Room testChat(
         stateKey: '',
         content: {'name': name},
         room: room,
-        eventId: '\$name$id',
-        senderId: '@admin:example.org',
+        eventId: EventId('\$name$id'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
@@ -55,8 +57,8 @@ Room testChat(
       type: EventTypes.Message,
       content: {'msgtype': MessageTypes.Text, 'body': lastBody},
       room: room,
-      eventId: '\$last$id',
-      senderId: lastSender ?? '@anna:example.org',
+      eventId: EventId('\$last$id'),
+      senderId: UserId(lastSender ?? '@anna:example.org'),
       originServerTs: lastTime ?? DateTime.now(),
       status: status,
     );

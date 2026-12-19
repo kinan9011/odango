@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -46,8 +48,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': body},
     room: harness.room,
-    eventId: '\$m${counter++}:example.org',
-    senderId: sender ?? harness.client.userID!,
+    eventId: EventId('\$m${counter++}:example.org'),
+    senderId: UserId(sender ?? harness.client.userID!),
     originServerTs: DateTime(2030, 1, 1, 12, 41),
     status: status,
   );
@@ -271,7 +273,7 @@ void main() {
         type: EventTypes.Redaction,
         content: {},
         room: harness.room,
-        eventId: '\$r${counter++}:example.org',
+        eventId: EventId('\$r${counter++}:example.org'),
         senderId: harness.client.userID!,
         originServerTs: DateTime(2030, 1, 1, 12, 42),
       ),
@@ -324,7 +326,7 @@ void main() {
         'can_request_session': true,
       },
       room: harness.room,
-      eventId: '\$u${counter++}:example.org',
+      eventId: EventId('\$u${counter++}:example.org'),
       senderId: harness.client.userID!,
       originServerTs: DateTime(2030, 1, 1, 12, 41),
       status: EventStatus.synced,

@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter/widgets.dart' show Color;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,15 +27,18 @@ Event info({String id = r'$info', bool live = true}) => Event(
     BeaconNames.sendTs: now.millisecondsSinceEpoch,
   },
   room: room,
-  eventId: id,
-  senderId: '@alice:example.org',
+  eventId: EventId(id),
+  senderId: UserId('@alice:example.org'),
   stateKey: '@alice:example.org',
   originServerTs: now,
 );
 
 void main() {
   setUpAll(() async {
-    room = Room(id: '!r:example.org', client: await prepareTestClient());
+    room = Room(
+      id: RoomId('!r:example.org'),
+      client: await prepareTestClient(),
+    );
   });
 
   Future<void> pump(WidgetTester tester, Event e, DateTime at) =>

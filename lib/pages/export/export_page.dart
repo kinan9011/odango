@@ -48,7 +48,7 @@ class ExportController extends State<ExportPage> {
 
   Room? get room {
     if (!isMatrixRoomId(widget.roomId)) return null;
-    final room = Matrix.of(context).client.getRoomById(widget.roomId);
+    final room = Matrix.of(context).client.getRoomById(RoomId(widget.roomId));
     return room?.membership == Membership.join ? room : null;
   }
 

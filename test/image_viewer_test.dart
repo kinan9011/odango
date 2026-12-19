@@ -51,8 +51,8 @@ void main() {
         if (thumbnail) 'thumbnail_url': 'mxc://example.org/t$n',
       },
     },
-    eventId: '\$p$n',
-    senderId: '@anna:example.org',
+    eventId: EventId('\$p$n'),
+    senderId: UserId('@anna:example.org'),
     originServerTs: DateTime(2030, 1, 1, 18, 22),
     room: harness.fixtureRoom,
   );
@@ -145,8 +145,8 @@ void main() {
     final text = Event(
       type: EventTypes.Message,
       content: {'msgtype': MessageTypes.Text, 'body': 'hi'},
-      eventId: r'$t',
-      senderId: '@anna:example.org',
+      eventId: EventId(r'$t'),
+      senderId: UserId('@anna:example.org'),
       originServerTs: DateTime(2030),
       room: harness.fixtureRoom,
     );
@@ -454,8 +454,8 @@ void main() {
           'url': 'mxc://example.org/v1',
           'info': {'mimetype': 'video/mp4', 'w': 640, 'h': 480},
         },
-        eventId: r'$v1',
-        senderId: '@anna:example.org',
+        eventId: EventId(r'$v1'),
+        senderId: UserId('@anna:example.org'),
         originServerTs: DateTime(2030),
         room: harness.fixtureRoom,
       );

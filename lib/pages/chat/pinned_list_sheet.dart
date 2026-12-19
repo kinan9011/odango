@@ -51,7 +51,9 @@ class _PinnedListSheetState extends State<PinnedListSheet> {
     for (var i = 0; i < widget.ids.length; i += AppInChat.pinnedConcurrency) {
       final chunk = widget.ids.skip(i).take(AppInChat.pinnedConcurrency);
       final events = await Future.wait(
-        chunk.map((id) => room.getEventById(id).catchError((_) => null)),
+        chunk.map(
+          (id) => room.getEventById(EventId(id)).catchError((_) => null),
+        ),
       );
       if (_disposed) return;
       setState(() {

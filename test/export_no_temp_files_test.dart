@@ -129,8 +129,8 @@ void main() {
       type: 'm.room.message',
       content: content,
       room: room,
-      eventId: id,
-      senderId: '@alice:example.org',
+      eventId: EventId(id),
+      senderId: UserId('@alice:example.org'),
       originServerTs: DateTime.utc(2030, 5, 10, 12),
     );
 

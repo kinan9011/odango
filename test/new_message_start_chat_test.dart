@@ -50,7 +50,11 @@ void main() {
   ) async {
     await harness.open(tester, path: '/rooms/newprivatechat');
     harness.client.rooms.add(
-      Room(id: _newRoomId, client: harness.client, membership: Membership.join),
+      Room(
+        id: RoomId(_newRoomId),
+        client: harness.client,
+        membership: Membership.join,
+      ),
     );
     await tester.enterText(find.byKey(NewPrivateChatView.fieldKey), _peer);
     await tester.pump(const Duration(milliseconds: 600));
@@ -93,7 +97,7 @@ void main() {
       await harness.open(tester, path: '/rooms/newgroup');
       harness.client.rooms.add(
         Room(
-          id: _newRoomId,
+          id: RoomId(_newRoomId),
           client: harness.client,
           membership: Membership.join,
         ),

@@ -19,7 +19,10 @@ void main() {
   final calls = <String>[];
 
   setUpAll(() async {
-    room = Room(id: '!r:example.org', client: await prepareTestClient());
+    room = Room(
+      id: RoomId('!r:example.org'),
+      client: await prepareTestClient(),
+    );
   });
 
   Future<void> pump(WidgetTester tester, {required bool canSwitch}) async {

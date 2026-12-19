@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_config.dart';
 import 'package:odango/config/themes.dart';
 import 'package:odango/l10n/l10n.dart';
@@ -32,7 +33,7 @@ class CallPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId)!;
+    final room = Matrix.of(context).client.getRoomById(RoomId(roomId))!;
     final mini = Matrix.of(context).callPosition.value != .fullScreen;
     final tileSize = FluffyThemes.isColumnMode(context) ? 256.0 : 128.0;
     return ViewModelBuilder(

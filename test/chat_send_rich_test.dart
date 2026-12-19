@@ -262,7 +262,7 @@ void main() {
       type: EventTypes.Message,
       content: {'msgtype': MessageTypes.Text, 'body': 'EDITED-MESSAGE-TEXT'},
       room: harness.room,
-      eventId: r'$own-edit:example.org',
+      eventId: EventId(r'$own-edit:example.org'),
       senderId: harness.client.userID!,
       originServerTs: DateTime(2030, 1, 1, 12, 41),
     );
@@ -355,7 +355,7 @@ void main() {
       type: EventTypes.Message,
       content: {'msgtype': MessageTypes.Text, 'body': 'plain words'},
       room: harness.room,
-      eventId: r'$own-fmt:example.org',
+      eventId: EventId(r'$own-fmt:example.org'),
       senderId: harness.client.userID!,
       originServerTs: DateTime(2030, 1, 1, 12, 41),
     );

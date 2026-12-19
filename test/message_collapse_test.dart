@@ -42,8 +42,8 @@ void main() {
           'body': List.generate(12, (i) => 'line number $i').join('\n'),
         },
         room: harness.room,
-        eventId: r'$long:example.org',
-        senderId: '@bob:example.org',
+        eventId: EventId(r'$long:example.org'),
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
       ),
     );

@@ -217,7 +217,8 @@ class DevicesSettingsController extends State<DevicesSettings> {
     if (displayName == null || !mounted) return;
     final success = await showFutureLoadingDialog(
       context: context,
-      future: () => asked.updateDevice(deviceId, displayName: displayName),
+      future: () =>
+          asked.updateDevice(DeviceId(deviceId), displayName: displayName),
     );
     if (success.error == null && mounted) await reload();
   }

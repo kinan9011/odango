@@ -53,7 +53,7 @@ void main() {
     unawaited(
       UserDialog.show(
         context: context,
-        profile: Profile(userId: _peer, displayName: 'Alice'),
+        profile: Profile(userId: UserId(_peer), displayName: 'Alice'),
       ),
     );
     await harness.settle(tester, rounds: 8);

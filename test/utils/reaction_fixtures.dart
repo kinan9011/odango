@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
@@ -26,8 +28,8 @@ Event fixtureMessage(
   type: EventTypes.Message,
   content: content ?? {'msgtype': MessageTypes.Text, 'body': text},
   room: room,
-  eventId: '\$r${_counter++}:example.org',
-  senderId: sender,
+  eventId: EventId('\$r${_counter++}:example.org'),
+  senderId: UserId(sender),
   originServerTs: at ?? DateTime.now(),
 );
 
@@ -47,8 +49,8 @@ Event fixtureReaction(
     },
   },
   room: room,
-  eventId: '\$a${_counter++}:example.org',
-  senderId: sender,
+  eventId: EventId('\$a${_counter++}:example.org'),
+  senderId: UserId(sender),
   originServerTs: DateTime.now(),
   status: status,
 );

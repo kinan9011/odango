@@ -26,14 +26,14 @@ void main() {
 
   setUp(() async {
     final client = await prepareTestClient();
-    room = Room(id: '!localpart:server.abc', client: client);
+    room = Room(id: RoomId('!localpart:server.abc'), client: client);
   });
 
   Event event(String id, {String sender = '@bob:server.abc'}) => Event(
-    eventId: id,
+    eventId: EventId(id),
     type: EventTypes.Message,
     content: {'msgtype': 'm.text', 'body': 'hi'},
-    senderId: sender,
+    senderId: UserId(sender),
     originServerTs: DateTime(2025),
     room: room,
   );
@@ -101,7 +101,7 @@ void main() {
       final content = ScheduledContent.build(
         room,
         const PlainOutgoing('in thread'),
-        threadRootEventId: r'$root',
+        threadRootEventId: EventId(r'$root'),
       );
       expect(content['m.relates_to'], {
         'rel_type': 'm.thread',
@@ -116,7 +116,7 @@ void main() {
         room,
         const PlainOutgoing('in thread'),
         inReplyTo: event(r'$reply'),
-        threadRootEventId: r'$root',
+        threadRootEventId: EventId(r'$root'),
       );
       expect(content['m.relates_to'], {
         'rel_type': 'm.thread',
@@ -141,7 +141,7 @@ void main() {
         room,
         const PlainOutgoing('hey @alice:example.org'),
         inReplyTo: event(r'$reply'),
-        threadRootEventId: r'$root',
+        threadRootEventId: EventId(r'$root'),
         silent: true,
       );
       expect(ScheduledContent.validate(content), content);

@@ -28,7 +28,7 @@ class ScheduledMessagesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final matrix = Matrix.of(context);
-    final room = matrix.client.getRoomById(roomId);
+    final room = matrix.client.getRoomById(RoomId(roomId));
     if (room == null) {
       final l10n = L10n.of(context);
       return SettingsScaffold(
@@ -85,7 +85,7 @@ class ScheduledMessagesController extends State<ScheduledMessagesBody> {
       items.where((i) => i.key == selectedKey).firstOrNull;
 
   String nameOf(String userId) => safeDisplayText(
-    room.unsafeGetUserFromMemoryOrFallback(userId).calcDisplayname(),
+    room.unsafeGetUserFromMemoryOrFallback(UserId(userId)).calcDisplayname(),
   );
 
   @override

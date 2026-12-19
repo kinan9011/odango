@@ -31,10 +31,10 @@ void main() {
     );
     controller.replyAction(
       replyTo: Event(
-        eventId: r'$reply',
+        eventId: EventId(r'$reply'),
         type: EventTypes.Message,
         content: {'msgtype': 'm.text', 'body': 'look at this one'},
-        senderId: '@bob:example.org',
+        senderId: UserId('@bob:example.org'),
         originServerTs: DateTime.now(),
         room: h.room,
       ),

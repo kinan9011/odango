@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/invite_selection.dart';
@@ -26,15 +28,15 @@ void main() {
           'users': {'@admin:example.org': 100, '@mod:example.org': 50},
         },
         room: room,
-        eventId: r'$pl',
-        senderId: '@admin:example.org',
+        eventId: EventId(r'$pl'),
+        senderId: UserId('@admin:example.org'),
         originServerTs: DateTime(2030),
       ),
     );
   });
 
   User user(String id, {String? name, String membership = 'join'}) =>
-      User(id, room: room, displayName: name, membership: membership);
+      User(UserId(id), room: room, displayName: name, membership: membership);
 
   test('finds by name, by id, and by id when a name exists (old bug)', () {
     final members = [

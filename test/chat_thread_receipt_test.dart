@@ -34,8 +34,8 @@ void main() {
       'm.relates_to': {'rel_type': 'm.thread', 'event_id': rootId},
     },
     room: harness.room,
-    eventId: childId,
-    senderId: '@bob:example.org',
+    eventId: EventId(childId),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 

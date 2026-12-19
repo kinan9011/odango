@@ -40,8 +40,8 @@ void main() {
     type: EventTypes.Message,
     content: {'msgtype': MessageTypes.Text, 'body': body},
     room: harness.room,
-    eventId: r'$bidi:example.org',
-    senderId: sender,
+    eventId: EventId(r'$bidi:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime.now(),
   );
 

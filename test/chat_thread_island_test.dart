@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -35,8 +37,8 @@ void main() {
         'm.relates_to': {'rel_type': 'm.thread', 'event_id': thread},
     },
     room: harness.room,
-    eventId: id,
-    senderId: '@bob:example.org',
+    eventId: EventId(id),
+    senderId: UserId('@bob:example.org'),
     originServerTs: DateTime.now(),
   );
 

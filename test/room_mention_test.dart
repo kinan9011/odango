@@ -4,6 +4,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/chat/room_mention.dart';
@@ -17,7 +19,7 @@ void main() {
 
   setUpAll(() async {
     client = await prepareTestClient();
-    room = Room(id: '!group:example.org', client: client);
+    room = Room(id: RoomId('!group:example.org'), client: client);
     room.membership = Membership.join;
   });
 
@@ -29,7 +31,7 @@ void main() {
       StrippedStateEvent(
         type: EventTypes.RoomPowerLevels,
         stateKey: '',
-        senderId: alice,
+        senderId: UserId(alice),
         content: {
           'users': users,
           'notifications': {'room': ?notificationsRoom},
@@ -46,8 +48,8 @@ void main() {
       'm.mentions': {'room': room_},
     },
     room: room,
-    eventId: r'$m:example.org',
-    senderId: sender,
+    eventId: EventId(r'$m:example.org'),
+    senderId: UserId(sender),
     originServerTs: DateTime.now(),
   );
 
@@ -111,8 +113,8 @@ void main() {
         type: EventTypes.Message,
         content: {'msgtype': MessageTypes.Text, 'body': 'hi @room'},
         room: room,
-        eventId: r'$n:example.org',
-        senderId: alice,
+        eventId: EventId(r'$n:example.org'),
+        senderId: UserId(alice),
         originServerTs: DateTime.now(),
       );
       expect(isRoomMention(event), isFalse);

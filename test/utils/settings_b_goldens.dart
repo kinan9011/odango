@@ -3,6 +3,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: invalid_use_of_internal_member
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -37,7 +39,7 @@ Room goldenRoom(ChatPageHarness harness) {
         },
       },
       room: room,
-      eventId: r'$golden_pl',
+      eventId: EventId(r'$golden_pl'),
       senderId: harness.client.userID!,
       originServerTs: DateTime(2030),
     ),
@@ -47,25 +49,25 @@ Room goldenRoom(ChatPageHarness harness) {
 
 List<User> goldenMembers(Room room) => [
   User(
-    '@mara:example.org',
+    UserId('@mara:example.org'),
     room: room,
     displayName: 'Mara Lindqvist',
     membership: 'join',
   ),
   User(
-    '@kim:example.org',
+    UserId('@kim:example.org'),
     room: room,
     displayName: 'Kim Sato',
     membership: 'join',
   ),
   User(
-    '@jonas:example.org',
+    UserId('@jonas:example.org'),
     room: room,
     displayName: 'Jonas Becker',
     membership: 'join',
   ),
   User(
-    '@priya:example.org',
+    UserId('@priya:example.org'),
     room: room,
     displayName: 'Priya Nair',
     membership: 'join',
@@ -102,13 +104,13 @@ final settingsBScreens = <SettingsAScreen>[
       controller.members = [
         ...goldenMembers(room),
         User(
-          '@lena:example.org',
+          UserId('@lena:example.org'),
           room: room,
           displayName: 'Lena Ostrom',
           membership: 'invite',
         ),
         User(
-          '@omar:example.org',
+          UserId('@omar:example.org'),
           room: room,
           displayName: 'Omar Haddad',
           membership: 'ban',
@@ -208,8 +210,8 @@ Event _file(Room room, String name, String size) => Event(
     'info': {'size': size == 'a' ? 482000 : 2310000},
   },
   room: room,
-  eventId: '\$golden_$name',
-  senderId: '@p1:example.org',
+  eventId: EventId('\$golden_$name'),
+  senderId: UserId('@p1:example.org'),
   originServerTs: DateTime(2030, 3, 4),
 );
 
@@ -358,7 +360,7 @@ final detailsScreens = <SettingsAScreen>[
       final controller = tester.state<ChatDetailsController>(
         find.byType(ChatDetails),
       );
-      final room = harness.client.getRoomById(controller.roomId!)!;
+      final room = harness.client.getRoomById(RoomId(controller.roomId!))!;
       controller.feeds[SharedKind.files] = SharedMediaFeed(
         SharedKind.files,
         ({String? nextBatch, required bool Function(Event) match}) async => (
