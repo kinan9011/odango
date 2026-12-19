@@ -65,4 +65,22 @@ extension LocalizedBody on Event {
       .tryGetMap<String, Object?>('info')
       ?.tryGet<int>('size')
       ?.sizeString;
+
+  bool get isPdf {
+    final mimetype = content
+        .tryGetMap<String, Object?>('info')
+        ?.tryGet<String>('mimetype')
+        ?.split(';')
+        .first
+        .trim()
+        .toLowerCase();
+    if (mimetype != null &&
+        mimetype.isNotEmpty &&
+        mimetype != 'application/octet-stream') {
+      return mimetype == 'application/pdf';
+    }
+    return (content.tryGet<String>('filename') ?? body).toLowerCase().endsWith(
+      '.pdf',
+    );
+  }
 }

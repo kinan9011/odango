@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_config.dart';
 import 'package:odango/pages/chat/events/file_bubble_view.dart';
 import 'package:odango/pages/chat/events/file_send_status_indicator.dart';
+import 'package:odango/pages/pdf_viewer/pdf_viewer_page.dart';
 import 'package:odango/utils/chat/display_text.dart';
 import 'package:odango/utils/file_description.dart';
 import 'package:odango/utils/matrix_sdk_extensions/event_extension.dart';
@@ -53,7 +54,12 @@ class MessageDownloadContent extends StatelessWidget {
           leading: fileSendingStatus == null
               ? null
               : FileSendStatusIndicator(fileSendingStatus: fileSendingStatus),
-          onTap: () => event.saveFile(context),
+          onTap: event.isPdf && fileSendingStatus == null
+              ? () => showDialog<void>(
+                  context: context,
+                  builder: (_) => PdfViewerPage(event),
+                )
+              : () => event.saveFile(context),
         ),
         if (fileDescription != null) ...[
           Padding(
