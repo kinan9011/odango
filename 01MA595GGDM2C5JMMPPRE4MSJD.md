@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:13:22Z
+updated-at: 2026-12-19T12:13:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -97,7 +97,7 @@ back-count: 1
 - [x] error state with a 'try again' action for: download/decrypt failure, empty (0 byte) file, corrupt bytes, password-protected PDF (no password prompt in this ticket); closing the viewer while it loads throws nothing (no setState after dispose)
   proof: pdf_viewer_test.dart: failed download, empty file, corrupt bytes -> error + Try again; 'try again downloads the file once more'; close while loading no exception. Password-protected: no passwordProvider so pdfrx throws into the same banner, untested (no fixture)
 - [x] no decrypted file on disk: bytes go to PdfViewer.data in memory; a test opens a PDF and asserts no new file under Directory.systemTemp or Pdfrx.cacheDirectoryPath
-  proof: test/pdf_viewer_test.dart 'opening a PDF writes no file to disk'; bytes only via PdfViewer.data
+  proof: test/pdf_viewer_test.dart 'opening a PDF writes no file to disk': waits for documentRef listenable document != null, closes viewer, then diffs systemTemp + Pdfrx.cacheDirectoryPath
 - [x] pubspec.lock bump forced by pdfrx (hooks 2.2.0, code_assets 2.2.0, webcrypto 0.6.4, objective_c 9.6.4, native_toolchain_c 0.19.7) leaves the full 'flutter test' suite green, including database (sqlcipher) and E2EE tests
   proof: full flutter test: 6051 pass, 3 fail; 2 odango_rename_guard failures are README.md on origin/main (unrelated), bidi_surfaces failure was this change and is fixed (19/19). database/E2EE tests pass
 - [x] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no hand-written change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh (the tool-generated macos/Flutter/GeneratedPluginRegistrant.swift that flutter pub get rewrites for pdfium_flutter is committed so CI git diff --exit-code stays clean)
