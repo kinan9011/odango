@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:25Z
-updated-at: 2026-12-19T10:48:57Z
+updated-at: 2026-12-19T10:48:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434850
 claimed-at: 2026-12-19T10:32:28Z
@@ -43,6 +43,7 @@ review-verdict-gaps: |-
   note: limit: tags push and settings are new on this board. No existing tag (bughunt, chat, ci, media, upstream-sync) fits notifications or settings, so they are acceptable. Call tickets went under chat, as no calls tag exists.
   note: elsewhere: 2XMCK4 repro says to tap the video on Android or Linux. On Linux, video_player.dart:41 opens saveFile and never plays, so only voice messages trigger the bug there. Fix the repro on 2XMCK4.
   note: elsewhere: 2T20QP and VARNYD both fix leftover delayed-leave and subscription state in connect() at call_view_model.dart:335-372. They are not duplicates, but fix them in one change.
+review-check: "1. Run: jaira list --json and count the tickets whose follows ends in NK5MXX. Expect 49, all in backlog.  2. Run: jaira show NK5MXX and read the notes 'hunt coverage' and 'rejected suspicions'.  3. Open lib/pages/settings_homeserver/settings_homeserver.dart line 87 (ticket Y6QM17). Run in a dart file: Uri(scheme:'https', host:'example.com:8448', port:8448). Expect FormatException: Illegal IPv6 address.  4. Open lib/pages/chat/chat.dart lines 1682-1688 (PAZ2KR). Expect the lookup to use selectedEvents.first.senderId, not event.senderId.  5. Open lib/utils/notifications/push_helper.dart lines 182-189 (01RGVS). Expect catchError((_) => null) followed by client.onSync.value! and clientName!.  6. Run: git status --short. Expect only M CLAUDE.md, ?? AGENTS.md and ?? graphify-out/cache/, with nothing under lib/ or test/."
 ---
 
 # Bug hunt over the whole app: find bugs and file one fix ticket each
