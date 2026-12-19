@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:53Z
+updated-at: 2026-12-19T12:03:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -49,7 +49,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: format/analyze/dart_code_linter x4 (analyze, unused-code, unused-files, unused-l10n)/license_checker/dependency_validator/sweeper all clean; flutter build web ok; android/ios/macos/windows/linux builds not run locally (CI)
 - [x] fault class: every path that renders a file bubble (m.file, each Filament gallery attachment, the audio fallback) routes through MessageDownloadContent, so the PDF branch sits there once and all three are covered; FileBubbleView itself unchanged
   proof: only message_download_content.dart touched in chat/events; file_bubble_view.dart unchanged (git diff origin/main --stat)
-- [ ] isPdf input classes covered by one parametrised unit test: 'application/pdf', 'Application/PDF', 'application/pdf; charset=binary', missing mimetype + 'a.pdf', octet-stream + 'A.PDF', missing mimetype + 'a.txt', 'image/png' + 'x.pdf' (not PDF: a real mimetype wins), empty filename and body
+- [x] isPdf input classes covered by one parametrised unit test: 'application/pdf', 'Application/PDF', 'application/pdf; charset=binary', missing mimetype + 'a.pdf', octet-stream + 'A.PDF', missing mimetype + 'a.txt', 'image/png' + 'x.pdf' (not PDF: a real mimetype wins), empty filename and body
+  proof: test/event_is_pdf_test.dart: 9 parametrised cases, 9/9 pass
 - [ ] acceptance rule: sending a non-PDF to the viewer (it then shows the error state with save/share) is the lesser mistake than sending a real PDF to save
 - [ ] an outgoing PDF still being sent (fileSendingStatus != null) keeps the save behaviour
 - [ ] error state with a 'try again' action for: download/decrypt failure, empty (0 byte) file, corrupt bytes, password-protected PDF (no password prompt in this ticket); closing the viewer while it loads throws nothing (no setState after dispose)
