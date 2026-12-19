@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:03:40Z
+updated-at: 2026-12-19T12:03:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-19T10:32:26Z
   proof: lib/pages/chat/events/message_download_content.dart onTap -> showDialog(PdfViewerPage); test/pdf_viewer_test.dart 'a PDF opens in the viewer...'
 - [x] Viewer supports page scrolling and pinch/zoom, and shows a loading state and an error state for a PDF that fails to open
   proof: pdf_viewer_page_view.dart FutureBuilder spinner / _PdfError / PdfViewer.data (pdfrx scroll+zoom); tests 'loading state and survives being closed', error-state tests
-- [ ] App bar has save and share actions that reuse Event.saveFile and Event.shareFile
+- [x] App bar has save and share actions that reuse Event.saveFile and Event.shareFile
+  proof: pdf_viewer_page.dart save()/share() call event.saveFile/shareFile; test/pdf_viewer_test.dart 'the save/share app bar action fetches the file'
 - [ ] Works for encrypted rooms (PDF decrypted before display) and does not leave a decrypted temp file behind after the viewer closes
 - [ ] Non-PDF files keep the current behaviour
 - [ ] Widget test covers: PDF tap opens the viewer, non-PDF does not
