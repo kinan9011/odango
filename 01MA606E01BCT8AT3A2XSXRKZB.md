@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:35:38Z
+updated-at: 2026-12-19T10:35:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
@@ -47,4 +47,4 @@ claimed-at: 2026-12-19T10:32:26Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-19 10:35 · Kinan** — Fixed README (option a), guard untouched. Guard credit regex _docCredit needs phrases like 'FluffyChat project/contributors/installation'; 'fork of' and lowercase 'no migration' are literal contains() checks. Rejected relaxing guard: it protects trademark/credit rule.
