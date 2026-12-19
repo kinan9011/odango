@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:48:33Z
+updated-at: 2026-12-19T12:48:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -173,3 +173,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - **2026-12-19 12:46 · Kinan** — bughunt: change: lib/pages/pdf_viewer/pdf_viewer_page_view.dart:100 - class: PDFs with a user (open) password can never be viewed in-app, because PdfViewer.data gets no passwordProvider and pdfrx only tries the empty password; carried over from round 1 (second half of the Try again finding), not addressed by 8f9dfee4f; example: open a password-protected PDF -> 'This PDF could not be opened' -> Try again now re-downloads under key ...|1, parses again and fails the same way, every tap; save/share still work, so not a blocker; confirmed: read (no passwordProvider in PdfViewerParams or PdfViewer.data call)
 - **2026-12-19 12:46 · Kinan** — hunt report: 1 finding, 1 change (non-blocker, carried over from round 1), as a note on E4MSJD; the key collision and the dead Try again are fixed: key eventId|mxc|attempt is unique per attachment and per attempt, pdfrx drops a listenable when its last listener goes, FutureBuilder shows the spinner on a new future and only reads data/error once done | read as a diff since 9ddce50fd: pdf_viewer_page.dart, pdf_viewer_page_view.dart (both re-read whole, small), test/pdf_viewer_test.dart; new file read: macos/Flutter/GeneratedPluginRegistrant.swift; ran: TZ=Europe/Berlin flutter test test/pdf_viewer_test.dart (13/13 pass) | not checked: web and macOS runtime (no device), a real password-protected PDF (read only)
 - **2026-12-19 12:46 · Kinan** — bughunt: done at 8f9dfee4f - 1 finding (1 change, 0 pre-existing) in 4 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/l10n/intl_en.arb lib/pages/chat/events/message_download_content.dart lib/pages/pdf_viewer/pdf_viewer_page.dart lib/pages/pdf_viewer/pdf_viewer_page_view.dart lib/utils/matrix_sdk_extensions/event_extension.dart macos/Flutter/GeneratedPluginRegistrant.swift pubspec.lock pubspec.yaml test/bidi_surfaces_test.dart test/event_is_pdf_test.dart test/pdf_viewer_test.dart
+- **2026-12-19 12:48 · Kinan** — review: done at 8f9dfee4f
