@@ -22,13 +22,14 @@ related: []
 commits:
   - 993fa83622ed098aaaac63cce60e7de2a9a4ef0a
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:35:42Z
+updated-at: 2026-12-19T10:36:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
 outcome-what: "README.md reworded: 'fork of FluffyChat', 'no migration of the data of a FluffyChat installation', FluffyChat named only in credit phrases (project/installation/contributors)"
 outcome-why: "PR #32 README rewrite broke 2 tests in test/odango_rename_guard_test.dart, failing flutter_tests on main"
 outcome-resolves: "rename guard 19/19 green; AGPL statement and FluffyChat credit kept; format clean. Checked concurrency/error/input/permission categories: n/a for doc-only change"
+review-summary: "Rewords five README.md lines (298, 303, 305, 307, 335) so every FluffyChat mention matches the credit phrases test/odango_rename_guard_test.dart allows: 'independent derivative of' becomes 'fork of', 'supporting FluffyChat' becomes 'supporting the FluffyChat project', heading 'Coming from FluffyChat?' becomes 'Coming from a FluffyChat installation?', 'does not migrate local FluffyChat data' becomes 'with no migration of the data of a FluffyChat installation', 'FluffyChat community' becomes 'FluffyChat contributors'. The guard itself is untouched. On main (32a33f18a) the README failed two guard tests: 4 uncredited lines, and the literal 'fork of' and 'no migration' were missing. At 993fa8362 both pass. Credit to FluffyChat, the upstream link and the AGPL-3.0-or-later statements are all kept. No other file changed."
 ---
 
 # Fix README so odango_rename_guard_test passes on main
