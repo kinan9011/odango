@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T11:22:57Z
+updated-at: 2026-12-19T11:22:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -70,7 +70,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [x] add isPdf getter to lib/utils/matrix_sdk_extensions/event_extension.dart; unit test green
 - [x] add pdfCouldNotBeOpened to lib/l10n/intl_en.arb; flutter gen-l10n
 - [x] write lib/pages/pdf_viewer/pdf_viewer_page.dart (PdfViewerPage + PdfViewerPageController: download future, retry, save, share; mounted checks)
-- [ ] write lib/pages/pdf_viewer/pdf_viewer_page_view.dart (Scaffold, AppBar close/title/save/share, FutureBuilder loading/error/PdfViewer.data with errorBannerBuilder); material_ui import, SPDX header
+- [x] write lib/pages/pdf_viewer/pdf_viewer_page_view.dart (Scaffold, AppBar close/title/save/share, FutureBuilder loading/error/PdfViewer.data with errorBannerBuilder); material_ui import, SPDX header
 - [ ] branch MessageDownloadContent.onTap: isPdf && fileSendingStatus == null -> showDialog(PdfViewerPage), else saveFile
 - [ ] widget tests (new test/pdf_viewer_test.dart, ChatPageHarness): encrypted gallery PDF tap opens PdfViewerPage; text/plain m.file tap does not; sending PDF does not; download failure shows error + try again; close while loading
 - [ ] render test: storeFile a tiny PDF in client.database, open viewer under tester.runAsync, document loads; assert no new file in systemTemp / Pdfrx.cacheDirectoryPath
