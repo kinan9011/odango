@@ -27,13 +27,14 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:07:07Z
+updated-at: 2026-12-19T12:07:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
 outcome-what: "PDF file messages open in an in-app full-screen viewer (pdfrx): new Event.isPdf, PdfViewerPage/PdfViewerPageController + PdfViewerPageView with close, file name, save, share, loading and error-with-try-again states; MessageDownloadContent opens it for PDFs that are not still sending, else saveFile as before; new l10n key pdfCouldNotBeOpened; pdfrx added with lock bumps"
 outcome-why: so a user can read a received PDF without saving it and opening another app; decision 2026-12-18
 outcome-resolves: "DoD 1-15 met with proof; 16-20 are 'seen by a person'. Four categories checked: concurrency (retry just swaps the future, FutureBuilder drops stale ones, close while loading tested); error paths (download failure, empty, corrupt, password-protected via banner, each with try again); unusual input (isPdf 9 classes incl. params/case/octet-stream/wrong mimetype); permissions/data (bytes in memory only, test asserts no new file in systemTemp or Pdfrx cache; SDK already caches files in its DB). Known: try again re-reads an SDK-cached bad file; full suite has 2 README guard failures that exist on origin/main"
+review-summary: "Adds pdfrx ^3.7.1 (PDFium; lock bumps hooks 2.2.0, code_assets 2.2.0, webcrypto 0.6.4 etc., sqlite3/sqlcipher user_defines untouched). New Event.isPdf getter (event_extension.dart): mimetype lowercased with params stripped decides; only a missing/empty/octet-stream mimetype falls back to filename-or-body ending .pdf. MessageDownloadContent.onTap (the one tap point for m.file, Filament gallery items and the audio fallback) opens a full-screen PdfViewerPage dialog when isPdf and the file is not still sending; everything else still calls saveFile. PdfViewerPage (controller) holds a Future of downloadAndDecryptAttachment (decrypts E2EE in memory), retry/close/save/share; save and share call Event.saveFile/shareFile. View: FutureBuilder spinner, error widget with Try again, else PdfViewer.data(bytes, sourceName: eventId) with the same error widget as errorBannerBuilder; pdfrx disposes the document when the last listener goes. One new string pdfCouldNotBeOpened in intl_en.arb only. Tests: 9-case isPdf unit test, 11 widget tests (tap routing, sending PDF, loading+close, failed/empty/corrupt -> error, save/share, retry, no file on disk). Reviewer ran: event_is_pdf_test + pdf_viewer_test 20/20, flutter analyze clean, dart format clean."
 ---
 
 # In-app PDF viewer for PDF file messages
