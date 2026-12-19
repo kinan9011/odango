@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:48:57Z
+updated-at: 2026-12-19T16:41:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -175,3 +175,4 @@ Not checked locally: android/ios/macos/windows builds (CI jobs cover them), app 
 - **2026-12-19 12:46 · Kinan** — bughunt: done at 8f9dfee4f - 1 finding (1 change, 0 pre-existing) in 4 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/l10n/intl_en.arb lib/pages/chat/events/message_download_content.dart lib/pages/pdf_viewer/pdf_viewer_page.dart lib/pages/pdf_viewer/pdf_viewer_page_view.dart lib/utils/matrix_sdk_extensions/event_extension.dart macos/Flutter/GeneratedPluginRegistrant.swift pubspec.lock pubspec.yaml test/bidi_surfaces_test.dart test/event_is_pdf_test.dart test/pdf_viewer_test.dart
 - **2026-12-19 12:48 · Kinan** — review: done at 8f9dfee4f
 - **2026-12-19 12:48 · Kinan** — report: in-app PDF viewer (pdfrx 3.7.1, full-screen, zoom+scroll, save/share app bar, in-memory decrypt) built in 6 commits d767128f2..8f9dfee4f, pushed to origin/feat/E4MSJD, no PR opened; review round 1 + hunt found key collision, dead Try again, uncommitted macOS registrant, all fixed; round 2 review accept, hunt found only minor no-password-prompt | signoff, context unknown (subagent, cockpit not read), cache n/a | open: DoD 16-20 seen-by-a-person (Android, iOS, web, desktop, encrypted room); password-protected PDFs show error banner (save/share work); 2 odango_rename_guard_test README failures exist on origin/main 32a33f18a; platform builds beyond Linux/web not run locally; /tmp-wide disk test may flake under parallel processes; pdfrx forces hooks 2.x/webcrypto/boring bumps and downloads PDFium at build time
+- **2026-12-19 16:41 · Kinan** — PR #41 https://github.com/kinan9011/odango/pull/41 opened after rebase on main. CI all green (reuse, lint gate, flutter_tests, code_tests, integration_test, debug builds apk/ios/linux/macos/web/windows). DoD 16-20 device checks still need a person.
