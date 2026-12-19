@@ -1,7 +1,7 @@
 ---
 id: 01MA606E01BCT8AT3A2XSXRKZB
 title: Fix README so odango_rename_guard_test passes on main
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,8 +21,9 @@ blocked-by: []
 related: []
 commits:
   - 993fa83622ed098aaaac63cce60e7de2a9a4ef0a
+  - 6bcc0715c120b6451840ef4d4b3617487465ea26
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:59:27Z
+updated-at: 2026-12-19T15:31:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
@@ -51,7 +52,7 @@ review-check: "1. cd /home/rukawa/projects/.worktrees/odango-SXRKZB  2. TZ=Europ
   proof: TZ=Europe/Berlin fvm flutter test test/odango_rename_guard_test.dart: 19/19 pass (README.md lines 298,303,305,307,335 reworded)
 - [x] README still credits FluffyChat and keeps the AGPL licence statement
   proof: README.md:3,5 SPDX Contributors to FluffyChat + AGPL-3.0-or-later; :41,:298,:328 FluffyChat credit/link; :300,:326,:332 AGPL statement
-- [ ] CI flutter_tests on the PR for this ticket is green or only fails the known chat_list_test baseline
+- [X] CI flutter_tests on the PR for this ticket is green or only fails the known chat_list_test baseline
 
 ## Options
 
