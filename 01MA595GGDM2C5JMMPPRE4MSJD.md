@@ -1,7 +1,7 @@
 ---
 id: 01MA595GGDM2C5JMMPPRE4MSJD
 title: In-app PDF viewer for PDF file messages
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:48:35Z
+updated-at: 2026-12-19T12:48:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
