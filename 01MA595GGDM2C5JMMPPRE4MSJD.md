@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:39:28Z
+updated-at: 2026-12-19T10:39:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -41,6 +41,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] Widget test covers: PDF tap opens the viewer, non-PDF does not
 - [ ] CI lint gate from CLAUDE.md passes (format, analyze, dart_code_linter x3, license_checker, dependency_validator); works on Android, iOS, web, Linux, macOS, Windows builds as far as CI builds them
 - [ ] fault class: every path that renders a file bubble (m.file, each Filament gallery attachment, the audio fallback) routes through MessageDownloadContent, so the PDF branch sits there once and all three are covered; FileBubbleView itself unchanged
+- [ ] isPdf input classes covered by one parametrised unit test: 'application/pdf', 'Application/PDF', 'application/pdf; charset=binary', missing mimetype + 'a.pdf', octet-stream + 'A.PDF', missing mimetype + 'a.txt', 'image/png' + 'x.pdf' (not PDF: a real mimetype wins), empty filename and body
 
 ## Options
 
