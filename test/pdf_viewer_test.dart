@@ -216,17 +216,90 @@ void main() {
     });
   }
 
+  Future<void> loadDocument(WidgetTester tester) async {
+    final listenable = tester
+        .widget<PdfViewer>(find.byType(PdfViewer))
+        .documentRef
+        .resolveListenable();
+    for (var i = 0; i < 100 && listenable.document == null; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
+    expect(listenable.error, isNull);
+    expect(listenable.document, isNotNull);
+  }
+
   testWidgets('try again downloads the file once more', (tester) async {
     server.status = 500;
     await openChatWith(tester, fileEvent());
     await tapFile(tester, 'plan.pdf');
     expect(find.text('This PDF could not be opened'), findsOneWidget);
-    server.status = 200;
+    server
+      ..status = 200
+      ..gate = Completer<void>();
     await tester.tap(find.text('Try again'));
+    await harness.settle(tester, rounds: 3);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('This PDF could not be opened'), findsNothing);
+    server.gate!.complete();
     await harness.settle(tester, rounds: 3);
     expect(server.downloads, 2);
     expect(find.text('This PDF could not be opened'), findsNothing);
     expect(find.byType(PdfViewer), findsOneWidget);
+    await loadDocument(tester);
+    await harness.finish(tester);
+  });
+
+  testWidgets('try again re-opens a PDF that failed to parse', (tester) async {
+    server.bytes = Uint8List.fromList(utf8.encode('not a pdf'));
+    await openChatWith(tester, fileEvent());
+    await tapFile(tester, 'plan.pdf');
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 500)),
+    );
+    await harness.settle(tester, rounds: 3);
+    expect(find.text('This PDF could not be opened'), findsOneWidget);
+    server.bytes = _onePagePdf();
+    await tester.tap(find.text('Try again'));
+    await harness.settle(tester, rounds: 3);
+    expect(find.text('This PDF could not be opened'), findsNothing);
+    await loadDocument(tester);
+    await harness.finish(tester);
+  });
+
+  testWidgets('attachments of one event get different document keys', (
+    tester,
+  ) async {
+    final first = fileEvent(name: 'a.pdf');
+    final second = Event(
+      type: first.type,
+      content: {...first.content, 'url': 'mxc://example.org/other'},
+      room: first.room,
+      eventId: first.eventId,
+      senderId: first.senderId,
+      originServerTs: first.originServerTs,
+    );
+    await harness.open(tester);
+    final navigator = Navigator.of(
+      tester.element(find.byType(ChatPageWithRoom)),
+    );
+    final keys = <String>[];
+    for (final event in [first, second]) {
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => PdfViewerPage(event)),
+      );
+      await harness.settle(tester, rounds: 3);
+      keys.add(
+        tester
+            .state<PdfViewerPageController>(find.byType(PdfViewerPage))
+            .documentKey,
+      );
+      navigator.pop();
+      await harness.settle(tester, rounds: 3);
+    }
+    expect(keys.first, isNot(keys.last));
     await harness.finish(tester);
   });
 
@@ -238,11 +311,10 @@ void main() {
     final before = files();
     await openChatWith(tester, fileEvent());
     await tapFile(tester, 'plan.pdf');
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 500)),
-    );
-    await tester.pump();
-    expect(find.byType(PdfViewer), findsOneWidget);
+    await loadDocument(tester);
+    await tester.tap(find.byIcon(Icons.close));
+    await harness.settle(tester, rounds: 3);
+    expect(find.byType(PdfViewerPage), findsNothing);
     expect(files().difference(before), isEmpty);
     await harness.finish(tester);
   });

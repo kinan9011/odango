@@ -48,16 +48,16 @@ class PdfViewerPageView extends StatelessWidget {
       body: FutureBuilder<MatrixFile>(
         future: controller.file,
         builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return _PdfError(onRetry: controller.retry);
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator.adaptive());
           }
           final file = snapshot.data;
-          if (file == null) {
-            return const Center(child: CircularProgressIndicator.adaptive());
+          if (snapshot.hasError || file == null) {
+            return _PdfError(onRetry: controller.retry);
           }
           return PdfViewer.data(
             file.bytes,
-            sourceName: event.eventId,
+            sourceName: controller.documentKey,
             params: PdfViewerParams(
               errorBannerBuilder: (context, error, stackTrace, documentRef) =>
                   _PdfError(onRetry: controller.retry),

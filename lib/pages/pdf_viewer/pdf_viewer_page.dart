@@ -18,8 +18,16 @@ class PdfViewerPage extends StatefulWidget {
 
 class PdfViewerPageController extends State<PdfViewerPage> {
   late Future<MatrixFile> file = widget.event.downloadAndDecryptAttachment();
+  int attempt = 0;
+
+  /// Gallery attachments share their parent's event id, so the file url is
+  /// part of the key; pdfrx caches documents (and their errors) by it, so each
+  /// attempt gets its own key.
+  String get documentKey =>
+      '${widget.event.eventId}|${widget.event.attachmentMxcUrl}|$attempt';
 
   void retry() => setState(() {
+    attempt++;
     file = widget.event.downloadAndDecryptAttachment();
   });
 
