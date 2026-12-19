@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:39:49Z
+updated-at: 2026-12-19T10:39:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -52,6 +52,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] seen by a person: same on an iPhone/iPad (iOS)
 - [ ] seen by a person: same in a browser on the web build (pdfium.wasm loads; check devtools network for packages/pdfrx/assets/pdfium.wasm, no console CSP/wasm errors)
 - [ ] seen by a person: a PDF opens, scrolls and zooms (ctrl+wheel or trackpad pinch) on Linux, macOS and Windows desktop builds
+- [ ] seen by a person: a PDF sent in an encrypted room from another client opens in the viewer, and save and share from its app bar work
 
 ## Options
 
