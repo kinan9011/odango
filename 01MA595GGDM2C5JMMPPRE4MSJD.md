@@ -1,7 +1,7 @@
 ---
 id: 01MA595GGDM2C5JMMPPRE4MSJD
 title: In-app PDF viewer for PDF file messages
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:07:33Z
+updated-at: 2026-12-19T12:07:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -62,6 +62,10 @@ review-check: |-
   6. Web: ./scripts/prepare-web.sh && flutter run -d chrome, open a PDF  -> devtools Network loads packages/pdfrx/assets/pdfium.wasm, no CSP/wasm errors in console (DoD 18)
   7. In an E2EE room, send a PDF from Element, open it here  -> it renders; press save and share in the app bar  -> save dialog and share sheet work (DoD 20)
   8. Send a renamed non-PDF called x.pdf with no mimetype  -> viewer shows 'This PDF could not be opened' with Try again, save and share still in the app bar
+round: 2
+back-from: review
+back-by: lane
+back-count: 1
 ---
 
 # In-app PDF viewer for PDF file messages
