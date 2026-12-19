@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:48:32Z
+updated-at: 2026-12-19T12:48:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -52,14 +52,15 @@ review-verdict-gaps: |-
   note: limit: android/ios/macos/windows/linux builds not run locally; CI and DoD 16-19 cover them. pdfium_dart and boring build hooks download prebuilt binaries at build time, so builds need network
   note: elsewhere: full suite: 2 odango_rename_guard_test failures on README.md exist on origin/main (branch fix/sxrkzb-readme-guard)
 review-check: |-
-  1. cd /home/rukawa/projects/.worktrees/odango-E4MSJD && flutter pub get && git diff --exit-code  -> must print nothing (today it shows macos/Flutter/GeneratedPluginRegistrant.swift)
-  2. TZ=Europe/Berlin flutter test test/event_is_pdf_test.dart test/pdf_viewer_test.dart  -> All tests passed (20)
-  3. flutter run -d linux (or android), open a chat, tap a PDF file bubble  -> full-screen page with close, file name, save and share icons; spinner, then pages
-  4. Scroll a multi-page PDF and pinch-zoom (ctrl+wheel/trackpad on desktop)  -> pages scroll and zoom (DoD 16 Android, 17 iOS, 19 Linux/macOS/Windows)
-  5. Tap a .txt file  -> it is saved as before, no viewer
-  6. Web: ./scripts/prepare-web.sh && flutter run -d chrome, open a PDF  -> devtools Network loads packages/pdfrx/assets/pdfium.wasm, no CSP/wasm errors in console (DoD 18)
-  7. In an E2EE room, send a PDF from Element, open it here  -> it renders; press save and share in the app bar  -> save dialog and share sheet work (DoD 20)
-  8. Send a renamed non-PDF called x.pdf with no mimetype  -> viewer shows 'This PDF could not be opened' with Try again, save and share still in the app bar
+  1. cd /home/rukawa/projects/.worktrees/odango-E4MSJD && flutter pub get && git diff --exit-code  -> prints nothing
+  2. TZ=Europe/Berlin flutter test test/event_is_pdf_test.dart test/pdf_viewer_test.dart  -> All tests passed (22)
+  3. flutter run -d linux (or android), open a chat, tap a PDF file bubble  -> full-screen page with close, file name, save and share icons; a spinner, then the pages
+  4. DoD 16/17/19: on Android, iOS, and Linux/macOS/Windows scroll a multi-page PDF and pinch-zoom (ctrl+wheel or trackpad on desktop)  -> pages scroll and zoom
+  5. Tap a .txt file  -> it is saved as before, no viewer opens
+  6. DoD 18: ./scripts/prepare-web.sh && flutter run -d chrome, open a PDF  -> devtools Network shows packages/pdfrx/assets/pdfium.wasm loaded, console has no CSP or wasm errors
+  7. DoD 20: in an E2EE room send a PDF from Element, open it here  -> it renders; press save and share in the app bar  -> the save dialog and the share sheet appear
+  8. Send a Filament gallery with two PDFs, open the first, close it, open the second  -> the second file is shown under its own title
+  9. Send a non-PDF renamed x.pdf with no mimetype  -> the viewer shows 'This PDF could not be opened' with Try again, and save and share are still in the app bar
 round: 2
 back-from: review
 back-by: lane
