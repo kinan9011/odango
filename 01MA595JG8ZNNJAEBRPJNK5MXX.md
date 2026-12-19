@@ -21,7 +21,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:25Z
-updated-at: 2026-12-19T10:45:48Z
+updated-at: 2026-12-19T10:45:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434850
 claimed-at: 2026-12-19T10:32:28Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-19T10:32:28Z
 
 ## Definition of Done
 
-- [ ] Hunt covered the modules listed in the context; ticket note lists which modules were covered and which were skipped, with a reason
+- [x] Hunt covered the modules listed in the context; ticket note lists which modules were covered and which were skipped, with a reason
+  proof: notes 'hunt coverage' on NK5MXX list covered and skipped modules with reasons
 - [ ] Every finding was verified by reading the code or running a repro; unverified suspicions are not filed
 - [ ] Each verified bug is its own jaira ticket with goal, definition of done and a context with repro and file:line, tagged with an existing tag from 'jaira tags'
 - [ ] Rejected suspicions are listed in a ticket note with the reason
