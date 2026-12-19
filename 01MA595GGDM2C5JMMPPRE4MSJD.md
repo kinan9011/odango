@@ -27,7 +27,7 @@ commits:
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T12:48:30Z
+updated-at: 2026-12-19T12:48:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -42,15 +42,14 @@ review-gaps: |-
   note: limit: save/share in the app bar fetch the file again via Event.saveFile/shareFile (DoD 3 asks for that reuse)
   note: limit: android/ios/macos/windows/linux builds not run locally; CI and DoD 16-19 cover them. pdfium_dart and boring build hooks download prebuilt binaries at build time, so builds need network
   note: elsewhere: full suite: 2 odango_rename_guard_test failures on README.md exist on origin/main (branch fix/sxrkzb-readme-guard)
-review-verdict: "send-back: DoD 7 - build_debug_web CI step 'git diff --exit-code' after flutter pub get fails on the uncommitted regenerated macos/Flutter/GeneratedPluginRegistrant.swift"
-review-round: 1
+review-verdict: "accept: round-1 blockers fixed and verified in code (registrant committed, pub get diff clean, unique document key per attachment and attempt, retry spinner, disk test on a loaded PDF); DoD 1-15 met; 16-20 left for the person"
+review-round: 2
 review-verdict-gaps: |-
-  blocker: DoD 7 - CI integrate.yaml build_debug_web (line 151-153) runs flutter pub get then git diff --exit-code; pub get regenerates macos/Flutter/GeneratedPluginRegistrant.swift (+import pdfium_flutter, +PDFiumFlutterPlugin.register) and the branch does not commit it, so that job fails. Reproduced in the worktree: flutter pub get -> M macos/Flutter/GeneratedPluginRegistrant.swift. Fix: commit the regenerated file (generated, not hand-written platform code) and reword DoD 15 to exempt it
-  note: edge: fix-now: pdf_viewer_page_view.dart FutureBuilder checks hasError before connectionState, and FutureBuilder keeps the old error on a new future, so Try again after a failed download shows no spinner until the retry ends; show the spinner while connectionState != done
-  note: edge: fix-now: test/pdf_viewer_test.dart 'opening a PDF writes no file to disk' asserts before the document has loaded (reviewer probe: listenable document=null, error=null at the assert); wait for documentRef.resolveListenable().document != null and assert the error text is absent, so DoD 13 is proven on a loaded PDF
-  note: edge: Try again in the errorBannerBuilder (corrupt/empty/password PDF) does nothing: the same sourceName (eventId) reuses the cached PdfDocumentListenable with its error, and the SDK serves the same cached bytes; hide the button there or key sourceName per attempt (design choice)
+  note: edge: test/pdf_viewer_test.dart 'opening a PDF writes no file to disk' diffs the whole top level of Directory.systemTemp, so any other process or parallel test file that creates a temp entry in that window fails it; seen once in this review (new /tmp/pdf_viewer_test* dir, a concurrent run), passed on 3 reruns. Fix: compare only entries whose content holds the PDF bytes, or only Pdfrx.cacheDirectoryPath plus a per-test temp dir
+  note: limit: Try again after a corrupt or empty file that the SDK already cached in its database re-reads the same cached bytes in the real app, so retry only helps for download failures (implementer note 11:29)
   note: limit: password-protected PDF shows the error state, no password prompt and no test fixture (DoD 12 says so)
-  note: limit: save/share in the app bar fetch the file again via saveFile/shareFile (DoD 3 asks for that reuse)
+  note: limit: save/share in the app bar fetch the file again via Event.saveFile/shareFile (DoD 3 asks for that reuse)
+  note: limit: android/ios/macos/windows/linux builds not run locally; CI and DoD 16-19 cover them. pdfium_dart and boring build hooks download prebuilt binaries at build time, so builds need network
   note: elsewhere: full suite: 2 odango_rename_guard_test failures on README.md exist on origin/main (branch fix/sxrkzb-readme-guard)
 review-check: |-
   1. cd /home/rukawa/projects/.worktrees/odango-E4MSJD && flutter pub get && git diff --exit-code  -> must print nothing (today it shows macos/Flutter/GeneratedPluginRegistrant.swift)
