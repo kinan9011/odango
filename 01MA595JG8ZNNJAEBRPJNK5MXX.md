@@ -21,8 +21,10 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:25Z
-updated-at: 2026-12-19T10:32:26Z
+updated-at: 2026-12-19T10:32:28Z
 updated-by: Kinan
+claimed-by: DZQ75T-1434850
+claimed-at: 2026-12-19T10:32:28Z
 ---
 
 # Bug hunt over the whole app: find bugs and file one fix ticket each
