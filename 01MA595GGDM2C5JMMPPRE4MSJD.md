@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:39:40Z
+updated-at: 2026-12-19T10:39:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -47,6 +47,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] error state with a 'try again' action for: download/decrypt failure, empty (0 byte) file, corrupt bytes, password-protected PDF (no password prompt in this ticket); closing the viewer while it loads throws nothing (no setState after dispose)
 - [ ] no decrypted file on disk: bytes go to PdfViewer.data in memory; a test opens a PDF and asserts no new file under Directory.systemTemp or Pdfrx.cacheDirectoryPath
 - [ ] pubspec.lock bump forced by pdfrx (hooks 2.2.0, code_assets 2.2.0, webcrypto 0.6.4, objective_c 9.6.4, native_toolchain_c 0.19.7) leaves the full 'flutter test' suite green, including database (sqlcipher) and E2EE tests
+- [ ] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh
 
 ## Options
 
