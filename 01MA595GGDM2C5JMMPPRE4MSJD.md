@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T11:26:20Z
+updated-at: 2026-12-19T11:26:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -73,7 +73,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [x] write lib/pages/pdf_viewer/pdf_viewer_page_view.dart (Scaffold, AppBar close/title/save/share, FutureBuilder loading/error/PdfViewer.data with errorBannerBuilder); material_ui import, SPDX header
 - [x] branch MessageDownloadContent.onTap: isPdf && fileSendingStatus == null -> showDialog(PdfViewerPage), else saveFile
 - [x] widget tests (new test/pdf_viewer_test.dart, ChatPageHarness): encrypted gallery PDF tap opens PdfViewerPage; text/plain m.file tap does not; sending PDF does not; download failure shows error + try again; close while loading
-- [ ] render test: storeFile a tiny PDF in client.database, open viewer under tester.runAsync, document loads; assert no new file in systemTemp / Pdfrx.cacheDirectoryPath
+- [x] render test: storeFile a tiny PDF in client.database, open viewer under tester.runAsync, document loads; assert no new file in systemTemp / Pdfrx.cacheDirectoryPath
 - [ ] run the CI lint gate from CLAUDE.md on the changed files (format, analyze, dart_code_linter metrics/unused-code/unused-files/unused-l10n, license_checker, dependency_validator, empty-arb grep, commented-code grep)
 - [ ] flutter build web locally as a smoke check (prepare-web.sh first) and note result; graphify update .
 - [ ] jaira note what the person must look at (DoD 16-20) and how to get a test PDF into an encrypted room
