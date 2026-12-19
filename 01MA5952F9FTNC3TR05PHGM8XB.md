@@ -1,7 +1,7 @@
 ---
 id: 01MA5952F9FTNC3TR05PHGM8XB
 title: Merge upstream FluffyChat 928081118 and release as 2.12.0
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -33,7 +33,7 @@ commits:
   - 1041b8f90
   - 748aa61c1
 created-at: 2026-12-18T19:13:09Z
-updated-at: 2026-12-18T23:48:34Z
+updated-at: 2026-12-18T23:56:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-684487
 claimed-at: 2026-12-18T23:38:30Z
