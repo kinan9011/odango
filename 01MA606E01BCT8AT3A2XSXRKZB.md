@@ -1,7 +1,7 @@
 ---
 id: 01MA606E01BCT8AT3A2XSXRKZB
 title: Fix README so odango_rename_guard_test passes on main
-status: in-progress
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,12 +19,16 @@ tags:
   - ci
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 993fa83622ed098aaaac63cce60e7de2a9a4ef0a
 created-at: 2026-12-19T01:55:50Z
-updated-at: 2026-12-19T10:35:40Z
+updated-at: 2026-12-19T10:35:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434745
 claimed-at: 2026-12-19T10:32:26Z
+outcome-what: "README.md reworded: 'fork of FluffyChat', 'no migration of the data of a FluffyChat installation', FluffyChat named only in credit phrases (project/installation/contributors)"
+outcome-why: "PR #32 README rewrite broke 2 tests in test/odango_rename_guard_test.dart, failing flutter_tests on main"
+outcome-resolves: "rename guard 19/19 green; AGPL statement and FluffyChat credit kept; format clean. Checked concurrency/error/input/permission categories: n/a for doc-only change"
 ---
 
 # Fix README so odango_rename_guard_test passes on main
