@@ -23,7 +23,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T10:40:22Z
+updated-at: 2026-12-19T10:40:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1434633
 claimed-at: 2026-12-19T10:32:26Z
@@ -73,6 +73,7 @@ claimed-at: 2026-12-19T10:32:26Z
 - [ ] write lib/pages/pdf_viewer/pdf_viewer_page_view.dart (Scaffold, AppBar close/title/save/share, FutureBuilder loading/error/PdfViewer.data with errorBannerBuilder); material_ui import, SPDX header
 - [ ] branch MessageDownloadContent.onTap: isPdf && fileSendingStatus == null -> showDialog(PdfViewerPage), else saveFile
 - [ ] widget tests (new test/pdf_viewer_test.dart, ChatPageHarness): encrypted gallery PDF tap opens PdfViewerPage; text/plain m.file tap does not; sending PDF does not; download failure shows error + try again; close while loading
+- [ ] render test: storeFile a tiny PDF in client.database, open viewer under tester.runAsync, document loads; assert no new file in systemTemp / Pdfrx.cacheDirectoryPath
 
 ## Progress
 - **2026-12-19 10:32 · Kinan** — dispatcher: no open decisions (user decided viewer shape 2026-12-18). Transport: subagents (no herdr), die with dispatcher. Worktree /home/rukawa/projects/.worktrees/odango-E4MSJD on branch feat/E4MSJD from origin/main 32a33f18a. Never open PR/merge; push branch and stop.
