@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:07:18Z
+updated-at: 2026-12-28T16:07:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-28T15:19:01Z
   proof: cause note on the ticket: matrix-21.0.0/lib/src/utils/request_and_cache.dart:16-28,41-43 against 20.0.0 line 16
 - [x] When /versions fails, the default timer row shows the 'We couldn't check' text and never the 'doesn't support' text, with matrix 21.0.0
   proof: test/privacy_page_test.dart 'an unreadable server is unknown, not unsupported'; test/server_capabilities_service_test.dart 'a failed /versions is null, never the SDK's cached answer'
-- [ ] No other caller of the changed SDK behaviour in lib/ is left broken (callers listed in a note)
+- [x] No other caller of the changed SDK behaviour in lib/ is left broken (callers listed in a note)
+  proof: callers note on the ticket; only server_capabilities_service.dart:46 uses Duration.zero
 - [ ] The commit is pushed to dependabot/pub/matrix-21.0.0 and every check of PR 49 is green
 
 ## Options
