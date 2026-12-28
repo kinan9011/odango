@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:29:44Z
+updated-at: 2026-12-28T16:29:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:28:55Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-28T16:28:55Z
 
 ## Definition of Done
 
-- [ ] 749ad2af9 is an ancestor of the branch through a merge commit
+- [x] 749ad2af9 is an ancestor of the branch through a merge commit
+  proof: merge commit 1d86a68e3, second parent 749ad2af9; git merge-base --is-ancestor passes
 - [ ] A note lists each non-translation, non-dependency upstream commit as taken, adapted or not taken, with the reason for every one not taken
 - [ ] Odango name, app ids, URL schemes, logos, store texts and redesigned pages are unchanged; test/odango_rename_guard_test.dart passes unmodified
 - [ ] No translation of a key used in lib/ that main has is lost in any .arb file (checked by a script comparing main and the branch, result in a note)
