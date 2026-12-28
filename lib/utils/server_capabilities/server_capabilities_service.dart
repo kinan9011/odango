@@ -43,8 +43,10 @@ class SdkServerCapabilitySource implements ServerCapabilitySource {
     final results = await Future.wait<Object?>([
       _guard(
         'versions',
-        () async =>
-            (await client.getVersions(cacheLifetime: Duration.zero)).toJson(),
+        () async => (await client.getVersions(
+          cacheLifetime: Duration.zero,
+          throwOnUpdateFailure: true,
+        )).toJson(),
       ),
       _guard('well-known', () async => (await client.getWellknown()).toJson()),
       _guard(
