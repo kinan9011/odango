@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:54:21.001Z
+updated-at: 2026-12-28T16:54:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -64,3 +64,4 @@ outcome-resolves: "The failing privacy page test passes, CI run 52333126947 is g
 - **2026-12-28 16:13 · Kinan** — hunt report: 2 findings, 0 change, both pre-existing, as notes on DT0N10 | read whole: server_capabilities_service.dart, server_capabilities.dart, call_support.dart, default_retention.dart, test/server_capabilities_service_test.dart, SDK request_and_cache.dart; callers read in part | not blind: the hunter printed the whole ticket with its notes before reading the role's rule against it; not checked: the rest of the matrix 20 to 21 bump (pubspec.yaml, pubspec.lock are in a commit that does not name the ticket), no run on a device or a real server
 - **2026-12-28 16:13 · Kinan** — bughunt: done at 4b6ea9bc8 - 2 findings (0 change, 2 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: lib/utils/server_capabilities/server_capabilities_service.dart test/server_capabilities_service_test.dart
 - **2026-12-28 16:13 · Kinan** — waiting: CI run 52333126947 since 17:07; bug hunt is in (0 change findings, 2 pre-existing filed as a follow-up ticket). Review starts once CI is green, because the last criterion depends on it.
+- **2026-12-28 16:54 · Kinan** — waiting: fresh review (subagent, opus) since 17:54
