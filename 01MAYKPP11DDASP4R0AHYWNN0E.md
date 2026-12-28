@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:09:02Z
+updated-at: 2026-12-28T16:09:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:08:42Z
@@ -50,4 +50,4 @@ claimed-at: 2026-12-28T16:08:42Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-28 16:09 · Kinan** — worker: no open decisions. Merge base 38b86d00a, start commit 4b6ea9bc8 (PR 49 fix), target exactly 749ad2af9 (208 non-merge commits). Conflicts follow docs/UPSTREAM.md section 7.
