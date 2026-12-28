@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:04:28Z
+updated-at: 2026-12-28T17:04:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:04:21Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-28T17:04:21Z
   proof: merge commit 1d86a68e3, second parent 749ad2af9; git merge-base --is-ancestor passes
 - [x] A note lists each non-translation, non-dependency upstream commit as taken, adapted or not taken, with the reason for every one not taken
   proof: note 'Upstream commits, merge 1d86a68e3'
-- [ ] Odango name, app ids, URL schemes, logos, store texts and redesigned pages are unchanged; test/odango_rename_guard_test.dart passes unmodified
+- [x] Odango name, app ids, URL schemes, logos, store texts and redesigned pages are unchanged; test/odango_rename_guard_test.dart passes unmodified
+  proof: no image, icon, fastlane, snap or flatpak file differs from 4b6ea9bc8; no new FluffyChat text; test/odango_rename_guard_test.dart unmodified and green
 - [x] No translation of a key used in lib/ that main has is lost in any .arb file (checked by a script comparing main and the branch, result in a note)
   proof: ARB check note: 26900 translations, 0 lost
 - [x] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
