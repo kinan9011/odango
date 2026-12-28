@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:45:52.001Z
+updated-at: 2026-12-28T17:50:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -162,3 +162,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:37 · Kinan** — Hunter's third look: plain text finding closed, limit now follows sendTimelineEventTimeout (7f604db1f), older reply loss filed as its own ticket. waiting: full flutter test on 7f604db1f and the fresh review (opus agent) since 18:37
 - **2026-12-28 17:37 · Kinan** — C0PBHH (backlog, startup does not wait for the background isolate) looks at least partly covered by this merge: main waits up to 30 s and background actions are queued. A person should check it against the merged code.
 - **2026-12-28 17:45 · Kinan** — review: done at 7f604db1f
+- **2026-12-28 17:50 · Kinan** — bughunt: change: lib/utils/notifications/notification_background_handler.dart:154 - class: a stored sendTimelineEventTimeout of -60 or less makes the action limit zero or negative, so every background notification action is cut off at once; the 5 to 120 range check in setting_keys.dart:372 applies only to the web config.json, not to MDM or the config viewer, which accept any integer; example: -60 ends in TimeoutException. Not a blocker: nobody sets a negative timeout by accident, and 0, -1, a text value and the largest integer all work. ran: throwaway test on 7f604db1f
