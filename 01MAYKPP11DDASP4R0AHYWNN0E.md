@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:29:50Z
+updated-at: 2026-12-28T16:29:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:28:55Z
@@ -95,3 +95,4 @@ d1c192dab (user certificates, Android only)
 - Not verified on a device: (1) Cronet's default User-Agent probably tells the server the app id, Android version and phone model; before it was a generic Dart string. (2) macOS has no transport security exception in macos/Runner/Info.plist, so a plain http homeserver may stop working there; iOS has the exception.
 - If no Cronet provider exists, the app falls back to dart:io: no proxy, no bundled Let's Encrypt roots, 30 s connect timeout kept.
 - **2026-12-28 16:29 · Kinan** — ARB check, script compares every key used in lib/ and every locale between origin/main and the merge: 59 files, 1418 used keys, 26900 translations, 0 lost, 1 changed (hr isTyping, 'tipka ...' to 'tipka', upstream's correction). Unused keys lost: 0. New: hr 146, nl 5, fr 1, zh 1. Four new hr texts name FluffyChat (signUpGreeting, supportFluffyChat, possibleByYou, newPassphraseDescription) and are left out, so the English Odango text shows.
+- **2026-12-28 16:29 · Kinan** — waiting: full flutter test on 1d86a68e3 (background shell) since 17:28
