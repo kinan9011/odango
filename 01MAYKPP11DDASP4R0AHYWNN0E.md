@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:45:28Z
+updated-at: 2026-12-28T17:45:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -31,6 +31,14 @@ outcome-what: "Merged upstream FluffyChat 749ad2af9 as merge commit 1d86a68e3 on
 outcome-why: "Issue 47: main lacked upstream's fixes and features since the last sync. Upstream's logic and security fixes are taken, Odango's name, ids, store pictures and redesigned pages stay. Where upstream's version did not fit, it was adapted: an ephemeral session on Apple, so responses are not cached unencrypted, and a queue for background actions."
 outcome-resolves: "749ad2af9 is an ancestor of the branch, no used translation is lost and every lint gate is green. Checked: concurrency (overlapping notification actions, app start during an action), error paths (hanging requests, failed client creation, closed clients), unusual input (reaction shortcodes, account page address with a query), permissions (user certificates and User-Agent, both decided by Kinan). The full test suite on 7f604db1f is running, criterion 5 stays open until it is green. Not tried on any device."
 review-summary: "Full review of 67ab04777..7f604db1f. Merges upstream FluffyChat 749ad2af9 as a real merge commit. Network traffic now uses Cronet on Android and NSURLSession on iOS/macOS (HTTP/2, HTTP/3, system proxy); Android also trusts user-installed certificates. Notification actions run one after the other in the background, the app start waits for them, and a reply is never retried once encryption is gone. Also: headset wins over speaker in calls, Android back closes a dialog first, Ctrl/Cmd+Enter sends, reactions carry their shortcode, sign-out of one device opens the right page of the account server, columns keep only the safe area of the screen edge they touch. Flutter 3.50.4, matrix 21, sqlite3 3.9.4. Checked by the reviewer: ancestry, pushed head, all non-dependency upstream commits are in the note, own script finds 0 lost translations of used keys, no image/store/rename-guard file changed, format + flutter analyze + three code-linter checks green on 7f604db1f."
+review-gaps: |-
+  note: limit: DoD 5 is still open: the full flutter test on 7f604db1f was running at review time (749 passed, 0 failed after 5 min). The last complete run is on 1d86a68e3, before four fix commits. Do not accept before it is green; a failure there is a blocker
+  note: edge: lib/utils/custom_http_client_native.dart:27 - the 30 s connect limit that 0894a696e added on Android now only covers the dart:io fallback; cronet_http offers no such setting, so a server that never answers can keep a request waiting longer than before. Media downloads keep their own 30 s limit. Needs a design choice, because a total limit would cut the sync long-poll
+  note: limit: app start on Android waits up to 30 s (before: 300 ms) while a notification action still runs, for example a reply on a hanging network; written down in the notes
+  note: limit: nothing ran on a device: Cronet, NSURLSession with its 30 min request limit, the iOS notification extension loading sqlcipher4.framework, the Gradle swap to embedded Cronet, headset routing. CI only proves that it builds
+  note: limit: the copy button in the log viewer opens the share sheet on phones and copies on desktop, same as upstream
+  note: elsewhere: lib/utils/notifications/notification_background_handler.dart:256 - a notification reply that cannot be sent in time is lost without a message; there before this merge (9c260313c), already filed as its own ticket
+  note: elsewhere: C0PBHH - this merge covers at least part of it; check that ticket against the merged code
 ---
 
 # Merge upstream FluffyChat 749ad2af9 (issue #47)
