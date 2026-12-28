@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:45:38Z
+updated-at: 2026-12-28T17:45:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -49,6 +49,18 @@ review-verdict-gaps: |-
   note: limit: the copy button in the log viewer opens the share sheet on phones and copies on desktop, same as upstream
   note: elsewhere: lib/utils/notifications/notification_background_handler.dart:256 - a notification reply that cannot be sent in time is lost without a message; there before this merge (9c260313c), already filed as its own ticket
   note: elsewhere: C0PBHH - this merge covers at least part of it; check that ticket against the merged code
+review-check: |-
+  1. In the repository run: git fetch && git log -1 --oneline origin/upstream-sync/2026-12-28. You see 7f604db1f.
+  2. Ask for the end of the full test run on that commit, or check out the branch and run: TZ=Europe/Berlin flutter test (Flutter 3.50.4, about 35 min). The last line says "All tests passed!".
+  3. Open the pull request checks on GitHub once it exists. The Android, iOS and macOS build jobs are green.
+  4. Install the build on an Android phone and sign in. The chat list loads and pictures appear.
+  5. Close the app fully. From another account send a message in two encrypted rooms. On one notification press Reply, type a text and send; right after, press Mark as read on the other. The other account receives the reply, readable and without a "not encrypted" warning.
+  6. Open the app right after step 5. It starts and shows the chats; a wait of up to 30 s is possible only while the reply is still being sent.
+  7. Connect a Bluetooth headset and start a video call. The sound is in the headset, not the speaker.
+  8. Open a chat, long-press a message, press Android back. The menu closes and the chat stays open.
+  9. On an iPhone, close the app and receive a message in an encrypted room. The notification shows the message text, not only a generic "new message". This proves the extension finds the new database library.
+  10. On an iPhone or Mac, join a large public room. It must not fail after 60 s.
+  11. On a desktop, type a text in a chat and press Ctrl+Enter (Mac: Cmd+Enter). It is sent.
 ---
 
 # Merge upstream FluffyChat 749ad2af9 (issue #47)
