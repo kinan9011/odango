@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:07:20Z
+updated-at: 2026-12-28T16:07:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -53,3 +53,4 @@ claimed-at: 2026-12-28T15:19:01Z
 - **2026-12-28 15:26 · Kinan** — callers checked in lib/: getVersions(cacheLifetime: Duration.zero) exists once, server_capabilities_service.dart:46 (fixed). All others use the default 3 day lifetime, where 21 differs from 20 only by tolerating a broken cache database, so nothing breaks: getVersions matrix_live_kit_call.dart:371; getWellknown check_homeserver.dart:45, matrix_live_kit_call.dart:34, server_capabilities_service.dart (well-known), device_settings.dart:116, login.dart:146, homeserver_details.dart:30; getAuthMetadata server_capabilities_service.dart, device_settings.dart:79, settings_view.dart:268; getConfig settings_homeserver.dart:69, send_file_dialog.dart:182, chat.dart:2069, round_video_capture.dart:41, recording_view_model.dart:121. getCapabilities is not cached by the SDK.
 - **2026-12-28 15:26 · Kinan** — local setup: scripts/prepare_vodozemac.sh needs yq, which is not installed here; without it the script requests a url without version (404) and leaves an empty test/vodozemac, so every client test fails in setUpAll. Fetched the asset by hand with the version from pubspec.lock. Tests ran with Flutter 3.50.3 from ~/fvm/versions (PATH flutter is 3.50.2, .fvmrc and CI are 3.50.3).
 - **2026-12-28 15:26 · Kinan** — waiting: local CI gates and full flutter test, background job of this worker, since 16:26. Fix and test are in the worktree, not committed yet.
+- **2026-12-28 16:07 · Kinan** — pushed; local gates ok: format, analyze, 4 linter checks, licenses, full flutter test 6057 passed. Not run locally: sweeper, dependency_validator, reuse, integration test, platform builds (CI runs them).
