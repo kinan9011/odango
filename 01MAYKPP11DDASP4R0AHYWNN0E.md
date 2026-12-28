@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:10:41Z
+updated-at: 2026-12-28T17:10:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:04:21Z
@@ -109,3 +109,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:04 · Kinan** — Full flutter test (Flutter 3.50.4, TZ=Europe/Berlin) on 1d86a68e3: 6075 passed, 0 failed, 35 min. No golden differs and no golden file is changed, so there is none to explain. b0b99601b came after the run and only changes macos/Runner/Info.plist. Not run here: integration tests, Android/iOS/macOS builds, the gitleaks scan, the commit message check, analyze with Firebase added; CI does these on the pull request.
 - **2026-12-28 17:04 · Kinan** — waiting: bug hunt on b0b99601b (opus agent) since 18:04
 - **2026-12-28 17:10 · Kinan** — bughunt: change: blocker: lib/utils/notifications/notification_background_handler.dart:127 - class: overlapping background notification actions of one account share one database handle, and the first to finish now closes it for the others (closeDatabase false -> true); example: app not running, mark-as-read on one notification and a reply on another right after: the reply fails with 'This database has already been closed' and is lost. The plugin keeps one static background engine and does not await the callback, and sqflite ffi returns the same id for the same path. Also :130: the first to finish frees the port name, so the main isolate stops waiting while the second still runs. ran: throwaway test with two overlapping runBackgroundClientTask on one file: fails with true, passes with false
+- **2026-12-28 17:10 · Kinan** — bughunt: change: blocker: lib/utils/custom_http_client_native.dart:40 - class: on iOS and macOS every request whose server sends no byte for 60 s now fails, because NSURLSession's default timeoutIntervalForRequest is 60 s and is not set; before, dart:io had no such limit; example: joining a large federated room or a slow first sync: the app shows an error while the server may still finish the join. read: cupertino_http 3.3.0 exposes timeoutIntervalForRequest, nothing sets it; the 60 s default is Apple's documented value, not run on a device
