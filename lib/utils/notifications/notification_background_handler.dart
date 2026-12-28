@@ -150,7 +150,9 @@ Future<void> _runClientTask(
       }
       await use(created);
       // A request that hangs must not hold back the actions behind it.
-    }).timeout(const Duration(minutes: 1));
+    }).timeout(
+      Duration(minutes: 1, seconds: AppSettings.sendTimelineEventTimeout.value),
+    );
   } finally {
     if (client != null) {
       unawaited(CustomHttpClient.close(client));
