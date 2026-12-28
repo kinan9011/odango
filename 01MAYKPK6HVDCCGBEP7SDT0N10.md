@@ -1,0 +1,46 @@
+---
+id: 01MAYKPK6HVDCCGBEP7SDT0N10
+title: Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
+status: backlog
+ready: false
+creator: Kinan
+assignee: Kinan
+goal: PR 49 (matrix 20.0.0 to 21.0.0) passes CI and can be merged
+context: |-
+  PR 49 bumps the matrix package from 20.0.0 to 21.0.0 and is red: 6055 tests pass, 1 fails.
+  Failing test: test/privacy_page_test.dart:152, 'the default timer row and the server an unreadable server is unknown, not unsupported'.
+  It makes /versions throw and expects the row 'default_retention_row' to say "We couldn't check whether your server supports disappearing messages." With SDK 21 that text is not there after 10 settle rounds.
+  CI run: https://github.com/kinan9011/odango/actions/runs/51330079600 (2026-12-23). All builds and the integration test in it are green.
+  Not known yet: whether SDK 21 changed how a failed /versions request is reported (then the app shows users the wrong text, fix lib/), or whether only the test timing changed (then fix the test). Compare the two SDK versions in the pub cache before changing anything.
+  The PR branch is dependabot/pub/matrix-21.0.0. The fix goes on that branch, on top of the dependabot commit. The branch is older than main: merge origin/main into it, do not rebase or force-push.
+  Found on 2026-12-28 while checking all open PRs. PRs 46, 50, 51 and 52 had only iOS/macOS jobs that GitHub never gave a runner; those were rerun and need no code.
+definition-of-done: "The cause is named in a note: SDK 21 behaviour change or test timing, with the SDK file and line that shows it"
+tags:
+  - ci
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-28T15:18:29Z
+updated-at: 2026-12-28T15:18:29Z
+---
+
+# Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
+
+## Definition of Done
+
+- [ ] The cause is named in a note: SDK 21 behaviour change or test timing, with the SDK file and line that shows it
+- [ ] When /versions fails, the default timer row shows the 'We couldn't check' text and never the 'doesn't support' text, with matrix 21.0.0
+- [ ] No other caller of the changed SDK behaviour in lib/ is left broken (callers listed in a note)
+- [ ] The commit is pushed to dependabot/pub/matrix-21.0.0 and every check of PR 49 is green
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
