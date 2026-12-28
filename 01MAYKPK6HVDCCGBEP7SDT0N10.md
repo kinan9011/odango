@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:13:41Z
+updated-at: 2026-12-28T16:54:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-28T15:19:01Z
   proof: test/privacy_page_test.dart 'an unreadable server is unknown, not unsupported'; test/server_capabilities_service_test.dart 'a failed /versions is null, never the SDK's cached answer'
 - [x] No other caller of the changed SDK behaviour in lib/ is left broken (callers listed in a note)
   proof: callers note on the ticket; only server_capabilities_service.dart:46 uses Duration.zero
-- [ ] The commit is pushed to dependabot/pub/matrix-21.0.0 and every check of PR 49 is green
+- [x] The commit is pushed to dependabot/pub/matrix-21.0.0 and every check of PR 49 is green
+  proof: CI run 52333126947 on 4b6ea9bc8: 11 of 11 checks success, PR 49 merge state CLEAN
 
 ## Options
 
