@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:26:01Z
+updated-at: 2026-12-28T17:26:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:17:58Z
@@ -117,3 +117,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:15 · Kinan** — For review-gaps: only a device can confirm the iOS/macOS request timeout (lib/utils/custom_http_client_native.dart, timeoutIntervalForRequest = 30 min instead of Apple's 60 s). No test covers it. Check: join a large federated room on an iPhone or Mac; it must not show an error after 60 s while the server still works.
 - **2026-12-28 17:18 · Kinan** — waiting: bug hunt second look on 115545ce0 since 18:18
 - **2026-12-28 17:26 · Kinan** — bughunt: change: blocker: lib/utils/notifications/notification_background_handler.dart:151 - class: the 1 minute limit does not stop the action, and dispose() then sets the SDK's encryption to null under it, so a send that is retried afterwards goes out unencrypted (matrix 21 room.dart:1282: mustEncrypt = encrypted && client.encryptionEnabled); example: reply from a notification in an encrypted room, sendTimelineEventTimeout 120 (allowed 5 to 120, default 15), sends fail for 63 s and the first sync still hangs, so the http client cannot close: the reply text is sent as plain m.room.message. With the default of 15 s, or without a hanging request, it did not happen. ran: throwaway test on 115545ce0, plaintext request recorded at 63 s
+- **2026-12-28 17:26 · Kinan** — hunt report: 1 new finding, change, blocker, as a note on YWNN0E; earlier findings: 1 closed (three overlapping actions on one file pass), 2 closed by reading, 3 closed (close reaches the inner client) | read as a diff since b0b99601b: all 6 changed files | not checked: any device, real Cronet or NSURLSession close, the integration tests
