@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T17:03:55.001Z
+updated-at: 2026-12-28T17:04:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-3262744
 claimed-at: 2026-12-28T16:54:35Z
@@ -82,3 +82,4 @@ given-back: 0 before round 1
 - **2026-12-28 16:54 · Kinan** — waiting: fresh review (subagent, opus) since 17:54
 - **2026-12-28 17:03 · Kinan** — review: read the whole SDK 20 to 21 lib diff against the app. Reactions, polls, room sorting, crypto setup errors and redaction: no app code breaks. Mutation check: with throwOnUpdateFailure removed, 'a failed /versions is null...' and 'an unreadable server is unknown...' fail and nothing else in those two files does; the line is restored. Not run: the app on a device or against a real server.
 - **2026-12-28 17:03 · Kinan** — review: done at 4b6ea9bc8
+- **2026-12-28 17:04 · Kinan** — report: SDK /versions call now throws on failure instead of using the cached answer, one test added, origin/main merged in | signoff, context unknown | open: a person accepts or sends back; PR 49 is green and not merged; follow-up Y2RG7R has no assignee; the commits are unsigned although CONTRIBUTING.md asks for signed ones
