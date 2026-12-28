@@ -2,7 +2,7 @@
 id: 01MAYKPK6HVDCCGBEP7SDT0N10
 title: Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 assignee: Kinan
 goal: PR 49 (matrix 20.0.0 to 21.0.0) passes CI and can be merged
@@ -21,7 +21,8 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T15:18:29Z
+updated-at: 2026-12-28T15:18:29.001Z
+updated-by: Kinan
 ---
 
 # Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
