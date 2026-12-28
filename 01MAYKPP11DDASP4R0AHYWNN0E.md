@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:35:59Z
+updated-at: 2026-12-28T17:36:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:27:08Z
@@ -122,3 +122,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:27 · Kinan** — Hunter's second look at 115545ce0: the three findings are closed, one new blocker from the fix itself (a retried reply could go out unencrypted after the 1 minute limit). Fixed in 0211a6211: CustomHttpClient.close swaps in a client that refuses every request, before dispose() drops the encryption. Tests: custom_http_client_test, background_client_init_test. waiting: hunter's third look at 0211a6211 since 18:27
 - **2026-12-28 17:35 · Kinan** — bughunt: change: lib/utils/notifications/notification_background_handler.dart:153 - class: the 1 minute limit ignores a longer sendTimelineEventTimeout (allowed 5 to 120, default 15), so a notification reply that main would still have delivered is dropped without a message to the user; example: setting 120, server back after 63 s: the reply is not sent. Not marked a blocker: only with a setting raised to about 60 s or more. ran: throwaway test on 0211a6211, no send request after the 60 s limit
 - **2026-12-28 17:35 · Kinan** — bughunt: pre-existing: lib/utils/notifications/notification_background_handler.dart:256 - class: a notification reply that cannot be sent within sendTimelineEventTimeout is lost without any notice; sendTextEvent returns null instead of throwing, displayPendingEvent is false, and the result is ignored; example: app not running, phone offline for more than 15 s. blame: 9c260313c (2025-10-09, before the ticket). ran: throwaway test on 115545ce0 with the default 15 s, the action ends without an error and nothing is sent
+- **2026-12-28 17:36 · Kinan** — hunt report: the plain text finding is closed; 2 new findings, 1 change (not a blocker), 1 pre-existing, as notes on YWNN0E. The earlier plain text test had a flaw (its room was not registered with the client); the corrected test leaks on 115545ce0 and not on 0211a6211, a normal reply goes out encrypted on both | read as a diff since 115545ce0: 5 changed files | not checked: any device, real Cronet or NSURLSession, the integration tests
