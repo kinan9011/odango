@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:14:56Z
+updated-at: 2026-12-28T17:14:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:14:56Z
@@ -113,3 +113,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:10 · Kinan** — bughunt: change: integration_test/utils/fluffy_chat_tester.dart:251 - class: native http clients are never closed; client.httpClient is the SDK's FixedTimeoutHttpClient, which inherits BaseClient.close() {} and does not pass it on, so this line does nothing. Also notification_background_handler.dart:127, which closes no http client: each background action leaves a Cronet engine behind in a process that lives on. ran: throwaway test, close() on client.httpClient, inner client not closed (Expected true, Actual false); the engine leak itself is read, not measured
 - **2026-12-28 17:10 · Kinan** — hunt report: 3 findings, all change, 2 of them blockers, 0 pre-existing, as notes on YWNN0E | the Dart and platform diff was read in full, but only the files named in the closing line were read whole or nearly whole | not checked: any device or native build (Cronet, NSURLSession, audio routes, gradle substitution, R8), CI workflows by running them, .arb texts beyond a search for FluffyChat names and links, pubspec.lock line by line
 - **2026-12-28 17:10 · Kinan** — bughunt: done at b0b99601b - 3 findings (3 change, 0 pre-existing) in 9 modules, first hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml
+- **2026-12-28 17:14 · Kinan** — Criterion 5 is open again: the full run on 1d86a68e3 is older than the bug hunt fixes in lib/. It runs again on the head that ships, after the hunter's second look, and the proof then names that commit.
