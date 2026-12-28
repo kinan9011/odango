@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T15:26:27Z
+updated-at: 2026-12-28T16:07:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-28T15:19:01Z
 
 ## Definition of Done
 
-- [ ] The cause is named in a note: SDK 21 behaviour change or test timing, with the SDK file and line that shows it
+- [x] The cause is named in a note: SDK 21 behaviour change or test timing, with the SDK file and line that shows it
+  proof: cause note on the ticket: matrix-21.0.0/lib/src/utils/request_and_cache.dart:16-28,41-43 against 20.0.0 line 16
 - [ ] When /versions fails, the default timer row shows the 'We couldn't check' text and never the 'doesn't support' text, with matrix 21.0.0
 - [ ] No other caller of the changed SDK behaviour in lib/ is left broken (callers listed in a note)
 - [ ] The commit is pushed to dependabot/pub/matrix-21.0.0 and every check of PR 49 is green
