@@ -1,7 +1,7 @@
 ---
 id: 01MAYKPP11DDASP4R0AHYWNN0E
 title: "Merge upstream FluffyChat 749ad2af9 (issue #47)"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,9 +21,14 @@ tags:
   - upstream-sync
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 1d86a68e308145b316913533dcea5c6abbd2d5c6
+  - b0b99601b0fdf2fd0dcd5bec5f3dceea5bb96819
+  - 115545ce0972830a2605f1cd1df5a7390463af47
+  - 0211a6211f0d39a12233d84519f846cd522ed86b
+  - 7f604db1f370fdf190628abb753f34b8fab3195e
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:50:34Z
+updated-at: 2026-12-28T18:07:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -76,8 +81,8 @@ given-back: 0 before round 1
   proof: no image, icon, fastlane, snap or flatpak file differs from 4b6ea9bc8; no new FluffyChat text; test/odango_rename_guard_test.dart unmodified and green
 - [x] No translation of a key used in lib/ that main has is lost in any .arb file (checked by a script comparing main and the branch, result in a note)
   proof: ARB check note: 26900 translations, 0 lost
-- [~] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
-  proof: gates.sh: every lint gate exit 0; full flutter test on 1d86a68e3: 6075 passed, 0 failed; no golden changed
+- [x] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
+  proof: gates.sh: every lint gate exit 0; full flutter test on 1d86a68e3: 6075 passed, 0 failed; no golden changed; confirmed by Kinan in the web board on 2026-12-28
 - [x] The branch is pushed
   proof: origin/upstream-sync/2026-12-28 at b0b99601b
 - [x] Android trusts user-installed certificates as in upstream d1c192dab (decision Kinan 2026-12-28)
