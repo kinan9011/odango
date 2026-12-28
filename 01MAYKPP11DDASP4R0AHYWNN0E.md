@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:28:55Z
+updated-at: 2026-12-28T16:29:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:28:55Z
@@ -52,3 +52,28 @@ claimed-at: 2026-12-28T16:28:55Z
 ## Progress
 - **2026-12-28 16:09 · Kinan** — worker: no open decisions. Merge base 38b86d00a, start commit 4b6ea9bc8 (PR 49 fix), target exactly 749ad2af9 (208 non-merge commits). Conflicts follow docs/UPSTREAM.md section 7.
 - **2026-12-28 16:28 · Kinan** — waiting: full flutter test on 1d86a68e3 since 17:28
+- **2026-12-28 16:29 · Kinan** — Upstream commits, merge 1d86a68e3 (208 without merges; the other ~162 are Weblate commits, see the ARB note).
+
+TAKEN as upstream wrote it:
+- d071bdeb0 Bluetooth headset wins in a LiveKit call; ce66cff85 call ring player; abd9df33f right rtc transport uri
+- dedc5307b Flutter 3.50.4; 2ba81ddf8 and 27195509d iOS notification strings; d6c147682 formatting; 77d9f5a6f spoiler key false is no spoiler
+- 093a38ffc and 818635865 Android back closes a dialog first, predictive back kept (test runs in a phone-size window, because Odango is in column mode at 800 px)
+- 00b623b40 Snap starts without the secure storage plug; 3702c9c47 sqlite3 3.9.4 with the matching iOS framework path
+- 46f9bc345 no choco workaround; d1c192dab user certificates (see the security note)
+
+ADAPTED:
+- 3b43f655c native http stacks: see the security note
+- 011035a3e client cleanup: upstream closes the clients in MatrixState.dispose. That broke 13 tests that share one client, and only a restart in the same process needs it. The integration tester now closes them instead
+- 749ad2af9 reply isolate: the wait for the push isolate is up to 30 s and the database is closed. A hung background reply can therefore delay app start by up to 30 s
+- 56f0d9583 and 04c05bbbb safe areas: done once in TwoColumnLayout (rail, list, chat; also right to left). Upstream's equal column widths are not taken, they are Odango's layout
+- 2664659f0 reaction shortcode, 33a61147a ctrl/cmd+Enter, 88df4483f device deletion through MAS, 76d9d8918 copy button in the log viewer, 9e4d4966e and db7c426d8 profile refresh: ported into Odango's own widgets
+- 40ac0bd45 and 74336694b integration test waits: merged into Odango's flows
+- 1859a3f80 newest macOS runners: taken for the runners; Odango's internal-only store lane kept
+
+NOT TAKEN:
+- 111180830, 68201815e, 563f08cb1, 60736783b store screenshots: they show FluffyChat's pages and replace Odango's store pictures. Only the CI steps that upload golden failures are taken
+- b8d5dc5c5 macOS store release: it would publish to production from CI; Odango releases internal only
+- d9aba4a82 dependabot grouping: Odango has its own dependabot.yml
+
+DEPENDENCIES: all bumps are in. Where Odango was already newer, Odango's version stays (desugar 2.1.5, Kotlin 2.4.21). c09dc0908 (version 2.12.1): changelog section taken, version number stays 2.12.0+1.
+Also: upstream corrected the licence of the sounds to Pixabay, so LICENSES/CC-BY-4.0.txt had no user left and is removed (reuse lint demands it).
