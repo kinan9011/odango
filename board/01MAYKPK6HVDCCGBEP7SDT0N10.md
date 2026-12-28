@@ -1,0 +1,52 @@
+---
+id: 01MAYKPK6HVDCCGBEP7SDT0N10
+title: Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
+status: in-progress
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: PR 49 (matrix 20.0.0 to 21.0.0) passes CI and can be merged
+context: |-
+  PR 49 bumps the matrix package from 20.0.0 to 21.0.0 and is red: 6055 tests pass, 1 fails.
+  Failing test: test/privacy_page_test.dart:152, 'the default timer row and the server an unreadable server is unknown, not unsupported'.
+  It makes /versions throw and expects the row 'default_retention_row' to say "We couldn't check whether your server supports disappearing messages." With SDK 21 that text is not there after 10 settle rounds.
+  CI run: https://github.com/kinan9011/odango/actions/runs/51330079600 (2026-12-23). All builds and the integration test in it are green.
+  Not known yet: whether SDK 21 changed how a failed /versions request is reported (then the app shows users the wrong text, fix lib/), or whether only the test timing changed (then fix the test). Compare the two SDK versions in the pub cache before changing anything.
+  The PR branch is dependabot/pub/matrix-21.0.0. The fix goes on that branch, on top of the dependabot commit. The branch is older than main: merge origin/main into it, do not rebase or force-push.
+  Found on 2026-12-28 while checking all open PRs. PRs 46, 50, 51 and 52 had only iOS/macOS jobs that GitHub never gave a runner; those were rerun and need no code.
+definition-of-done: "The cause is named in a note: SDK 21 behaviour change or test timing, with the SDK file and line that shows it"
+tags:
+  - ci
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-28T15:18:29Z
+updated-at: 2026-12-28T15:26:27Z
+updated-by: Kinan
+claimed-by: DZQ75T-2798845
+claimed-at: 2026-12-28T15:19:01Z
+---
+
+# Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
+
+## Definition of Done
+
+- [ ] The cause is named in a note: SDK 21 behaviour change or test timing, with the SDK file and line that shows it
+- [ ] When /versions fails, the default timer row shows the 'We couldn't check' text and never the 'doesn't support' text, with matrix 21.0.0
+- [ ] No other caller of the changed SDK behaviour in lib/ is left broken (callers listed in a note)
+- [ ] The commit is pushed to dependabot/pub/matrix-21.0.0 and every check of PR 49 is green
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+- **2026-12-28 15:26 · Kinan** — cause: SDK 21 behaviour change, not test timing. matrix-21.0.0/lib/src/utils/request_and_cache.dart:16-28 and 41-43. In 20.0.0 (same file, line 16) cacheLifetime Duration.zero skipped the cache completely, so a failed /versions threw. In 21.0.0 Duration.zero still reads the cached answer and returns it when the request fails, unless throwOnUpdateFailure is true. The app then took an up to any-age old answer for a fresh one and told the user 'Your server doesn't support ...'. Fix: SdkServerCapabilitySource passes throwOnUpdateFailure: true.
+- **2026-12-28 15:26 · Kinan** — callers checked in lib/: getVersions(cacheLifetime: Duration.zero) exists once, server_capabilities_service.dart:46 (fixed). All others use the default 3 day lifetime, where 21 differs from 20 only by tolerating a broken cache database, so nothing breaks: getVersions matrix_live_kit_call.dart:371; getWellknown check_homeserver.dart:45, matrix_live_kit_call.dart:34, server_capabilities_service.dart (well-known), device_settings.dart:116, login.dart:146, homeserver_details.dart:30; getAuthMetadata server_capabilities_service.dart, device_settings.dart:79, settings_view.dart:268; getConfig settings_homeserver.dart:69, send_file_dialog.dart:182, chat.dart:2069, round_video_capture.dart:41, recording_view_model.dart:121. getCapabilities is not cached by the SDK.
+- **2026-12-28 15:26 · Kinan** — local setup: scripts/prepare_vodozemac.sh needs yq, which is not installed here; without it the script requests a url without version (404) and leaves an empty test/vodozemac, so every client test fails in setUpAll. Fetched the asset by hand with the version from pubspec.lock. Tests ran with Flutter 3.50.3 from ~/fvm/versions (PATH flutter is 3.50.2, .fvmrc and CI are 3.50.3).
+- **2026-12-28 15:26 · Kinan** — waiting: local CI gates and full flutter test, background job of this worker, since 16:26. Fix and test are in the worktree, not committed yet.
