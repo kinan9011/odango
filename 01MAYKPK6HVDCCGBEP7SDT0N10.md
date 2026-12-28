@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T17:03:50Z
+updated-at: 2026-12-28T17:03:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3262744
 claimed-at: 2026-12-28T16:54:35Z
@@ -41,6 +41,7 @@ review-verdict-gaps: |-
   note: elsewhere: Y2RG7R - server_capabilities_service.dart:51 and :65 still take well-known and auth metadata answers from the SDK cache (up to 3 days, any age when offline) for fresh ones; the same with SDK 20.
   note: elsewhere: new ticket - lib/pages/chat/chat.dart:1722 offers Delete for own messages in a read-only room, because the own-sender check bypasses event.canRedact; SDK 21 now answers false there, the app does not use it. The server refused the delete before this change too. Read, not run.
   note: elsewhere: new ticket - lib/utils/notifications/push_helper.dart:199 does not pass the new pushed: true to pushruleEvaluator.match, so a push that arrives after unmuting can still be dropped by a saved mute-all rule; the same with SDK 20. Read, not run.
+review-check: "1. Open https://github.com/kinan9011/odango/pull/49 and scroll to the checks. You should see 11 green checks and no merge conflict.\n2. In a terminal run: cd ~/projects/.worktrees/odango-DT0N10\n3. Run: TZ=Europe/Berlin ~/fvm/versions/3.50.3/bin/flutter test test/privacy_page_test.dart test/server_capabilities_service_test.dart\n   The last line should be \"All tests passed!\".\n4. Optional, in the app: run ~/fvm/versions/3.50.3/bin/flutter run -d linux and log in while online. Close the app.\n5. Turn the network off, start the app again, open Settings, then Privacy & security.\n   The default disappearing timer row should say \"We couldn't check whether your server supports disappearing messages.\" It must not say \"Your server doesn't support disappearing messages.\""
 ---
 
 # Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
