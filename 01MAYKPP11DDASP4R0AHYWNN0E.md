@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:11:06Z
+updated-at: 2026-12-28T17:14:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:11:06Z
@@ -41,7 +41,7 @@ claimed-at: 2026-12-28T17:11:06Z
   proof: no image, icon, fastlane, snap or flatpak file differs from 4b6ea9bc8; no new FluffyChat text; test/odango_rename_guard_test.dart unmodified and green
 - [x] No translation of a key used in lib/ that main has is lost in any .arb file (checked by a script comparing main and the branch, result in a note)
   proof: ARB check note: 26900 translations, 0 lost
-- [x] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
+- [~] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
   proof: gates.sh: every lint gate exit 0; full flutter test on 1d86a68e3: 6075 passed, 0 failed; no golden changed
 - [x] The branch is pushed
   proof: origin/upstream-sync/2026-12-28 at b0b99601b
