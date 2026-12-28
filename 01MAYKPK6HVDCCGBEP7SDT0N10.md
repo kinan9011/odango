@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T17:03:28Z
+updated-at: 2026-12-28T17:03:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3262744
 claimed-at: 2026-12-28T16:54:35Z
@@ -29,6 +29,11 @@ outcome-what: "SdkServerCapabilitySource asks for /versions with throwOnUpdateFa
 outcome-why: "matrix 21.0.0 returns the cached /versions answer when the request fails, even with cacheLifetime zero. The privacy page then said the server does not support disappearing messages although it was never reached."
 outcome-resolves: "The failing privacy page test passes, CI run 52333126947 is green on all 11 checks and PR 49 can be merged. Checked: error paths (tested), unusual input (garbage body, tested), concurrency and permissions (nothing changed by this argument)."
 review-summary: "The branch moves the matrix SDK from 20.0.0 to 21.0.0 and repairs the one place in the app that relied on the old behaviour. In SDK 20, asking for /versions with a zero cache time never used the cache, so a failed request was an error. In SDK 21 the same call returns the last saved answer when the request fails. The capability check then took an old answer for a fresh one, and the privacy page said 'Your server doesn't support disappearing messages' while the server could not be reached. The fix passes throwOnUpdateFailure: true in SdkServerCapabilitySource.fetch, so a failed request is an error again and the page says 'We couldn't check'. A new test covers three failures (offline, refused, malformed answer), each with a saved answer present."
+review-gaps: |-
+  note: limit: the row shows the last known answer when a refresh fails: if /versions said "unsupported" earlier in the same app run, a later failure keeps "doesn't support". This is the service's rule (fillUnknownFrom, server_capabilities_service.dart:183), it has its own test and was the same with SDK 20.
+  note: elsewhere: Y2RG7R - server_capabilities_service.dart:51 and :65 still take well-known and auth metadata answers from the SDK cache (up to 3 days, any age when offline) for fresh ones; the same with SDK 20.
+  note: elsewhere: new ticket - lib/pages/chat/chat.dart:1722 offers Delete for own messages in a read-only room, because the own-sender check bypasses event.canRedact; SDK 21 now answers false there, the app does not use it. The server refused the delete before this change too. Read, not run.
+  note: elsewhere: new ticket - lib/utils/notifications/push_helper.dart:199 does not pass the new pushed: true to pushruleEvaluator.match, so a push that arrives after unmuting can still be dropped by a saved mute-all rule; the same with SDK 20. Read, not run.
 ---
 
 # Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
