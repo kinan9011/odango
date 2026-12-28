@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:10:43Z
+updated-at: 2026-12-28T17:10:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:04:21Z
@@ -110,3 +110,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:04 · Kinan** — waiting: bug hunt on b0b99601b (opus agent) since 18:04
 - **2026-12-28 17:10 · Kinan** — bughunt: change: blocker: lib/utils/notifications/notification_background_handler.dart:127 - class: overlapping background notification actions of one account share one database handle, and the first to finish now closes it for the others (closeDatabase false -> true); example: app not running, mark-as-read on one notification and a reply on another right after: the reply fails with 'This database has already been closed' and is lost. The plugin keeps one static background engine and does not await the callback, and sqflite ffi returns the same id for the same path. Also :130: the first to finish frees the port name, so the main isolate stops waiting while the second still runs. ran: throwaway test with two overlapping runBackgroundClientTask on one file: fails with true, passes with false
 - **2026-12-28 17:10 · Kinan** — bughunt: change: blocker: lib/utils/custom_http_client_native.dart:40 - class: on iOS and macOS every request whose server sends no byte for 60 s now fails, because NSURLSession's default timeoutIntervalForRequest is 60 s and is not set; before, dart:io had no such limit; example: joining a large federated room or a slow first sync: the app shows an error while the server may still finish the join. read: cupertino_http 3.3.0 exposes timeoutIntervalForRequest, nothing sets it; the 60 s default is Apple's documented value, not run on a device
+- **2026-12-28 17:10 · Kinan** — bughunt: change: integration_test/utils/fluffy_chat_tester.dart:251 - class: native http clients are never closed; client.httpClient is the SDK's FixedTimeoutHttpClient, which inherits BaseClient.close() {} and does not pass it on, so this line does nothing. Also notification_background_handler.dart:127, which closes no http client: each background action leaves a Cronet engine behind in a process that lives on. ran: throwaway test, close() on client.httpClient, inner client not closed (Expected true, Actual false); the engine leak itself is read, not measured
