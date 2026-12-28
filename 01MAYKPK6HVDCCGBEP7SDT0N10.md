@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T17:03:36Z
+updated-at: 2026-12-28T17:03:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3262744
 claimed-at: 2026-12-28T16:54:35Z
@@ -79,3 +79,4 @@ review-verdict-gaps: |-
 - **2026-12-28 16:13 · Kinan** — waiting: CI run 52333126947 since 17:07; bug hunt is in (0 change findings, 2 pre-existing filed as a follow-up ticket). Review starts once CI is green, because the last criterion depends on it.
 - **2026-12-28 16:54 · Kinan** — waiting: fresh review (subagent, opus) since 17:54
 - **2026-12-28 17:03 · Kinan** — review: read the whole SDK 20 to 21 lib diff against the app. Reactions, polls, room sorting, crypto setup errors and redaction: no app code breaks. Mutation check: with throwOnUpdateFailure removed, 'a failed /versions is null...' and 'an unreadable server is unknown...' fail and nothing else in those two files does; the line is restored. Not run: the app on a device or against a real server.
+- **2026-12-28 17:03 · Kinan** — review: done at 4b6ea9bc8
