@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T15:26:07.001Z
+updated-at: 2026-12-28T15:26:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -46,4 +46,4 @@ claimed-at: 2026-12-28T15:19:01Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-28 15:26 · Kinan** — cause: SDK 21 behaviour change, not test timing. matrix-21.0.0/lib/src/utils/request_and_cache.dart:16-28 and 41-43. In 20.0.0 (same file, line 16) cacheLifetime Duration.zero skipped the cache completely, so a failed /versions threw. In 21.0.0 Duration.zero still reads the cached answer and returns it when the request fails, unless throwOnUpdateFailure is true. The app then took an up to any-age old answer for a fresh one and told the user 'Your server doesn't support ...'. Fix: SdkServerCapabilitySource passes throwOnUpdateFailure: true.
