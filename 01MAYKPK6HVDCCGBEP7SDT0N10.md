@@ -21,13 +21,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:54:35Z
+updated-at: 2026-12-28T17:03:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3262744
 claimed-at: 2026-12-28T16:54:35Z
 outcome-what: "SdkServerCapabilitySource asks for /versions with throwOnUpdateFailure: true. New test: a failed /versions (offline, 403, garbage body) is null although the SDK has a cached answer. origin/main merged into the PR branch."
 outcome-why: "matrix 21.0.0 returns the cached /versions answer when the request fails, even with cacheLifetime zero. The privacy page then said the server does not support disappearing messages although it was never reached."
 outcome-resolves: "The failing privacy page test passes, CI run 52333126947 is green on all 11 checks and PR 49 can be merged. Checked: error paths (tested), unusual input (garbage body, tested), concurrency and permissions (nothing changed by this argument)."
+review-summary: "The branch moves the matrix SDK from 20.0.0 to 21.0.0 and repairs the one place in the app that relied on the old behaviour. In SDK 20, asking for /versions with a zero cache time never used the cache, so a failed request was an error. In SDK 21 the same call returns the last saved answer when the request fails. The capability check then took an old answer for a fresh one, and the privacy page said 'Your server doesn't support disappearing messages' while the server could not be reached. The fix passes throwOnUpdateFailure: true in SdkServerCapabilitySource.fetch, so a failed request is an error again and the page says 'We couldn't check'. A new test covers three failures (offline, refused, malformed answer), each with a saved answer present."
 ---
 
 # Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
