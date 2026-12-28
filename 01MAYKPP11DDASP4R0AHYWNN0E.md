@@ -28,7 +28,7 @@ commits:
   - 0211a6211f0d39a12233d84519f846cd522ed86b
   - 7f604db1f370fdf190628abb753f34b8fab3195e
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T18:24:01Z
+updated-at: 2026-12-28T18:25:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -82,7 +82,7 @@ given-back: 0 before round 1
 - [x] No translation of a key used in lib/ that main has is lost in any .arb file (checked by a script comparing main and the branch, result in a note)
   proof: ARB check note: 26900 translations, 0 lost
 - [x] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
-  proof: gates.sh: every lint gate exit 0; full flutter test on 1d86a68e3: 6075 passed, 0 failed; no golden changed; confirmed by Kinan in the web board on 2026-12-28
+  proof: 7f604db1f (same files as head 073a1f62c): full flutter test 6079 passed, 0 failed; every lint gate exit 0; no golden changed; confirmed by Kinan in the web board on 2026-12-28
 - [x] The branch is pushed
   proof: origin/upstream-sync/2026-12-28 at b0b99601b
 - [x] Android trusts user-installed certificates as in upstream d1c192dab (decision Kinan 2026-12-28)
