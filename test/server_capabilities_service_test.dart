@@ -319,6 +319,44 @@ void main() {
     );
 
     test(
+      'a failed /versions is null, never the SDK\'s cached answer',
+      () async {
+        final failures = <String, void Function(RecordingApi)>{
+          'offline': (api) => api.onRequest = (request) async {
+            if (request.url.path.endsWith('/versions')) {
+              throw const SocketException('offline');
+            }
+          },
+          'refused': (api) => api.forbidden.add('/versions'),
+          'garbage': (api) => api.getOverrides['/versions'] = {'versions': 5},
+        };
+        for (final MapEntry(key: name, value: fail) in failures.entries) {
+          final api = RecordingApi();
+          final client = await prepareTestClient(
+            loggedIn: true,
+            httpClient: api,
+          );
+          await client.abortSync();
+          final source = SdkServerCapabilitySource(client);
+          expect((await source.fetch()).versionsJson, isA<Map>(), reason: name);
+          expect(
+            await client.database.getCustomCacheObject('get_versions'),
+            isNotNull,
+            reason: name,
+          );
+          fail(api);
+          final inputs = await source.fetch();
+          expect(inputs.versionsJson, isNull, reason: name);
+          expect(
+            ServerCapabilities.derive(inputs)[ServerFeature.retention],
+            FeatureSupport.unknown,
+            reason: name,
+          );
+        }
+      },
+    );
+
+    test(
       'uses only the account homeserver and the five known endpoints',
       () async {
         final client = await prepareTestClient(loggedIn: true);
