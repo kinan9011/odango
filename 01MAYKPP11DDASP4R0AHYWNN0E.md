@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:27:10Z
+updated-at: 2026-12-28T17:35:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:27:08Z
@@ -120,3 +120,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:26 · Kinan** — hunt report: 1 new finding, change, blocker, as a note on YWNN0E; earlier findings: 1 closed (three overlapping actions on one file pass), 2 closed by reading, 3 closed (close reaches the inner client) | read as a diff since b0b99601b: all 6 changed files | not checked: any device, real Cronet or NSURLSession close, the integration tests
 - **2026-12-28 17:26 · Kinan** — bughunt: done at 115545ce0 - 1 finding (1 change, 0 pre-existing) in 6 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml integration_test/utils/fluffy_chat_tester.dart test/background_client_init_test.dart test/custom_http_client_test.dart
 - **2026-12-28 17:27 · Kinan** — Hunter's second look at 115545ce0: the three findings are closed, one new blocker from the fix itself (a retried reply could go out unencrypted after the 1 minute limit). Fixed in 0211a6211: CustomHttpClient.close swaps in a client that refuses every request, before dispose() drops the encryption. Tests: custom_http_client_test, background_client_init_test. waiting: hunter's third look at 0211a6211 since 18:27
+- **2026-12-28 17:35 · Kinan** — bughunt: change: lib/utils/notifications/notification_background_handler.dart:153 - class: the 1 minute limit ignores a longer sendTimelineEventTimeout (allowed 5 to 120, default 15), so a notification reply that main would still have delivered is dropped without a message to the user; example: setting 120, server back after 63 s: the reply is not sent. Not marked a blocker: only with a setting raised to about 60 s or more. ran: throwaway test on 0211a6211, no send request after the 60 s limit
