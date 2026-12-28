@@ -19,9 +19,12 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-19T13:21:13Z
-updated-at: 2026-12-19T15:36:16Z
+updated-at: 2026-12-28T18:08:23Z
 assignee: Kinan
 updated-by: Kinan
+outcome-what: "Dependabot PRs 35, 36, 37 and 38 pass CI and are merged: Kotlin pinned to 2.4.20 with 2.5 and newer ignored in .github/dependabot.yml (35), lockfile updated and native build packages installed in CI for tray_manager 0.9.2 (36), deprecated emoji locale call replaced and 3 goldens regenerated (37), rebased on main (38)."
+outcome-why: "The four PRs failed CI on 2026-12-19, so the dependency updates could not be merged. Causes: a README test already fixed on main, Kotlin 2.5 breaking unifiedpush_android, missing Linux build packages, and an API deprecated in emoji_picker_flutter 5."
+outcome-resolves: "All four PRs are merged: 35 as 01e507b0b, 36 as d9587aeb7, 37 as 7b98bc0ea, 38 as a4a86a111."
 ---
 
 # Fix failing dependabot PRs 35-38
