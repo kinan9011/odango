@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:29:40Z
+updated-at: 2026-12-28T16:29:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:28:55Z
@@ -77,3 +77,17 @@ NOT TAKEN:
 
 DEPENDENCIES: all bumps are in. Where Odango was already newer, Odango's version stays (desugar 2.1.5, Kotlin 2.4.21). c09dc0908 (version 2.12.1): changelog section taken, version number stays 2.12.0+1.
 Also: upstream corrected the licence of the sounds to Pixabay, so LICENSES/CC-BY-4.0.txt had no user left and is removed (reuse lint demands it).
+- **2026-12-28 16:29 · Kinan** — SECURITY, for the person to weigh.
+
+d1c192dab (user certificates, Android only)
+- Android now trusts certificates the user or a device admin installed, for the Matrix traffic, web views and media players. Before, only system certificates plus Let's Encrypt counted.
+- Good for self-hosted servers with an own CA. Price: whoever can install a certificate on the phone (company MDM, malware with the user's help) can read the TLS traffic: access token, password at login, unencrypted rooms, metadata. End-to-end encrypted messages stay encrypted.
+- Plain http is allowed for these stacks too. The app could already reach http servers before.
+- Update check, error reporter and push gateway probe still use dart:io and do not follow this.
+- To undo: drop <certificates src="user" /> in android/app/src/main/res/xml/network_security_config.xml.
+
+3b43f655c (Cronet on Android, NSURLSession on iOS and macOS)
+- Matrix traffic uses HTTP/2 and HTTP/3 and follows the system proxy. A configured proxy now sees the connections; before, Android went direct. Linux, Windows and web are unchanged.
+- Odango differs from upstream: iOS/macOS use an ephemeral session, because the default one writes responses unencrypted to a disk cache.
+- Not verified on a device: (1) Cronet's default User-Agent probably tells the server the app id, Android version and phone model; before it was a generic Dart string. (2) macOS has no transport security exception in macos/Runner/Info.plist, so a plain http homeserver may stop working there; iOS has the exception.
+- If no Cronet provider exists, the app falls back to dart:io: no proxy, no bundled Let's Encrypt roots, 30 s connect timeout kept.
