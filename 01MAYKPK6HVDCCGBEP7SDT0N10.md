@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:07:53Z
+updated-at: 2026-12-28T16:13:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
@@ -55,3 +55,4 @@ claimed-at: 2026-12-28T15:19:01Z
 - **2026-12-28 15:26 · Kinan** — waiting: local CI gates and full flutter test, background job of this worker, since 16:26. Fix and test are in the worktree, not committed yet.
 - **2026-12-28 16:07 · Kinan** — pushed; local gates ok: format, analyze, 4 linter checks, licenses, full flutter test 6057 passed. Not run locally: sweeper, dependency_validator, reuse, integration test, platform builds (CI runs them).
 - **2026-12-28 16:07 · Kinan** — waiting: bug hunt (subagent, opus) and CI run 52333126947 since 17:07
+- **2026-12-28 16:13 · Kinan** — bughunt: pre-existing: lib/utils/server_capabilities/server_capabilities_service.dart:51 - class: a forced refresh (load(force: true)) still takes SDK-cached answers up to 3 days old, also :65 (getAuthMetadata, same default lifetime, read not run); example: an admin adds rtc_foci to .well-known, the user taps refresh in the homeserver settings (settings_homeserver_view.dart:61), group calls stay 'unsupported' until the 3 day cache expires; blame: b59bdf87b (before the ticket), matrix 20.0.0 has the same 3 day default; ran: scratch test on RecordingApi: forced load after the change sent 0 well-known requests and stayed unsupported, after renewing the cache by hand it was supported
