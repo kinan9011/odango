@@ -1,7 +1,7 @@
 ---
 id: 01MAYKPK6HVDCCGBEP7SDT0N10
 title: Fix the failing privacy page test on dependabot PR 49 (matrix SDK 21)
-status: in-progress
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:29Z
-updated-at: 2026-12-28T16:54:21Z
+updated-at: 2026-12-28T16:54:21.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798845
 claimed-at: 2026-12-28T15:19:01Z
