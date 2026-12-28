@@ -91,6 +91,50 @@ void main() {
     expect(rectOf(tester, sideKey).right, 420);
   });
 
+  for (final direction in TextDirection.values) {
+    for (final withRail in [true, false]) {
+      testWidgets('each column pads only the screen edges it touches '
+          '(${direction.name}, rail: $withRail)', (tester) async {
+        final padding = <Key, EdgeInsetsDirectional>{};
+        Widget column(Key key) => Builder(
+          key: key,
+          builder: (context) {
+            final p = MediaQuery.paddingOf(context);
+            final ltr = direction == TextDirection.ltr;
+            padding[key] = EdgeInsetsDirectional.only(
+              start: ltr ? p.left : p.right,
+              end: ltr ? p.right : p.left,
+            );
+            return const SizedBox(width: 76);
+          },
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Directionality(
+              textDirection: direction,
+              child: MediaQuery(
+                data: const MediaQueryData(
+                  size: Size(800, 600),
+                  padding: EdgeInsets.symmetric(horizontal: 30),
+                ),
+                child: TwoColumnLayout(
+                  rail: withRail ? column(railKey) : null,
+                  mainView: column(mainKey),
+                  sideView: column(sideKey),
+                ),
+              ),
+            ),
+          ),
+        );
+        expect(padding, {
+          if (withRail) railKey: const EdgeInsetsDirectional.only(start: 30),
+          mainKey: EdgeInsetsDirectional.only(start: withRail ? 0 : 30),
+          sideKey: const EdgeInsetsDirectional.only(end: 30),
+        });
+      });
+    }
+  }
+
   group('the old layout is kept', () {
     void expectOldLayout(WidgetTester tester) {
       final rail = rectOf(tester, railKey);

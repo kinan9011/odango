@@ -15,6 +15,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -670,6 +671,15 @@ class ChatController extends State<ChatPageWithRoom>
       return KeyEventResult.handled;
     }
 
+    if ((HardwareKeyboard.instance.isControlPressed ||
+            HardwareKeyboard.instance.isMetaPressed) &&
+        evt.logicalKey.keyLabel == 'Enter') {
+      if (evt is KeyDownEvent) {
+        send();
+      }
+      return KeyEventResult.handled;
+    }
+
     if (!HardwareKeyboard.instance.isShiftPressed &&
         evt.logicalKey.keyLabel == 'Enter' &&
         AppSettings.sendOnEnter.value) {
@@ -909,7 +919,7 @@ class ChatController extends State<ChatPageWithRoom>
       }
       if (!mounted) return;
       if (eventContextId != null &&
-          (e is TimeoutException || e is IOException)) {
+          (e is TimeoutException || e is IOException || e is ClientException)) {
         _showScrollUpMaterialBanner(eventContextId);
       }
     }

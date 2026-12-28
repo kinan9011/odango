@@ -573,11 +573,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "群組是公開的",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "群組",
     "@groups": {
         "type": "String",
@@ -1969,11 +1964,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "空間是公開的",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "reactedWith": "{sender} 以 {reaction} 回應",
     "@reactedWith": {
         "type": "String",
@@ -2331,75 +2321,15 @@
             }
         }
     },
-    "@countReplies": {
-        "type": "int",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "@versionWithNumber": {
+    "groupIsPublic": "群組是公開的",
+    "@groupIsPublic": {
         "type": "String",
-        "placeholders": {
-            "version": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
     },
-    "@countChats": {
+    "spaceIsPublic": "空間是公開的",
+    "@spaceIsPublic": {
         "type": "String",
-        "placeholders": {
-            "chats": {
-                "type": "int"
-            }
-        }
-    },
-    "@sentVoiceMessage": {
-        "type": "String",
-        "placeholders": {
-            "sender": {
-                "type": "String"
-            },
-            "duration": {
-                "type": "String"
-            }
-        }
-    },
-    "@mute": {
-        "description": "This should be a very short string because there is not much space in the button!"
-    },
-    "@spaceMemberOfCanKnock": {
-        "type": "String",
-        "placeholders": {
-            "spaces": {
-                "type": "String"
-            }
-        }
-    },
-    "@chatSearchedUntil": {
-        "type": "String",
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "@countVotes": {
-        "type": "int",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "@spaceMemberOf": {
-        "type": "String",
-        "placeholders": {
-            "spaces": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
     },
     "unknownDevice": "未知裝置",
     "createGroupAndInviteUsers": "建立群組並邀請使用者",

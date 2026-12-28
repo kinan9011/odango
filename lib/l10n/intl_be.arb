@@ -814,11 +814,6 @@
     },
     "chatDescription": "Апісанне чату",
     "chatDescriptionHasBeenChanged": "Апісанне чату зменена",
-    "groupIsPublic": "Група публічная",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Групы",
     "@groups": {
         "type": "String",
@@ -1190,11 +1185,6 @@
     },
     "sourceCode": "Зыходны код",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Прастора публічна",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2801,6 +2791,16 @@
     },
     "download": "Спампаваць",
     "sharedLocation": "Агульныя геаметкі",
+    "groupIsPublic": "Група публічная",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Прастора публічна",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Далучыцца",
     "unknownDevice": "Невядомая прылада",
     "createGroupAndInviteUsers": "Стварыць групу і запрасіць карыстальнікаў",

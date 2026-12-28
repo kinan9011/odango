@@ -624,11 +624,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Grupa jest publiczna",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "Grupa z {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1479,11 +1474,6 @@
     },
     "withTheseAddressesRecoveryDescription": "Dzięki tym adresom możesz odzyskać swoje hasło.",
     "@withTheseAddressesRecoveryDescription": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Ustaw jako publiczną",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2683,6 +2673,16 @@
     "doubleTapToReact": "Podwójne dotknięcie, aby zareagować",
     "doubleTapToReactDescription": "Podwójne dotknięcie wiadomości reaguje zamiast zaznaczania tekstu",
     "doubleTapReaction": "Reakcja podwójnego dotknięcia",
+    "groupIsPublic": "Grupa jest publiczna",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Ustaw jako publiczną",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Dołącz",
     "unknownDevice": "Nieznane urządzenie",
     "createGroupAndInviteUsers": "Utwórz grupę i zaproś użytkowników",

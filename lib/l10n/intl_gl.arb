@@ -702,11 +702,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "O grupo é público",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Grupos",
     "@groups": {
         "type": "String",
@@ -1394,11 +1389,6 @@
     },
     "sourceCode": "Código fonte",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "O Espazo é público",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2888,6 +2878,16 @@
         }
     },
     "spoiler": "Espóiler",
+    "groupIsPublic": "O grupo é público",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "O Espazo é público",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Unirse",
     "unknownDevice": "Dispositivo descoñecido",
     "createGroupAndInviteUsers": "Crear un grupo e convidar usuarias",

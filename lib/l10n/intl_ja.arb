@@ -585,11 +585,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "グループは公開されています",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "グループ",
     "@groups": {
         "type": "String",
@@ -1616,11 +1611,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "スペースは公開されています",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "spaceName": "スペース名",
     "@spaceName": {
         "type": "String",
@@ -2219,6 +2209,16 @@
     "createNewAccount": "アカウントを作成",
     "signUpGreeting": "FluffyChatは分散型です！アカウントを作成したいサーバーを選択して、さあ始めましょう！",
     "sendReadReceipts": "既読通知を送信",
+    "groupIsPublic": "グループは公開されています",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "スペースは公開されています",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "参加",
     "unknownDevice": "未知デバイス",
     "createGroupAndInviteUsers": "グループを作成してユーザーを招待する",

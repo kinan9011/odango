@@ -106,6 +106,15 @@ jobs:
       - run: ./scripts/prepare_vodozemac.sh
       - run: dart run golden_screenshot:download_apple_fonts
       - run: flutter test
+      - name: Update goldens
+        if: failure()
+        run: flutter test test/screenshots --update-goldens
+      - name: Upload updated goldens
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: goldens
+          path: test/metadata/
 
   build_debug_apk:
     needs: [ code_tests ]
@@ -181,7 +190,7 @@ jobs:
 
   build_debug_ios:
     needs: [ code_tests ]
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
         with:
@@ -190,15 +199,13 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - name: Use specific XCode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
       - run: ./scripts/add-firebase-messaging.sh
       - run: flutter pub get
       - run: flutter build ios --no-codesign
 
   build_debug_macos:
     needs: [ code_tests ]
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
         with:
@@ -207,8 +214,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - name: Use specific XCode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
       - name: Use ad-hoc code signing
         run: |
           sed -i '' \
@@ -227,8 +232,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # Workaround for https://github.com/subosito/flutter-action/issues/408
-      - run: choco install unzip -y 
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc

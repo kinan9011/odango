@@ -5,6 +5,7 @@
 
 // ignore_for_file: depend_on_referenced_packages
 
+import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
@@ -28,10 +29,16 @@ class _SpyClient extends SafeInitClient {
   _SpyClient(super.clientName, {required super.database, super.httpClient});
 
   int disposals = 0;
+  bool? closedDatabase;
+  bool? refusedRequests;
 
   @override
   Future<void> dispose({bool closeDatabase = true}) async {
     disposals++;
+    closedDatabase = closeDatabase;
+    refusedRequests = await httpClient
+        .get(Uri.https('fakeserver.notexisting', '/_matrix/client/versions'))
+        .then((_) => false, onError: (_) => true);
     await super.dispose(closeDatabase: closeDatabase);
   }
 }
@@ -100,7 +107,7 @@ void main() {
 
   group('runBackgroundClientTask covers the whole path (F6)', () {
     late ReceivePort port;
-    late List<Object?> messages;
+    late bool portClosed;
 
     bool slotTaken() =>
         IsolateNameServer.lookupPortByName(AppConfig.pushIsolatePortName) !=
@@ -108,8 +115,8 @@ void main() {
 
     setUp(() {
       port = ReceivePort();
-      messages = [];
-      port.listen(messages.add);
+      portClosed = false;
+      port.listen((_) {}, onDone: () => portClosed = true);
       IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
     });
 
@@ -120,8 +127,8 @@ void main() {
 
     Future<void> settle() => Future<void>.delayed(Duration.zero);
 
-    test('the port is registered while the task runs and removed after, with '
-        'DONE sent', () async {
+    test('the port is registered while the task runs, then removed and '
+        'closed', () async {
       var during = false;
       await expectLater(
         runBackgroundClientTask(port, () async {
@@ -134,7 +141,7 @@ void main() {
 
       expect(during, isTrue);
       expect(slotTaken(), isFalse);
-      expect(messages, ['DONE']);
+      expect(portClosed, isTrue);
     });
 
     test('a client that cannot be created cleans up too', () async {
@@ -149,7 +156,7 @@ void main() {
       await settle();
 
       expect(slotTaken(), isFalse);
-      expect(messages, ['DONE']);
+      expect(portClosed, isTrue);
     });
 
     test('a storage error in init keeps the data, disposes the client and '
@@ -186,8 +193,63 @@ void main() {
       expect(file.lengthSync(), length);
       expect(secretDeletes, isEmpty);
       expect(slotTaken(), isFalse);
-      expect(messages, ['DONE']);
+      expect(portClosed, isTrue);
     });
+
+    test('a second task waits for the first and the port name stays until '
+        'both are done', () async {
+      final secondPort = ReceivePort();
+      addTearDown(secondPort.close);
+      final firstCreate = Completer<Client>();
+      final secondCreate = Completer<Client>();
+      var secondStarted = false;
+      final first = runBackgroundClientTask(
+        port,
+        () => firstCreate.future,
+        (_) async {},
+      );
+      final second = runBackgroundClientTask(secondPort, () {
+        secondStarted = true;
+        return secondCreate.future;
+      }, (_) async {});
+      await settle();
+      expect(secondStarted, isFalse);
+
+      firstCreate.completeError(StateError('first'));
+      await expectLater(first, throwsStateError);
+      await settle();
+      expect(secondStarted, isTrue);
+      expect(slotTaken(), isTrue);
+
+      secondCreate.completeError(StateError('second'));
+      await expectLater(second, throwsStateError);
+      expect(slotTaken(), isFalse);
+    });
+
+    for (final gaveUp in [false, true]) {
+      test('the database is ${gaveUp ? 'left open' : 'closed'} when the main '
+          'isolate ${gaveUp ? 'gave up waiting' : 'may wait'}', () async {
+        final spy = _SpyClient(
+          'bg',
+          database: client.database,
+          httpClient: RecordingApi(),
+        );
+        await expectLater(
+          runBackgroundClientTask(port, () async {
+            if (gaveUp) {
+              IsolateNameServer.removePortNameMapping(
+                AppConfig.pushIsolatePortName,
+              );
+            }
+            return spy;
+          }, (_) async {}),
+          throwsA(isA<Exception>()),
+        );
+        expect(spy.closedDatabase, !gaveUp);
+        // Without encryption a send that is retried would be plain text.
+        expect(spy.refusedRequests, isTrue);
+      });
+    }
 
     test('a client that is not signed in is an error and cleans up', () async {
       await expectLater(
@@ -197,8 +259,25 @@ void main() {
       await settle();
 
       expect(slotTaken(), isFalse);
-      expect(messages, ['DONE']);
+      expect(portClosed, isTrue);
     });
+  });
+
+  test('the main isolate waits until the background task is done', () async {
+    final port = ReceivePort();
+    addTearDown(port.close);
+    IsolateNameServer.registerPortWithName(
+      port.sendPort,
+      AppConfig.pushIsolatePortName,
+    );
+    var released = false;
+    final wait = waitForPushIsolateDone().then((_) => released = true);
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    expect(released, isFalse);
+
+    IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
+    await wait;
+    expect(released, isTrue);
   });
 
   test('the notification tap runs through runBackgroundClientTask (F6)', () {

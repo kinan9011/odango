@@ -3,9 +3,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:odango/main.dart' as app;
+import 'package:odango/utils/custom_http_client.dart';
 import 'package:odango/widgets/fluffy_chat_app.dart';
 import 'package:odango/widgets/matrix.dart';
 
@@ -127,6 +130,9 @@ extension type FluffyChatTester(WidgetTester tester) {
     return finder;
   }
 
+  Future<void> wait([Duration duration = const Duration(seconds: 1)]) =>
+      Future.delayed(duration);
+
   /// The list scrolls under the floating bottom bar and the glass header: a
   /// row near an edge would take the tap on the bar. Scroll it to the middle.
   Future<void> _clearOfOverlays(Finder finder) async {
@@ -241,6 +247,7 @@ extension StartTest on WidgetTester {
     // from here, not looked up in the tree.
     addTearDown(() async {
       for (final client in clients.toList()) {
+        unawaited(CustomHttpClient.close(client));
         try {
           await client.dispose().timeout(const Duration(seconds: 30));
         } catch (_) {}

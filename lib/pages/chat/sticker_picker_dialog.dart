@@ -26,7 +26,8 @@ import '../../widgets/avatar.dart';
 class StickerPickerDialog extends StatefulWidget {
   final Room room;
   final ImagePackUsage usage;
-  final void Function(ImagePackImageContent) onSelected;
+  final void Function(ImagePackImageContent sticker, String shortcode)
+  onSelected;
 
   static const searchKey = ValueKey('sticker_search');
 
@@ -62,7 +63,7 @@ class StickerPickerDialogState extends State<StickerPickerDialog> {
   void _select(ImagePackImageContent image, String key) {
     final copy = ImagePackImageContent.fromJson(image.toJson().copy());
     copy.body ??= key;
-    widget.onSelected(copy);
+    widget.onSelected(copy, key);
   }
 
   @override

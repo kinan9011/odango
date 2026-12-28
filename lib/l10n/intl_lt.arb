@@ -515,11 +515,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Grupė yra vieša",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Grupės",
     "@groups": {
         "type": "String",
@@ -718,11 +713,6 @@
     },
     "sourceCode": "Programinis kodas",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Erdvė yra vieša",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -1945,5 +1935,15 @@
     "baseUrl": "Pradinis URL",
     "identityServer": "Identifikavimo serveris:",
     "matrixId": "„Matrix“ ID",
+    "groupIsPublic": "Grupė yra vieša",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Erdvė yra vieša",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "unknownDevice": "Nežinomas įrenginys"
 }

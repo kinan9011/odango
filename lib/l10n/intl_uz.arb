@@ -734,11 +734,6 @@
     },
     "chatDescription": "Suhbat tavsifi",
     "chatDescriptionHasBeenChanged": "Suhbat tavsifi oʻzgartirildi",
-    "groupIsPublic": "Guruh ommaviy",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Guruhlar",
     "@groups": {
         "type": "String",
@@ -1542,11 +1537,6 @@
     },
     "sourceCode": "Manba kodi",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Guruh ochiq",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2438,8 +2428,15 @@
     "logs": "Jurnallar",
     "advancedConfigs": "Kengaytirilgan konfiguratsiyalar",
     "advancedConfigurations": "Kengaytirilgan sozlamalar",
-    "@mute": {
-        "description": "This should be a very short string because there is not much space in the button!"
+    "groupIsPublic": "Guruh ommaviy",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Guruh ochiq",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
     },
     "unknownDevice": "Notanish qurilma",
     "createGroupAndInviteUsers": "Guruh yaratish va foydalanuvchilarni taklif qilish",

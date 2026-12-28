@@ -453,11 +453,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "المجموعة عامة",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "في مجموعة مع {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1499,11 +1494,6 @@
                 "type": "int"
             }
         }
-    },
-    "spaceIsPublic": "عام في المساحة",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
     },
     "whyDoYouWantToReportThis": "لماذا تريد الإبلاغ عنه؟",
     "@whyDoYouWantToReportThis": {
@@ -2773,6 +2763,16 @@
         }
     },
     "videoCallsBetaWarning": "مكالمات الفيديو ميزة تجريبية (بيتا). قد تواجه بعض الأخطاء أو سلوكيات غير متوقعة. يسعدنا تلقّي ملاحظاتك.",
+    "groupIsPublic": "المجموعة عامة",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "عام في المساحة",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "انضمام",
     "unknownDevice": "جهز مجهول",
     "createGroupAndInviteUsers": "إنشاء مجموعة ودعوة المستخدمين",

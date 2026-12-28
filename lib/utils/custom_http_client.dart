@@ -3,43 +3,44 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:http/http.dart' as http;
-import 'package:http/io_client.dart';
 import 'package:http/retry.dart' as retry;
-import 'package:odango/config/isrg_x1.dart';
-import 'package:odango/config/isrg_x2.dart';
-import 'package:odango/utils/platform_infos.dart';
+import 'package:matrix/matrix.dart';
 
-/// Custom HTTP client that adds the ISRG Root certificates used by Let's
-/// Encrypt. Older Android versions may not include these roots in their
-/// trust store, so we ship them ourselves to ensure TLS connections to
-/// Let's Encrypt–signed servers continue to work.
+import 'custom_http_client_stub.dart'
+    if (dart.library.io) 'custom_http_client_native.dart';
+
+/// Creates the HTTP client used by the Matrix SDK: Cronet on Android,
+/// NSURLSession on iOS/macOS, the default client elsewhere.
 class CustomHttpClient {
-  /// Only the TCP connect. A total request timeout would kill the sync
-  /// long-poll that shares this client.
-  static const connectionTimeout = Duration(seconds: 30);
+  static http.Client createHTTPClient() =>
+      retry.RetryClient(createPlatformHttpClient());
 
-  static HttpClient customHttpClient() {
-    final context = SecurityContext.defaultContext;
-
-    try {
-      context.setTrustedCertificatesBytes(utf8.encode(ISRG_X1));
-      context.setTrustedCertificatesBytes(utf8.encode(ISRG_X2));
-    } on TlsException catch (e) {
-      if (e.osError != null &&
-          e.osError!.message.contains('CERT_ALREADY_IN_HASH_TABLE')) {
-      } else {
-        rethrow;
+  /// Refuses new requests of [client] at once. Call it before
+  /// `client.dispose()`: that drops the encryption, and a send still being
+  /// retried would go out as plain text.
+  ///
+  /// Then closes the native client below the SDK's wrapper, whose own
+  /// `close()` does nothing. Cronet and NSURLSession refuse while a request
+  /// runs, for example the sync long-poll, so this tries again.
+  static Future<void> close(Client client) async {
+    final wrapper = client.httpClient;
+    if (wrapper is! TimeoutHttpClient) return;
+    final native = wrapper.inner;
+    wrapper.inner = _ClosedClient();
+    for (var attempt = 0; attempt < 60; attempt++) {
+      try {
+        return native.close();
+      } catch (_) {
+        await Future<void>.delayed(const Duration(seconds: 1));
       }
     }
-
-    return HttpClient(context: context)..connectionTimeout = connectionTimeout;
+    Logs().w('Unable to close the http client');
   }
+}
 
-  static http.Client createHTTPClient() => retry.RetryClient(
-    PlatformInfos.isAndroid ? IOClient(customHttpClient()) : http.Client(),
-  );
+class _ClosedClient extends http.BaseClient {
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async =>
+      throw http.ClientException('Client is already closed.', request.url);
 }

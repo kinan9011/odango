@@ -701,11 +701,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "O grupo é público",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Grupos",
     "@groups": {
         "type": "String",
@@ -1393,11 +1388,6 @@
     },
     "sourceCode": "Código-fonte",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "O espaço é público",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2433,16 +2423,15 @@
             }
         }
     },
-    "@mute": {
-        "description": "This should be a very short string because there is not much space in the button!"
-    },
-    "@chatSearchedUntil": {
+    "groupIsPublic": "O grupo é público",
+    "@groupIsPublic": {
         "type": "String",
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
+    },
+    "spaceIsPublic": "O espaço é público",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
     },
     "unknownDevice": "Dispositivo desconhecido",
     "createGroupAndInviteUsers": "Criar um grupo e convidar pessoas",

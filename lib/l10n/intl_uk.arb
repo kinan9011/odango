@@ -452,11 +452,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Загальнодоступна група",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "Група з {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1651,11 +1646,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "Простір загальнодоступний",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "status": "Статус",
     "@status": {
         "type": "String",
@@ -2587,6 +2577,16 @@
     "compressingVideo": "Стиснення відео...",
     "resetAccount": "Скинути обліковий запис",
     "@resetAccount": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "groupIsPublic": "Загальнодоступна група",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Простір загальнодоступний",
+    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },

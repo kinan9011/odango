@@ -702,11 +702,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Groep is publiek",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Groepen",
     "@groups": {
         "type": "String",
@@ -1394,11 +1389,6 @@
     },
     "sourceCode": "Broncode",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Space is publiek",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2851,6 +2841,44 @@
         }
     },
     "spoiler": "Spoiler",
+    "startedAPoll": "{username} is een poll begonnen",
+    "@startedAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "votedInAPoll": "{username} heeft gestemd in een poll",
+    "@votedInAPoll": {
+        "type": "String",
+        "placeholders": {
+            "username": {
+                "type": "String"
+            }
+        }
+    },
+    "add": "Toevoegen",
+    "willBeCreatedInSpace": "Zal worden gemaakt in de space {space}.",
+    "@willBeCreatedInSpace": {
+        "placeholders": {
+            "space": {
+                "type": "String"
+            }
+        }
+    },
+    "newGroup": "Nieuwe groep",
+    "groupIsPublic": "Groep is publiek",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Space is publiek",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Deelnemen",
     "unknownDevice": "Onbekend apparaat",
     "createGroupAndInviteUsers": "Maak groep en nodig personen uit",

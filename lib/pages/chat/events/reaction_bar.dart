@@ -17,7 +17,7 @@ import 'package:odango/pages/chat/events/custom_reaction_sheet.dart';
 class ReactionBar extends StatelessWidget {
   final Room room;
   final Set<String> sentReactions;
-  final void Function(String emoji) onReact;
+  final void Function(PickedReaction reaction) onReact;
 
   const ReactionBar({
     required this.room,
@@ -55,12 +55,12 @@ class ReactionBar extends StatelessWidget {
                     excludeSemantics: true,
                     onTap: sentReactions.contains(emoji)
                         ? null
-                        : () => onReact(emoji),
+                        : () => onReact((key: emoji, shortcode: null)),
                     child: InkResponse(
                       radius: AppChat.reactionBarEmoji / 2,
                       onTap: sentReactions.contains(emoji)
                           ? null
-                          : () => onReact(emoji),
+                          : () => onReact((key: emoji, shortcode: null)),
                       child: SizedBox.square(
                         dimension: AppChat.reactionBarEmoji + 6,
                         child: Center(
@@ -79,9 +79,11 @@ class ReactionBar extends StatelessWidget {
                   icon: const Icon(Icons.add_reaction_rounded),
                   tooltip: l10n.moreReactions,
                   onPressed: () async {
-                    final emoji = await showCustomReactionSheet(context, room);
-                    if (emoji == null || sentReactions.contains(emoji)) return;
-                    onReact(emoji);
+                    final picked = await showCustomReactionSheet(context, room);
+                    if (picked == null || sentReactions.contains(picked.key)) {
+                      return;
+                    }
+                    onReact(picked);
                   },
                 ),
               ],

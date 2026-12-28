@@ -141,8 +141,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-      # Workaround for https://github.com/subosito/flutter-action/issues/408
-      - run: choco install unzip -y 
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
@@ -241,15 +239,13 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   deploy_ios_appstore:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - name: Use specific XCode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -290,15 +286,13 @@ jobs:
           asset_content_type: application/octet-stream
 
   deploy_macos_appstore:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - name: Use specific XCode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:

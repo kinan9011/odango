@@ -702,11 +702,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Jututuba on avalik",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Jututoad",
     "@groups": {
         "type": "String",
@@ -1394,11 +1389,6 @@
     },
     "sourceCode": "Lähtekood",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Kogukond on avalik",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2891,6 +2881,16 @@
         }
     },
     "spoiler": "Spoiler",
+    "groupIsPublic": "Jututuba on avalik",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Kogukond on avalik",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Liitu",
     "unknownDevice": "Tundmatu seade",
     "createGroupAndInviteUsers": "Lisa jututuba ja kutsu sinna kasutajaid",

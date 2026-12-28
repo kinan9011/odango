@@ -11,11 +11,16 @@ import 'package:odango/l10n/l10n.dart';
 import 'package:odango/pages/chat/sticker_picker_dialog.dart';
 import 'package:odango/widgets/app_sheet.dart';
 
-/// The full emoji and sticker sheet. Returns the emoji or the mxc URI of the
-/// chosen custom emote.
-Future<String?> showCustomReactionSheet(BuildContext context, Room room) {
+/// An emoji, or the mxc URI of a custom emote with its shortcode (MSC4027).
+typedef PickedReaction = ({String key, String? shortcode});
+
+/// The full emoji and sticker sheet.
+Future<PickedReaction?> showCustomReactionSheet(
+  BuildContext context,
+  Room room,
+) {
   final theme = Theme.of(context);
-  return showAppSheet<String>(
+  return showAppSheet<PickedReaction>(
     context: context,
     dialogOnWide: true,
     maxHeight: AppDialog.sheetMaxHeight,
@@ -40,8 +45,9 @@ Future<String?> showCustomReactionSheet(BuildContext context, Room room) {
                 child: TabBarView(
                   children: [
                     EmojiPicker(
-                      onEmojiSelected: (_, emoji) =>
-                          Navigator.of(context).pop(emoji.emoji),
+                      onEmojiSelected: (_, emoji) => Navigator.of(
+                        context,
+                      ).pop((key: emoji.emoji, shortcode: null)),
                       config: Config(
                         locale: Localizations.localeOf(context),
                         emojiSet: getEmojiSetFromAllLocales,
@@ -72,8 +78,11 @@ Future<String?> showCustomReactionSheet(BuildContext context, Room room) {
                     StickerPickerDialog(
                       room: room,
                       usage: ImagePackUsage.emoticon,
-                      onSelected: (sticker) =>
-                          Navigator.of(context).pop(sticker.url.toString()),
+                      onSelected: (sticker, shortcode) =>
+                          Navigator.of(context).pop((
+                            key: sticker.url.toString(),
+                            shortcode: ':$shortcode:',
+                          )),
                     ),
                   ],
                 ),
