@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:45:33Z
+updated-at: 2026-12-28T17:45:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -148,3 +148,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:36 · Kinan** — bughunt: done at 0211a6211 - 2 findings (1 change, 1 pre-existing) in 5 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml integration_test/utils/fluffy_chat_tester.dart test/background_client_init_test.dart test/custom_http_client_test.dart
 - **2026-12-28 17:37 · Kinan** — Hunter's third look: plain text finding closed, limit now follows sendTimelineEventTimeout (7f604db1f), older reply loss filed as its own ticket. waiting: full flutter test on 7f604db1f and the fresh review (opus agent) since 18:37
 - **2026-12-28 17:37 · Kinan** — C0PBHH (backlog, startup does not wait for the background isolate) looks at least partly covered by this merge: main waits up to 30 s and background actions are queued. A person should check it against the merged code.
+- **2026-12-28 17:45 · Kinan** — review: done at 7f604db1f
