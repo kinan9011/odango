@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:17:59Z
+updated-at: 2026-12-28T17:18:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:17:58Z
@@ -115,3 +115,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:10 · Kinan** — bughunt: done at b0b99601b - 3 findings (3 change, 0 pre-existing) in 9 modules, first hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml
 - **2026-12-28 17:14 · Kinan** — Criterion 5 is open again: the full run on 1d86a68e3 is older than the bug hunt fixes in lib/. It runs again on the head that ships, after the hunter's second look, and the proof then names that commit.
 - **2026-12-28 17:15 · Kinan** — For review-gaps: only a device can confirm the iOS/macOS request timeout (lib/utils/custom_http_client_native.dart, timeoutIntervalForRequest = 30 min instead of Apple's 60 s). No test covers it. Check: join a large federated room on an iPhone or Mac; it must not show an error after 60 s while the server still works.
+- **2026-12-28 17:18 · Kinan** — waiting: bug hunt second look on 115545ce0 since 18:18
