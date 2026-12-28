@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:04:23Z
+updated-at: 2026-12-28T17:04:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:04:21Z
@@ -42,7 +42,8 @@ claimed-at: 2026-12-28T17:04:21Z
   proof: ARB check note: 26900 translations, 0 lost
 - [x] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
   proof: gates.sh: every lint gate exit 0; full flutter test on 1d86a68e3: 6075 passed, 0 failed; no golden changed
-- [ ] The branch is pushed
+- [x] The branch is pushed
+  proof: origin/upstream-sync/2026-12-28 at b0b99601b
 - [x] Android trusts user-installed certificates as in upstream d1c192dab (decision Kinan 2026-12-28)
   proof: android/app/src/main/res/xml/network_security_config.xml identical to 749ad2af9 (certificates src=user), referenced in AndroidManifest.xml
 - [x] Cronet's default User-Agent is kept, no Odango override (decision Kinan 2026-12-28)
