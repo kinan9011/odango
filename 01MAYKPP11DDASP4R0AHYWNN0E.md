@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:42:26Z
+updated-at: 2026-12-28T16:42:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:28:55Z
@@ -43,6 +43,7 @@ claimed-at: 2026-12-28T16:28:55Z
 - [ ] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
 - [ ] The branch is pushed
 - [ ] Android trusts user-installed certificates as in upstream d1c192dab (decision Kinan 2026-12-28)
+- [ ] Cronet's default User-Agent is kept, no Odango override (decision Kinan 2026-12-28)
 
 ## Options
 
