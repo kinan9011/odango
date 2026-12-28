@@ -1,7 +1,7 @@
 ---
 id: 01MA595GGDM2C5JMMPPRE4MSJD
 title: In-app PDF viewer for PDF file messages
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,12 +22,19 @@ blocked-by:
   - 01MA5952F9FTNC3TR05PHGM8XB
 related: []
 commits:
+  - ba2c3e6944cddaa652190223dbe141b1d4eb80a6
+  - 04e5bdfd691731f4758963f29f933a5c95cec4af
+  - 60ecb4c37308685ec2d59317adf8eb9de19c827a
+  - 4244fd365cd5e29d0eface25ee0eaec4543222d8
+  - 65cf5b7fff0da43ae12ab2a91ed54ae5bd061fb3
+  - fedabfec5515fde65262ecbb82fc3799df709188
+  - 6eb7b329bbdd83127754a494ffce0a1aaa439df0
   - 9ddce50fd0e5e0b87c9eb33ba85e43e61089a723
   - a65cd3fb6facceead2fa813215409ad11ad23e06
   - 966cb82523cc1ab34d27aa3e30105483484832f9
   - d767128f298cad4dd35d9abfdcea4f031f4109d8
 created-at: 2026-12-18T19:13:23Z
-updated-at: 2026-12-19T16:41:08Z
+updated-at: 2026-12-28T15:36:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1644773
 claimed-at: 2026-12-19T12:08:41Z
@@ -101,11 +108,16 @@ back-count: 1
   proof: full flutter test: 6051 pass, 3 fail; 2 odango_rename_guard failures are README.md on origin/main (unrelated), bidi_surfaces failure was this change and is fixed (19/19). database/E2EE tests pass
 - [x] new string only in lib/l10n/intl_en.arb (pdfCouldNotBeOpened); save/share/close/tryAgain reused; new files carry SPDX headers; no hand-written change in android/, ios/, macos/, linux/, windows/, web/ or scripts/prepare-web.sh (the tool-generated macos/Flutter/GeneratedPluginRegistrant.swift that flutter pub get rewrites for pdfium_flutter is committed so CI git diff --exit-code stays clean)
   proof: intl_en.arb +pdfCouldNotBeOpened only; SPDX in new files; only platform-dir diff is generated macos/Flutter/GeneratedPluginRegistrant.swift (+pdfium_flutter, commit 'commit pdfium_flutter in the generated macos plugin registrant'); flutter pub get then git diff --exit-code clean
-- [ ] seen by a person: a real multi-page PDF opens, scrolls and pinch-zooms on an Android phone
-- [ ] seen by a person: same on an iPhone/iPad (iOS)
-- [ ] seen by a person: same in a browser on the web build (pdfium.wasm loads; check devtools network for packages/pdfrx/assets/pdfium.wasm, no console CSP/wasm errors)
-- [ ] seen by a person: a PDF opens, scrolls and zooms (ctrl+wheel or trackpad pinch) on Linux, macOS and Windows desktop builds
-- [ ] seen by a person: a PDF sent in an encrypted room from another client opens in the viewer, and save and share from its app bar work
+- [x] seen by a person: a real multi-page PDF opens, scrolls and pinch-zooms on an Android phone
+  proof: confirmed by Kinan in the web board on 2026-12-28
+- [x] seen by a person: same on an iPhone/iPad (iOS)
+  proof: confirmed by Kinan in the web board on 2026-12-28
+- [x] seen by a person: same in a browser on the web build (pdfium.wasm loads; check devtools network for packages/pdfrx/assets/pdfium.wasm, no console CSP/wasm errors)
+  proof: confirmed by Kinan in the web board on 2026-12-28
+- [x] seen by a person: a PDF opens, scrolls and zooms (ctrl+wheel or trackpad pinch) on Linux, macOS and Windows desktop builds
+  proof: confirmed by Kinan in the web board on 2026-12-28
+- [x] seen by a person: a PDF sent in an encrypted room from another client opens in the viewer, and save and share from its app bar work
+  proof: confirmed by Kinan in the web board on 2026-12-28
 
 ## Options
 
