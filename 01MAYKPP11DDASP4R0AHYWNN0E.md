@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:50:32Z
+updated-at: 2026-12-28T17:50:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -164,3 +164,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:45 · Kinan** — review: done at 7f604db1f
 - **2026-12-28 17:50 · Kinan** — bughunt: change: lib/utils/notifications/notification_background_handler.dart:154 - class: a stored sendTimelineEventTimeout of -60 or less makes the action limit zero or negative, so every background notification action is cut off at once; the 5 to 120 range check in setting_keys.dart:372 applies only to the web config.json, not to MDM or the config viewer, which accept any integer; example: -60 ends in TimeoutException. Not a blocker: nobody sets a negative timeout by accident, and 0, -1, a text value and the largest integer all work. ran: throwaway test on 7f604db1f
 - **2026-12-28 17:50 · Kinan** — hunt report: 1 finding, change, not a blocker, as a note on YWNN0E; the earlier finding on the 1 minute limit is closed by reading: the limit is now one minute longer than the send timeout. AppSettings is initialised before the line runs, because create() awaits AppSettings.init(); without init the getter returns the default 15 (ran). Correction to earlier notes: the range 5 to 120 holds only for the web config.json | read as a diff since 0211a6211: 1 changed file, and setting_keys.dart for the getter | not checked: any device, the 63 s reproduction was not repeated on this commit
+- **2026-12-28 17:50 · Kinan** — bughunt: done at 7f604db1f - 1 finding (1 change, 0 pre-existing) in 1 file, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml integration_test/utils/fluffy_chat_tester.dart test/background_client_init_test.dart test/custom_http_client_test.dart
