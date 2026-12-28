@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:04:26Z
+updated-at: 2026-12-28T17:04:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:04:21Z
@@ -105,3 +105,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 16:42 · Kinan** — decision (Kinan 2026-12-28, asked by the teamlead): take d1c192dab like upstream. Android trusts user-installed certificates; the person knows that whoever controls an installed certificate can read the server traffic. Closed, do not ask again.
 - **2026-12-28 16:42 · Kinan** — decision (Kinan 2026-12-28, asked by the teamlead): keep Cronet's default User-Agent like upstream, although servers probably see phone model and Android version. Closed, do not ask again.
 - **2026-12-28 16:43 · Kinan** — Plain http homeserver on macOS, settled from the code: it was a regression of this merge. main uses http.Client() (dart:io) on macOS, which ignores App Transport Security, and HomeserverInput.parse accepts http:// for localhost, .local and private addresses. After the merge macOS uses NSURLSession, which enforces it, and macos/Runner/Info.plist had no exception (upstream has none either). Fixed in b0b99601b: the same NSAllowsArbitraryLoads as iOS. Side effect: the system no longer blocks http anywhere in the macOS app; HomeserverInput still refuses http for public servers at login. Not tried on a Mac. Point (2) of the security note is thereby closed.
+- **2026-12-28 17:04 · Kinan** — Full flutter test (Flutter 3.50.4, TZ=Europe/Berlin) on 1d86a68e3: 6075 passed, 0 failed, 35 min. No golden differs and no golden file is changed, so there is none to explain. b0b99601b came after the run and only changes macos/Runner/Info.plist. Not run here: integration tests, Android/iOS/macOS builds, the gitleaks scan, the commit message check, analyze with Firebase added; CI does these on the pull request.
