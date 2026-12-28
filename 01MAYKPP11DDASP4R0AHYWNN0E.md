@@ -1,7 +1,7 @@
 ---
 id: 01MAYKPP11DDASP4R0AHYWNN0E
 title: "Merge upstream FluffyChat 749ad2af9 (issue #47)"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:45:52Z
+updated-at: 2026-12-28T17:45:52.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -61,6 +61,7 @@ review-check: |-
   9. On an iPhone, close the app and receive a message in an encrypted room. The notification shows the message text, not only a generic "new message". This proves the extension finds the new database library.
   10. On an iPhone or Mac, join a large public room. It must not fail after 60 s.
   11. On a desktop, type a text in a chat and press Ctrl+Enter (Mac: Cmd+Enter). It is sent.
+given-back: 0 before round 1
 ---
 
 # Merge upstream FluffyChat 749ad2af9 (issue #47)
