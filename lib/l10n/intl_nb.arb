@@ -551,11 +551,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Gruppen er offentlig",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Grupper",
     "@groups": {
         "type": "String",
@@ -2337,11 +2332,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "Romgruppen er offentlig",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "spaceName": "Navn på romgruppe",
     "@spaceName": {
         "type": "String",
@@ -2889,6 +2879,16 @@
     "add": "Legg til",
     "newGroup": "Ny gruppe",
     "spoiler": "Spoiler",
+    "groupIsPublic": "Gruppen er offentlig",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Romgruppen er offentlig",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Bli med",
     "unknownDevice": "Ukjent enhet",
     "createGroupAndInviteUsers": "Opprett en gruppe og inviter brukere",

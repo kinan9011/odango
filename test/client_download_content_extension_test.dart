@@ -12,7 +12,7 @@ import 'package:http/http.dart'
     show BaseRequest, ClientException, StreamedResponse;
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/client_download_content_extension.dart';
-import 'package:odango/utils/custom_http_client.dart';
+import 'package:odango/utils/custom_http_client_native.dart';
 
 import 'utils/test_client.dart';
 
@@ -100,9 +100,9 @@ void main() {
     );
   });
 
-  test('the shared http client has a connection timeout', () {
-    final http = CustomHttpClient.customHttpClient();
+  test('the dart:io fallback client has a connection timeout', () {
+    final http = createIoHttpClient();
     addTearDown(http.close);
-    expect(http.connectionTimeout, CustomHttpClient.connectionTimeout);
+    expect(http.connectionTimeout, ioConnectionTimeout);
   });
 }

@@ -47,11 +47,18 @@ extension NotificationResponseJson on NotificationResponse {
   }
 }
 
+/// Waits until a background notification action has released the database.
 Future<void> waitForPushIsolateDone() async {
-  if (IsolateNameServer.lookupPortByName(AppConfig.pushIsolatePortName) !=
+  if (IsolateNameServer.lookupPortByName(AppConfig.pushIsolatePortName) ==
       null) {
-    Logs().i('Wait for Push Isolate to be done...');
-    await Future.delayed(const Duration(milliseconds: 300));
+    return;
+  }
+  Logs().i('Wait for Push Isolate to be done...');
+  final deadline = DateTime.now().add(const Duration(seconds: 30));
+  while (IsolateNameServer.lookupPortByName(AppConfig.pushIsolatePortName) !=
+          null &&
+      DateTime.now().isBefore(deadline)) {
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 }
 
@@ -95,7 +102,7 @@ Future<void> notificationTapBackground(
 
 /// Everything after the port is registered runs inside the try, so a failure
 /// of the setup, the client creation or the init releases the port, disposes
-/// the client and tells the main isolate it may go on.
+/// the client and lets the main isolate go on (see [waitForPushIsolateDone]).
 @visibleForTesting
 Future<void> runBackgroundClientTask(
   ReceivePort pushIsolateReceivePort,
@@ -116,9 +123,10 @@ Future<void> runBackgroundClientTask(
     await use(client);
   } finally {
     try {
-      await client?.dispose(closeDatabase: false);
+      // Close the database so the main isolate can safely open it afterwards.
+      await client?.dispose(closeDatabase: true);
     } finally {
-      pushIsolateReceivePort.sendPort.send('DONE');
+      pushIsolateReceivePort.close();
       IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
     }
   }

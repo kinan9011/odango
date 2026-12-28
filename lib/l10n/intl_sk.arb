@@ -434,11 +434,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Skupina je verejná",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "Skupina s {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1257,5 +1252,10 @@
         "placeholders": {}
     },
     "confirmMatrixId": "Prosím potvrďte svoje Matrix ID pre odstránenie účtu.",
+    "groupIsPublic": "Skupina je verejná",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "unknownDevice": "Neznáme zariadenie"
 }

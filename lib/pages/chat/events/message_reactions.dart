@@ -34,7 +34,11 @@ class MessageReactions extends StatelessWidget {
       client: event.room.client,
       onTap: (entry) {
         if (!entry.own) {
-          event.room.sendReaction(event.eventId, entry.key);
+          event.room.sendReaction(
+            event.eventId,
+            entry.key,
+            shortcode: entry.shortcode,
+          );
           return;
         }
         final own = allReactionEvents.firstWhereOrNull(

@@ -192,11 +192,6 @@
             }
         }
     },
-    "groupIsPublic": "Grup bersifat publik",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "group": "Grup",
     "@group": {
         "type": "String",
@@ -1140,11 +1135,6 @@
     },
     "spaceName": "Nama space",
     "@spaceName": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Space publik",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2839,6 +2829,16 @@
     "sharedLocation": "Lokasi yang dibagikan",
     "doYouAlsoWantToBlock": "Apakah Anda juga ingin memblokir pengguna ini?",
     "declineAndBlock": "Tolak dan blokir",
+    "groupIsPublic": "Grup bersifat publik",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Space publik",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Bergabung",
     "unknownDevice": "Perangkat tidak dikenal",
     "createGroupAndInviteUsers": "Buat sebuah grup dan undang pengguna",

@@ -32,7 +32,9 @@ class DevicesSettingsController extends State<DevicesSettings> {
   Object? loadError;
   bool? chatBackupEnabled;
   bool qrLoginSupported = false;
-  Uri? accountPageUrl;
+  GetAuthMetadataResponse? _authMetadata;
+
+  Uri? get accountPageUrl => _authMetadata?.accountManagementUri;
 
   late Client _client;
 
@@ -80,7 +82,7 @@ class DevicesSettingsController extends State<DevicesSettings> {
     if (!_sameClient || !identical(asked, _client)) return;
     setState(() {
       qrLoginSupported = caps.supports(ServerFeature.qrLogin);
-      accountPageUrl = metadata.asValue?.value.accountManagementUri;
+      _authMetadata = metadata.asValue?.value;
     });
   }
 
@@ -110,9 +112,26 @@ class DevicesSettingsController extends State<DevicesSettings> {
 
   int get otherCount => otherDeviceIds(devices ?? const [], ownDeviceId).length;
 
-  Future<Uri?> _accountManagementUri() async {
-    final cached = accountPageUrl;
-    if (cached != null) return cached;
+  /// The page that signs out [deviceId], or the session list without one.
+  Future<Uri?> _accountManagementUri({String? deviceId}) async {
+    final metadata =
+        _authMetadata ??
+        (await Result.capture(client.getAuthMetadata())).asValue?.value;
+    final accountPage = metadata?.accountManagementUri;
+    if (accountPage != null) {
+      final action = deviceId == null
+          ? AccountManagementActionsSupported.orgMatrixDevicesList
+          : AccountManagementActionsSupported.orgMatrixDeviceDelete;
+      final supported = metadata?.accountManagementActionsSupported ?? const [];
+      if (!supported.contains(action)) return accountPage;
+      return accountPage.replace(
+        queryParameters: {
+          ...accountPage.queryParameters,
+          'action': action.name,
+          'device_id': ?deviceId,
+        },
+      );
+    }
     final wellKnown = await Result.capture(client.getWellknown());
     final url = wellKnown.asValue?.value.additionalProperties
         .tryGetMap<String, Object?>('org.matrix.msc2965.authentication')
@@ -195,7 +214,7 @@ class DevicesSettingsController extends State<DevicesSettings> {
       isDestructive: true,
     );
     if (consent != OkCancelResult.ok || !mounted) return;
-    final managed = await _accountManagementUri();
+    final managed = await _accountManagementUri(deviceId: deviceId);
     if (!mounted) return;
     if (managed != null) {
       launchWebUrl(managed.toString(), mode: LaunchMode.inAppBrowserView);

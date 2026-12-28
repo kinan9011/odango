@@ -127,6 +127,9 @@ extension type FluffyChatTester(WidgetTester tester) {
     return finder;
   }
 
+  Future<void> wait([Duration duration = const Duration(seconds: 1)]) =>
+      Future.delayed(duration);
+
   /// The list scrolls under the floating bottom bar and the glass header: a
   /// row near an edge would take the tap on the bar. Scroll it to the middle.
   Future<void> _clearOfOverlays(Finder finder) async {
@@ -244,6 +247,8 @@ extension StartTest on WidgetTester {
         try {
           await client.dispose().timeout(const Duration(seconds: 30));
         } catch (_) {}
+        // Cronet keeps its engine and connections until the client is closed.
+        client.httpClient.close();
       }
     });
 

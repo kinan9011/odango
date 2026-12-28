@@ -475,11 +475,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "இடம் பொது",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "visibleForEveryone": "அனைவருக்கும் தெரியும்",
     "@visibleForEveryone": {
         "type": "String",
@@ -1428,11 +1423,6 @@
         "placeholders": {}
     },
     "chatDescription": "அரட்டை விளக்கம்",
-    "groupIsPublic": "குழு பொது",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "hideInvalidOrUnknownMessageFormats": "தவறான அல்லது அறியப்படாத செய்தி வடிவங்களை மறைக்கவும்",
     "block": "தொகுதி",
     "inviteContactToGroup": "{groupName} க்கு தொடர்பை அழை",
@@ -2721,6 +2711,16 @@
     "buildDoesNotSupportFirebase": "இந்த பில்ட் ஃபயர்பேச் முகில் மெசேசிங்கை ஆதரிக்காது.",
     "unableToRegisterDeviceForFirebase": "ஃபயர்பேச் முகில் மெசேசிங்கிற்கான சாதனத்தைப் பதிவு செய்ய முடியவில்லை.",
     "unifiedPushDistributors": "ஒருங்கிணைந்த புச் விநியோகச்தர்கள்:",
+    "spaceIsPublic": "இடம் பொது",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "groupIsPublic": "குழு பொது",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "சேர்",
     "unknownDevice": "தெரியாத சாதனம்",
     "createGroupAndInviteUsers": "ஒரு குழுவை உருவாக்கி பயனர்களை அழைக்கவும்",

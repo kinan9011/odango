@@ -536,11 +536,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Gruppen är publik",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Grupper",
     "@groups": {
         "type": "String",
@@ -1622,11 +1617,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "Utrymme är publikt",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "shareLocation": "Dela plats",
     "@shareLocation": {
         "type": "String",
@@ -2678,6 +2668,16 @@
                 "type": "int"
             }
         }
+    },
+    "groupIsPublic": "Gruppen är publik",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "Utrymme är publikt",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
     },
     "join": "Gå med",
     "unknownDevice": "Okänd enhet",

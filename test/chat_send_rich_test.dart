@@ -315,6 +315,27 @@ void main() {
     await harness.finish(tester);
   });
 
+  for (final modifier in [
+    LogicalKeyboardKey.controlLeft,
+    LogicalKeyboardKey.metaLeft,
+  ]) {
+    testWidgets('${modifier.keyLabel} + Enter sends without send on enter', (
+      tester,
+    ) async {
+      await AppSettings.sendOnEnter.setItem(false);
+      await harness.open(tester);
+      await typeText(tester, 'hello');
+      final composer = controllerOf(tester).sendController;
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(modifier);
+      await harness.settle(tester, rounds: 2);
+      expect(composer.text, isEmpty);
+      await AppSettings.sendOnEnter.setItem(true);
+      await harness.finish(tester);
+    });
+  }
+
   testWidgets('Enter in a typed markdown list continues it at the caret', (
     tester,
   ) async {

@@ -56,7 +56,7 @@ class _ChatEmojiPickerState extends State<ChatEmojiPicker>
     super.dispose();
   }
 
-  Future<void> _sendSticker(ImagePackImageContent sticker) async {
+  Future<void> _sendSticker(ImagePackImageContent sticker, String _) async {
     final controller = widget.controller;
     final proceed = await showTrustUserInRoomDialog(context, controller.room);
     if (!proceed) return;

@@ -402,7 +402,7 @@ void main() {
           child: ReactionBar(
             room: room,
             sentReactions: const {},
-            onReact: sent.add,
+            onReact: (reaction) => sent.add(reaction.key),
           ),
         ),
       );

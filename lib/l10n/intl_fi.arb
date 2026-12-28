@@ -545,11 +545,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "Ryhmä on julkinen",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groups": "Ryhmät",
     "@groups": {
         "type": "String",
@@ -1268,11 +1263,6 @@
     },
     "sourceCode": "Lähdekoodi",
     "@sourceCode": {
-        "type": "String",
-        "placeholders": {}
-    },
-    "spaceIsPublic": "Tila on julkinen",
-    "@spaceIsPublic": {
         "type": "String",
         "placeholders": {}
     },
@@ -2410,24 +2400,15 @@
     },
     "thread": "Ketju",
     "backToMainChat": "Takaisin pääpikakeskusteluun",
-    "@versionWithNumber": {
+    "groupIsPublic": "Ryhmä on julkinen",
+    "@groupIsPublic": {
         "type": "String",
-        "placeholders": {
-            "version": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
     },
-    "@mute": {
-        "description": "This should be a very short string because there is not much space in the button!"
-    },
-    "@chatSearchedUntil": {
+    "spaceIsPublic": "Tila on julkinen",
+    "@spaceIsPublic": {
         "type": "String",
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
     },
     "unknownDevice": "Tuntematon laite",
     "createGroupAndInviteUsers": "Luo ryhmä ja kutsu käyttäjiä",

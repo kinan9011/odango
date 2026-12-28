@@ -21,9 +21,14 @@ void main() {
   });
 
   var counter = 0;
-  Event reaction(String key, {String sender = '@bob:example.org'}) => Event(
+  Event reaction(
+    String key, {
+    String sender = '@bob:example.org',
+    Object? shortcode,
+  }) => Event(
     type: 'm.reaction',
     content: {
+      'com.beeper.reaction.shortcode': ?shortcode,
       'm.relates_to': {
         'rel_type': 'm.annotation',
         'event_id': r'$t',
@@ -48,6 +53,17 @@ void main() {
     ]);
     expect(summary.entries.first.reactors.length, 2);
     expect(summary.hiddenKeys, 0);
+  });
+
+  test('the shortcode is the first valid one', () {
+    const key = 'mxc://example.org/cat';
+    ReactionEntry entryOf(List<Object?> shortcodes) => summarizeReactions([
+      for (final (i, shortcode) in shortcodes.indexed)
+        reaction(key, sender: '@u$i:x', shortcode: shortcode),
+    ], _me).entries.single;
+    expect(entryOf([null, ':cat:', ':dog:']).shortcode, ':cat:');
+    expect(entryOf([7, 'x' * 129, ':cat:']).shortcode, ':cat:');
+    expect(entryOf([null]).shortcode, isNull);
   });
 
   test('the same sender and key counts once', () {

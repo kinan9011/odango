@@ -16,6 +16,7 @@ class ReactionEntry {
   final String key;
   int count = 0;
   bool own = false;
+  String? shortcode;
   final List<User> reactors = [];
 
   ReactionEntry(this.key);
@@ -60,6 +61,12 @@ ReactionSummary summarizeReactions(
     final entry = map.putIfAbsent(key, () => ReactionEntry(key));
     entry.count++;
     entry.own |= event.senderId == ownUserId;
+    final shortcode = event.content.tryGet<String>(
+      'com.beeper.reaction.shortcode',
+    );
+    if (shortcode != null && shortcode.length <= ReactionEntry.maxKeyLength) {
+      entry.shortcode ??= shortcode;
+    }
     if (entry.reactors.length < ReactionEntry.maxReactors) {
       entry.reactors.add(event.senderFromMemoryOrFallback);
     }

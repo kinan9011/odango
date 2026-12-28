@@ -54,14 +54,14 @@ void main() {
   Future<void> show(
     WidgetTester tester,
     Room room, {
-    void Function(ImagePackImageContent)? onSelected,
+    void Function(ImagePackImageContent, String)? onSelected,
     Size size = const Size(400, 900),
     Brightness brightness = Brightness.light,
     bool rtl = false,
     Locale locale = const Locale('en'),
   }) => pumpGoldenWidget(
     tester,
-    StickerPickerDialog(room: room, onSelected: onSelected ?? (_) {}),
+    StickerPickerDialog(room: room, onSelected: onSelected ?? (_, _) {}),
     size: size,
     brightness: brightness,
     rtl: rtl,
@@ -161,7 +161,7 @@ void main() {
       },
     });
     ImagePackImageContent? picked;
-    await show(tester, room, onSelected: (i) => picked = i);
+    await show(tester, room, onSelected: (i, _) => picked = i);
     await tester.tap(find.byKey(const ValueKey('mxc://example.org/plain')));
     expect(picked!.url.toString(), 'mxc://example.org/plain');
     expect(picked!.body, 'plain');

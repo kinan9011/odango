@@ -856,11 +856,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "گروه عمومی است",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "گروه با {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1730,11 +1725,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "فضا عمومی است",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "synchronizingPleaseWait": "در حال همگام‌سازی... لطفا صبر کنید.",
     "@synchronizingPleaseWait": {
         "type": "String",
@@ -2474,6 +2464,16 @@
                 "type": "int"
             }
         }
+    },
+    "groupIsPublic": "گروه عمومی است",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "فضا عمومی است",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
     },
     "join": "عضویت",
     "unknownDevice": "دستگاه ناشناس",

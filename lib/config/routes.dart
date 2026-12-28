@@ -52,6 +52,7 @@ import 'package:odango/utils/matrix_room_id.dart';
 import 'package:odango/utils/search/search_sections.dart';
 import 'package:odango/utils/spaces/space_hierarchy.dart';
 import 'package:odango/utils/spaces/space_trail.dart';
+import 'package:odango/widgets/back_gesture_page.dart';
 import 'package:odango/widgets/config_viewer.dart';
 import 'package:odango/widgets/database_quarantine_banner.dart';
 import 'package:odango/widgets/database_unencrypted_warning.dart';
@@ -802,7 +803,7 @@ abstract class AppRoutes {
     }
     return FluffyThemes.isColumnMode(context)
         ? noTransitionPageBuilder(context, state, child)
-        : MaterialPage(
+        : BackGesturePage(
             key: state.pageKey,
             restorationId: state.pageKey.value,
             child: child,

@@ -9,6 +9,7 @@ import 'package:matrix/matrix.dart';
 import 'package:odango/config/app_tokens.dart';
 import 'package:odango/config/design_constants.dart';
 import 'package:odango/l10n/l10n.dart';
+import 'package:odango/utils/fluffy_share.dart';
 import 'package:odango/widgets/settings/settings_scaffold.dart';
 
 class LogViewer extends StatefulWidget {
@@ -33,6 +34,14 @@ class LogViewerState extends State<LogViewer> {
         title: logLevel.toString(),
         onBack: () => context.go('/'),
         actions: [
+          IconButton(
+            tooltip: L10n.of(context).copy,
+            icon: const Icon(Icons.copy_outlined),
+            onPressed: () => FluffyShare.share(
+              outputEvents.map((event) => event.toDisplayString()).join('\n'),
+              context,
+            ),
+          ),
           IconButton(
             tooltip: L10n.of(context).zoomIn,
             icon: const Icon(Icons.zoom_in_outlined),

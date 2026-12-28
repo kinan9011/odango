@@ -34,10 +34,7 @@ extension MatrixRtcClientExtension on Client {
     final wellKnown = await getWellknown();
 
     final rtcTransportsResult = await Result.capture(
-      request(
-        .GET,
-        '/_matrix/client/unstable/org.matrix.msc4143/rtc/transports',
-      ),
+      request(.GET, '/client/unstable/org.matrix.msc4143/rtc/transports'),
     );
     final rtcTransports =
         rtcTransportsResult.asValue?.value

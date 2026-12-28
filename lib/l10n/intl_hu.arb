@@ -477,11 +477,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "A csoport nyilvános",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "Csoport {displayname}-al",
     "@groupWith": {
         "type": "String",
@@ -1702,11 +1697,6 @@
     "encryptThisChat": "A csevegés titkosítása",
     "reopenChat": "Csevegés újranyitása",
     "addToBundle": "Hozzáadás fiókcsoporthoz",
-    "spaceIsPublic": "A tér publikus",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "countFiles": "{count} fájl",
     "@countFiles": {
         "placeholders": {
@@ -2345,64 +2335,15 @@
     "approve": "Jóváhagy",
     "youHaveKnocked": "Kopogott",
     "pleaseWaitUntilInvited": "Kérem várjon, amíg valaki a szobából behívja Önt.",
-    "@countReplies": {
-        "type": "int",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "@versionWithNumber": {
+    "groupIsPublic": "A csoport nyilvános",
+    "@groupIsPublic": {
         "type": "String",
-        "placeholders": {
-            "version": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
     },
-    "@countChats": {
+    "spaceIsPublic": "A tér publikus",
+    "@spaceIsPublic": {
         "type": "String",
-        "placeholders": {
-            "chats": {
-                "type": "int"
-            }
-        }
-    },
-    "@mute": {
-        "description": "This should be a very short string because there is not much space in the button!"
-    },
-    "@spaceMemberOfCanKnock": {
-        "type": "String",
-        "placeholders": {
-            "spaces": {
-                "type": "String"
-            }
-        }
-    },
-    "@chatSearchedUntil": {
-        "type": "String",
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "@countVotes": {
-        "type": "int",
-        "placeholders": {
-            "count": {
-                "type": "int"
-            }
-        }
-    },
-    "@spaceMemberOf": {
-        "type": "String",
-        "placeholders": {
-            "spaces": {
-                "type": "String"
-            }
-        }
+        "placeholders": {}
     },
     "unknownDevice": "Ismeretlen eszköz",
     "createGroupAndInviteUsers": "Hozzon létre egy csoportot és hívjon meg felhasználókat",

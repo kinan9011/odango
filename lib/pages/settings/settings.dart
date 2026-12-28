@@ -34,9 +34,14 @@ class SettingsController extends State<Settings> {
   bool profileUpdated = false;
 
   void updateProfile() {
+    final client = Matrix.of(context).client;
     setState(() {
       profileUpdated = true;
-      profileFuture = null;
+      // Bypass the profile cache: it is only marked outdated once the next sync arrives.
+      profileFuture = client.getProfileFromUserId(
+        client.userID!,
+        maxCacheAge: Duration.zero,
+      );
     });
     Matrix.of(context).notifyOwnProfileChanged();
   }

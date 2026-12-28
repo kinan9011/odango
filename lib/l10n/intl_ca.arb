@@ -523,11 +523,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "groupIsPublic": "El grup és públic",
-    "@groupIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "groupWith": "Grup amb {displayname}",
     "@groupWith": {
         "type": "String",
@@ -1529,11 +1524,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "spaceIsPublic": "L’espai és públic",
-    "@spaceIsPublic": {
-        "type": "String",
-        "placeholders": {}
-    },
     "scanQrCode": "Escaneja un codi QR",
     "obtainingLocation": "S’està obtenint la ubicació…",
     "@obtainingLocation": {
@@ -2476,6 +2466,16 @@
     "setLowPriority": "Estableix una prioritat baixa",
     "unsetLowPriority": "Restableix la prioritat",
     "playSoundOnNotification": "Notificacions sonores",
+    "groupIsPublic": "El grup és públic",
+    "@groupIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
+    "spaceIsPublic": "L’espai és públic",
+    "@spaceIsPublic": {
+        "type": "String",
+        "placeholders": {}
+    },
     "join": "Entra",
     "unknownDevice": "Dispositiu desconegut",
     "createGroupAndInviteUsers": "Crea un grup i convida-hi usuàrïis",

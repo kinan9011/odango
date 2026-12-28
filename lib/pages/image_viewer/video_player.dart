@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' show ClientException;
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:odango/utils/localized_exception_extension.dart';
@@ -102,6 +103,7 @@ class EventVideoPlayerState extends State<EventVideoPlayer> {
       if (!mounted) return;
       // Network, server, codec or broken attachment. Not an app bug.
       if (e is IOException ||
+          e is ClientException ||
           e is TimeoutException ||
           e is MatrixException ||
           e is PlatformException ||

@@ -278,7 +278,11 @@ void main() {
   });
 
   group('Link a device card', () {
-    Future<void> serve({required bool msc4108, required bool oidc}) async {
+    Future<void> serve({
+      required bool msc4108,
+      required bool oidc,
+      List<String>? actions,
+    }) async {
       api.getOverrides['/versions'] = {
         'versions': ['v1.1'],
         'unstable_features': {'org.matrix.msc4108': msc4108},
@@ -294,7 +298,8 @@ void main() {
           'response_types_supported': ['code'],
           'revocation_endpoint': 'https://auth.example.org/oauth2/revoke',
           'token_endpoint': 'https://auth.example.org/oauth2/token',
-          'account_management_uri': 'https://auth.example.org/account',
+          'account_management_uri': 'https://auth.example.org/account?a=1',
+          'account_management_actions_supported': ?actions,
         };
         return;
       }
@@ -311,7 +316,51 @@ void main() {
       expect(find.textContaining("can't scan one yet"), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('link_device_open_account')));
       await harness.settle(tester, rounds: 3);
-      expect(launched, ['https://auth.example.org/account']);
+      expect(launched, ['https://auth.example.org/account?a=1']);
+      await harness.finish(tester);
+    });
+
+    for (final (name, actions, expected) in [
+      (
+        'with the action',
+        ['org.matrix.device_delete'],
+        'https://auth.example.org/account?a=1'
+            '&action=org.matrix.device_delete&device_id=OTHER1',
+      ),
+      ('without the action', null, 'https://auth.example.org/account?a=1'),
+    ]) {
+      testWidgets('signing out one session opens its account page $name', (
+        tester,
+      ) async {
+        await serve(msc4108: false, oidc: true, actions: actions);
+        await openPage(tester);
+        await tester.tap(find.byKey(const ValueKey('device_OTHER1')));
+        await harness.settle(tester, rounds: 4);
+        await tester.tap(find.text('Sign out this session'));
+        await harness.settle(tester, rounds: 4);
+        await confirm(tester);
+        expect(deletes(), isEmpty);
+        expect(launched, [expected]);
+        await harness.finish(tester);
+      });
+    }
+
+    testWidgets('signing out all others opens the session list', (
+      tester,
+    ) async {
+      await serve(
+        msc4108: false,
+        oidc: true,
+        actions: ['org.matrix.devices_list'],
+      );
+      await openPage(tester);
+      await tester.tap(find.byKey(const ValueKey('sign_out_all_others')));
+      await harness.settle(tester, rounds: 4);
+      await confirm(tester);
+      expect(deletes(), isEmpty);
+      expect(launched, [
+        'https://auth.example.org/account?a=1&action=org.matrix.devices_list',
+      ]);
       await harness.finish(tester);
     });
 

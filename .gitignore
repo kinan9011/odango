@@ -335,3 +335,6 @@ test/vodozemac
 
 # Copied in by scripts/add-firebase-messaging.sh
 android/app/src/main/kotlin/de/swovo/odango/FcmPushService.kt
+
+# Golden test failure output
+test/**/failures/
