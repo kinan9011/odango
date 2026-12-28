@@ -153,19 +153,14 @@ Future<void> _runClientTask(
     }).timeout(const Duration(minutes: 1));
   } finally {
     if (client != null) {
-      try {
-        // Close the database so the main isolate can safely open it
-        // afterwards, unless it gave up waiting and uses the same handle.
-        await client.dispose(
-          closeDatabase:
-              IsolateNameServer.lookupPortByName(
-                AppConfig.pushIsolatePortName,
-              ) !=
-              null,
-        );
-      } finally {
-        unawaited(CustomHttpClient.close(client));
-      }
+      unawaited(CustomHttpClient.close(client));
+      // Close the database so the main isolate can safely open it
+      // afterwards, unless it gave up waiting and uses the same handle.
+      await client.dispose(
+        closeDatabase:
+            IsolateNameServer.lookupPortByName(AppConfig.pushIsolatePortName) !=
+            null,
+      );
     }
   }
 }

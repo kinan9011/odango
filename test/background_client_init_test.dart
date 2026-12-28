@@ -30,11 +30,15 @@ class _SpyClient extends SafeInitClient {
 
   int disposals = 0;
   bool? closedDatabase;
+  bool? refusedRequests;
 
   @override
   Future<void> dispose({bool closeDatabase = true}) async {
     disposals++;
     closedDatabase = closeDatabase;
+    refusedRequests = await httpClient
+        .get(Uri.https('fakeserver.notexisting', '/_matrix/client/versions'))
+        .then((_) => false, onError: (_) => true);
     await super.dispose(closeDatabase: closeDatabase);
   }
 }
@@ -242,6 +246,8 @@ void main() {
           throwsA(isA<Exception>()),
         );
         expect(spy.closedDatabase, !gaveUp);
+        // Without encryption a send that is retried would be plain text.
+        expect(spy.refusedRequests, isTrue);
       });
     }
 

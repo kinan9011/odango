@@ -36,12 +36,15 @@ void main() {
   testWidgets('close reaches the native client and waits for running '
       'requests', (tester) async {
     final native = _BusyClient();
-    unawaited(
-      CustomHttpClient.close(
-        _FakeClient(FixedTimeoutHttpClient(native, const Duration(minutes: 1))),
-      ),
+    final client = _FakeClient(
+      FixedTimeoutHttpClient(native, const Duration(minutes: 1)),
     );
+    unawaited(CustomHttpClient.close(client));
     expect(native.closed, isFalse);
+    await expectLater(
+      client.httpClient.get(Uri.https('example.org')),
+      throwsA(isA<http.ClientException>()),
+    );
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
     expect(native.closed, isTrue);

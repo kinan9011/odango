@@ -247,10 +247,10 @@ extension StartTest on WidgetTester {
     // from here, not looked up in the tree.
     addTearDown(() async {
       for (final client in clients.toList()) {
+        unawaited(CustomHttpClient.close(client));
         try {
           await client.dispose().timeout(const Duration(seconds: 30));
         } catch (_) {}
-        unawaited(CustomHttpClient.close(client));
       }
     });
 
