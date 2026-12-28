@@ -1,7 +1,7 @@
 ---
 id: 01MA77DCPMNQR2JP9GGW4708H0
 title: Fix failing dependabot PRs 35-38
-status: signoff
+status: done
 ready: true
 creator: Kinan
 goal: "PRs 35, 36, 37 and 38 pass CI and can be merged"
@@ -17,9 +17,14 @@ tags:
   - ci
 blocked-by: []
 related: []
-commits: []
+commits:
+  - ebff0d93a148449f30c5012e8193e9df2af4636b
+  - cc7bc4e314cc3542e6022e0da8349bb32279b238
+  - 033d86812ba8d48f128dad108156ad9dd5192e39
+  - 35389fd74dd1bb6456f9f8daf1b8509a14d69986
+  - 9ce425c530b2c84b7247beeb6df47b30e47618f6
 created-at: 2026-12-19T13:21:13Z
-updated-at: 2026-12-28T18:08:23Z
+updated-at: 2026-12-28T18:08:53Z
 assignee: Kinan
 updated-by: Kinan
 outcome-what: "Dependabot PRs 35, 36, 37 and 38 pass CI and are merged: Kotlin pinned to 2.4.20 with 2.5 and newer ignored in .github/dependabot.yml (35), lockfile updated and native build packages installed in CI for tray_manager 0.9.2 (36), deprecated emoji locale call replaced and 3 goldens regenerated (37), rebased on main (38)."
