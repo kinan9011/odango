@@ -1,7 +1,7 @@
 ---
 id: 01MAYKPP11DDASP4R0AHYWNN0E
 title: "Merge upstream FluffyChat 749ad2af9 (issue #47)"
-status: todo
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:09:01Z
+updated-at: 2026-12-28T16:09:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:08:42Z
