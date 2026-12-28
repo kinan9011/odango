@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:09:04Z
+updated-at: 2026-12-28T16:28:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:08:42Z
@@ -51,3 +51,4 @@ claimed-at: 2026-12-28T16:08:42Z
 
 ## Progress
 - **2026-12-28 16:09 · Kinan** — worker: no open decisions. Merge base 38b86d00a, start commit 4b6ea9bc8 (PR 49 fix), target exactly 749ad2af9 (208 non-merge commits). Conflicts follow docs/UPSTREAM.md section 7.
+- **2026-12-28 16:28 · Kinan** — waiting: full flutter test on 1d86a68e3 since 17:28
