@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:27:08Z
+updated-at: 2026-12-28T17:27:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:27:08Z
@@ -119,3 +119,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:26 · Kinan** — bughunt: change: blocker: lib/utils/notifications/notification_background_handler.dart:151 - class: the 1 minute limit does not stop the action, and dispose() then sets the SDK's encryption to null under it, so a send that is retried afterwards goes out unencrypted (matrix 21 room.dart:1282: mustEncrypt = encrypted && client.encryptionEnabled); example: reply from a notification in an encrypted room, sendTimelineEventTimeout 120 (allowed 5 to 120, default 15), sends fail for 63 s and the first sync still hangs, so the http client cannot close: the reply text is sent as plain m.room.message. With the default of 15 s, or without a hanging request, it did not happen. ran: throwaway test on 115545ce0, plaintext request recorded at 63 s
 - **2026-12-28 17:26 · Kinan** — hunt report: 1 new finding, change, blocker, as a note on YWNN0E; earlier findings: 1 closed (three overlapping actions on one file pass), 2 closed by reading, 3 closed (close reaches the inner client) | read as a diff since b0b99601b: all 6 changed files | not checked: any device, real Cronet or NSURLSession close, the integration tests
 - **2026-12-28 17:26 · Kinan** — bughunt: done at 115545ce0 - 1 finding (1 change, 0 pre-existing) in 6 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml integration_test/utils/fluffy_chat_tester.dart test/background_client_init_test.dart test/custom_http_client_test.dart
+- **2026-12-28 17:27 · Kinan** — Hunter's second look at 115545ce0: the three findings are closed, one new blocker from the fix itself (a retried reply could go out unencrypted after the 1 minute limit). Fixed in 0211a6211: CustomHttpClient.close swaps in a client that refuses every request, before dispose() drops the encryption. Tests: custom_http_client_test, background_client_init_test. waiting: hunter's third look at 0211a6211 since 18:27
