@@ -3,9 +3,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:odango/main.dart' as app;
+import 'package:odango/utils/custom_http_client.dart';
 import 'package:odango/widgets/fluffy_chat_app.dart';
 import 'package:odango/widgets/matrix.dart';
 
@@ -247,8 +250,7 @@ extension StartTest on WidgetTester {
         try {
           await client.dispose().timeout(const Duration(seconds: 30));
         } catch (_) {}
-        // Cronet keeps its engine and connections until the client is closed.
-        client.httpClient.close();
+        unawaited(CustomHttpClient.close(client));
       }
     });
 

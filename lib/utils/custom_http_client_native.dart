@@ -37,8 +37,11 @@ http.Client createPlatformHttpClient() {
   }
   if (Platform.isIOS || Platform.isMacOS) {
     // The default configuration caches responses unencrypted on disk.
+    // It also gives up after 60 s without data, too short for joining a large
+    // room. The SDK has its own limit of 30 minutes.
     return CupertinoClient.fromSessionConfiguration(
-      URLSessionConfiguration.ephemeralSessionConfiguration(),
+      URLSessionConfiguration.ephemeralSessionConfiguration()
+        ..timeoutIntervalForRequest = const Duration(minutes: 30),
     );
   }
   return http.Client();

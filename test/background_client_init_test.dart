@@ -5,6 +5,7 @@
 
 // ignore_for_file: depend_on_referenced_packages
 
+import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
@@ -28,10 +29,12 @@ class _SpyClient extends SafeInitClient {
   _SpyClient(super.clientName, {required super.database, super.httpClient});
 
   int disposals = 0;
+  bool? closedDatabase;
 
   @override
   Future<void> dispose({bool closeDatabase = true}) async {
     disposals++;
+    closedDatabase = closeDatabase;
     await super.dispose(closeDatabase: closeDatabase);
   }
 }
@@ -188,6 +191,59 @@ void main() {
       expect(slotTaken(), isFalse);
       expect(portClosed, isTrue);
     });
+
+    test('a second task waits for the first and the port name stays until '
+        'both are done', () async {
+      final secondPort = ReceivePort();
+      addTearDown(secondPort.close);
+      final firstCreate = Completer<Client>();
+      final secondCreate = Completer<Client>();
+      var secondStarted = false;
+      final first = runBackgroundClientTask(
+        port,
+        () => firstCreate.future,
+        (_) async {},
+      );
+      final second = runBackgroundClientTask(secondPort, () {
+        secondStarted = true;
+        return secondCreate.future;
+      }, (_) async {});
+      await settle();
+      expect(secondStarted, isFalse);
+
+      firstCreate.completeError(StateError('first'));
+      await expectLater(first, throwsStateError);
+      await settle();
+      expect(secondStarted, isTrue);
+      expect(slotTaken(), isTrue);
+
+      secondCreate.completeError(StateError('second'));
+      await expectLater(second, throwsStateError);
+      expect(slotTaken(), isFalse);
+    });
+
+    for (final gaveUp in [false, true]) {
+      test('the database is ${gaveUp ? 'left open' : 'closed'} when the main '
+          'isolate ${gaveUp ? 'gave up waiting' : 'may wait'}', () async {
+        final spy = _SpyClient(
+          'bg',
+          database: client.database,
+          httpClient: RecordingApi(),
+        );
+        await expectLater(
+          runBackgroundClientTask(port, () async {
+            if (gaveUp) {
+              IsolateNameServer.removePortNameMapping(
+                AppConfig.pushIsolatePortName,
+              );
+            }
+            return spy;
+          }, (_) async {}),
+          throwsA(isA<Exception>()),
+        );
+        expect(spy.closedDatabase, !gaveUp);
+      });
+    }
 
     test('a client that is not signed in is an error and cleans up', () async {
       await expectLater(

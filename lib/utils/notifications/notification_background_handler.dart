@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 import 'dart:ui';
@@ -17,6 +18,7 @@ import 'package:odango/config/app_config.dart';
 import 'package:odango/config/setting_keys.dart';
 import 'package:odango/l10n/l10n.dart';
 import 'package:odango/utils/client_manager.dart';
+import 'package:odango/utils/custom_http_client.dart';
 import 'package:odango/utils/notifications/push_helper.dart';
 import 'package:odango/utils/privacy/read_markers.dart';
 
@@ -60,6 +62,8 @@ Future<void> waitForPushIsolateDone() async {
       DateTime.now().isBefore(deadline)) {
     await Future.delayed(const Duration(milliseconds: 100));
   }
+  // Tells a task that still runs to leave the shared database open.
+  IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
 }
 
 @pragma('vm:entry-point')
@@ -100,34 +104,68 @@ Future<void> notificationTapBackground(
   }, (client) => notificationTap(notificationResponse, clients: [client]));
 }
 
-/// Everything after the port is registered runs inside the try, so a failure
-/// of the setup, the client creation or the init releases the port, disposes
-/// the client and lets the main isolate go on (see [waitForPushIsolateDone]).
+Future<void> _lastBackgroundTask = Future.value();
+int _openBackgroundTasks = 0;
+
+/// Runs one task after the other: every client of an account shares one
+/// database handle, so a task that ends would close it for the next one. The
+/// port name stays registered until the last task has ended.
+///
+/// A failure of the setup, the client creation or the init releases the port,
+/// disposes the client and lets the main isolate go on (see
+/// [waitForPushIsolateDone]).
 @visibleForTesting
 Future<void> runBackgroundClientTask(
   ReceivePort pushIsolateReceivePort,
   Future<Client> Function() create,
   Future<void> Function(Client client) use,
-) async {
+) {
+  _openBackgroundTasks++;
   IsolateNameServer.registerPortWithName(
     pushIsolateReceivePort.sendPort,
     AppConfig.pushIsolatePortName,
   );
+  final task = _lastBackgroundTask
+      .then((_) => _runClientTask(create, use))
+      .whenComplete(() {
+        pushIsolateReceivePort.close();
+        if (--_openBackgroundTasks > 0) return;
+        IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
+      });
+  _lastBackgroundTask = task.catchError((_) {});
+  return task;
+}
+
+Future<void> _runClientTask(
+  Future<Client> Function() create,
+  Future<void> Function(Client client) use,
+) async {
   Client? client;
   try {
-    client = await create();
-    await initBackgroundClient(client);
-    if (!client.isLogged()) {
-      throw Exception('Notification tab in background but not logged in!');
-    }
-    await use(client);
+    final created = client = await create();
+    await Future(() async {
+      await initBackgroundClient(created);
+      if (!created.isLogged()) {
+        throw Exception('Notification tab in background but not logged in!');
+      }
+      await use(created);
+      // A request that hangs must not hold back the actions behind it.
+    }).timeout(const Duration(minutes: 1));
   } finally {
-    try {
-      // Close the database so the main isolate can safely open it afterwards.
-      await client?.dispose(closeDatabase: true);
-    } finally {
-      pushIsolateReceivePort.close();
-      IsolateNameServer.removePortNameMapping(AppConfig.pushIsolatePortName);
+    if (client != null) {
+      try {
+        // Close the database so the main isolate can safely open it
+        // afterwards, unless it gave up waiting and uses the same handle.
+        await client.dispose(
+          closeDatabase:
+              IsolateNameServer.lookupPortByName(
+                AppConfig.pushIsolatePortName,
+              ) !=
+              null,
+        );
+      } finally {
+        unawaited(CustomHttpClient.close(client));
+      }
     }
   }
 }
