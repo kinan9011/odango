@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T16:42:24Z
+updated-at: 2026-12-28T16:42:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T16:28:55Z
@@ -42,6 +42,7 @@ claimed-at: 2026-12-28T16:28:55Z
   proof: ARB check note: 26900 translations, 0 lost
 - [ ] The CI lint gate from CLAUDE.md passes locally and flutter test passes; every changed golden was looked at and is explained in a note
 - [ ] The branch is pushed
+- [ ] Android trusts user-installed certificates as in upstream d1c192dab (decision Kinan 2026-12-28)
 
 ## Options
 
