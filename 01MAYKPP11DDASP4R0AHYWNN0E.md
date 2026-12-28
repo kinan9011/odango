@@ -23,13 +23,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:37:28Z
+updated-at: 2026-12-28T17:45:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
 outcome-what: "Merged upstream FluffyChat 749ad2af9 as merge commit 1d86a68e3 on top of the PR 49 branch. Four fix commits follow, up to 7f604db1f: http homeservers on macOS (b0b99601b), background notification actions, Apple's request timeout and http client cleanup (115545ce0), no unencrypted retry of a background reply (0211a6211), the limit follows the send timeout setting (7f604db1f). Commit by commit list, ARB check and security facts are in the notes."
 outcome-why: "Issue 47: main lacked upstream's fixes and features since the last sync. Upstream's logic and security fixes are taken, Odango's name, ids, store pictures and redesigned pages stay. Where upstream's version did not fit, it was adapted: an ephemeral session on Apple, so responses are not cached unencrypted, and a queue for background actions."
 outcome-resolves: "749ad2af9 is an ancestor of the branch, no used translation is lost and every lint gate is green. Checked: concurrency (overlapping notification actions, app start during an action), error paths (hanging requests, failed client creation, closed clients), unusual input (reaction shortcodes, account page address with a query), permissions (user certificates and User-Agent, both decided by Kinan). The full test suite on 7f604db1f is running, criterion 5 stays open until it is green. Not tried on any device."
+review-summary: "Full review of 67ab04777..7f604db1f. Merges upstream FluffyChat 749ad2af9 as a real merge commit. Network traffic now uses Cronet on Android and NSURLSession on iOS/macOS (HTTP/2, HTTP/3, system proxy); Android also trusts user-installed certificates. Notification actions run one after the other in the background, the app start waits for them, and a reply is never retried once encryption is gone. Also: headset wins over speaker in calls, Android back closes a dialog first, Ctrl/Cmd+Enter sends, reactions carry their shortcode, sign-out of one device opens the right page of the account server, columns keep only the safe area of the screen edge they touch. Flutter 3.50.4, matrix 21, sqlite3 3.9.4. Checked by the reviewer: ancestry, pushed head, all non-dependency upstream commits are in the note, own script finds 0 lost translations of used keys, no image/store/rename-guard file changed, format + flutter analyze + three code-linter checks green on 7f604db1f."
 ---
 
 # Merge upstream FluffyChat 749ad2af9 (issue #47)
