@@ -23,7 +23,8 @@ related: []
 follows: 01MAYKPK6HVDCCGBEP7SDT0N10
 commits: []
 created-at: 2026-12-28T16:13:38Z
-updated-at: 2026-12-28T16:13:38Z
+updated-at: 2026-12-28T16:13:38.001Z
+updated-by: Kinan
 ---
 
 # Server capabilities treat SDK-cached well-known and auth answers as fresh
