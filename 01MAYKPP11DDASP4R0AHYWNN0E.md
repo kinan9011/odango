@@ -2,7 +2,7 @@
 id: 01MAYKPP11DDASP4R0AHYWNN0E
 title: "Merge upstream FluffyChat 749ad2af9 (issue #47)"
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 assignee: Kinan
 goal: "main can take upstream krille-chan/fluffychat up to 749ad2af9 through one pull request, with upstream's fixes and features working in Odango and Odango's name, ids and UI unchanged"
@@ -23,7 +23,8 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T15:18:32Z
+updated-at: 2026-12-28T15:18:32.001Z
+updated-by: Kinan
 ---
 
 # Merge upstream FluffyChat 749ad2af9 (issue #47)
