@@ -23,7 +23,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-28T15:18:32Z
-updated-at: 2026-12-28T17:37:17.001Z
+updated-at: 2026-12-28T17:37:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034139
 claimed-at: 2026-12-28T17:36:57Z
@@ -127,3 +127,4 @@ d1c192dab (user certificates, Android only)
 - **2026-12-28 17:35 · Kinan** — bughunt: pre-existing: lib/utils/notifications/notification_background_handler.dart:256 - class: a notification reply that cannot be sent within sendTimelineEventTimeout is lost without any notice; sendTextEvent returns null instead of throwing, displayPendingEvent is false, and the result is ignored; example: app not running, phone offline for more than 15 s. blame: 9c260313c (2025-10-09, before the ticket). ran: throwaway test on 115545ce0 with the default 15 s, the action ends without an error and nothing is sent
 - **2026-12-28 17:36 · Kinan** — hunt report: the plain text finding is closed; 2 new findings, 1 change (not a blocker), 1 pre-existing, as notes on YWNN0E. The earlier plain text test had a flaw (its room was not registered with the client); the corrected test leaks on 115545ce0 and not on 0211a6211, a normal reply goes out encrypted on both | read as a diff since 115545ce0: 5 changed files | not checked: any device, real Cronet or NSURLSession, the integration tests
 - **2026-12-28 17:36 · Kinan** — bughunt: done at 0211a6211 - 2 findings (1 change, 1 pre-existing) in 5 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: lib/utils/notifications/notification_background_handler.dart lib/utils/custom_http_client.dart lib/utils/custom_http_client_native.dart lib/utils/custom_http_client_stub.dart lib/widgets/back_gesture_page.dart lib/widgets/layouts/two_column_layout.dart lib/pages/settings/settings.dart lib/utils/spoiler_extension.dart android/build.gradle.kts android/app/build.gradle.kts android/app/src/main/res/xml/network_security_config.xml integration_test/utils/fluffy_chat_tester.dart test/background_client_init_test.dart test/custom_http_client_test.dart
+- **2026-12-28 17:37 · Kinan** — Hunter's third look: plain text finding closed, limit now follows sendTimelineEventTimeout (7f604db1f), older reply loss filed as its own ticket. waiting: full flutter test on 7f604db1f and the fresh review (opus agent) since 18:37
