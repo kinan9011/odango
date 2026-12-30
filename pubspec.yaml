@@ -14,7 +14,7 @@ environment:
 
 dependencies:
   android_intent_plus: ^6.1.0
-  archive: ^4.7.1
+  archive: ^4.8.3
   async: ^2.13.1
   blurhash_dart: ^1.2.1
   chewie: ^1.18.1
